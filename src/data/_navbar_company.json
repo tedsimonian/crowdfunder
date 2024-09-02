@@ -1,0 +1,27 @@
+[
+    { 
+        "name": "About", 
+        "href": "#", 
+        "icon": "fa-solid fa-info" 
+    },
+    { 
+        "name": "Support", 
+        "href": "#", 
+        "icon": "fa-regular fa-building" 
+    },
+    { 
+        "name": "Press", 
+        "href": "#", 
+        "icon": "fa-solid fa-newspaper" 
+    },
+    { 
+        "name": "Careers", 
+        "href": "#", 
+        "icon": "fa-solid fa-briefcase" 
+    },
+    { 
+        "name": "Privacy", 
+        "href": "#", 
+        "icon": "fa-solid fa-shield-virus" 
+    }
+]

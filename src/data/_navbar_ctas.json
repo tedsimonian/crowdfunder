@@ -1,0 +1,12 @@
+[
+    { 
+        "name": "Start a project", 
+        "href": "/start", 
+        "icon": "fa-solid fa-play" 
+    },
+    { 
+        "name": "Contact Support", 
+        "href": "#", 
+        "icon": "fa-solid fa-phone" 
+    }
+]

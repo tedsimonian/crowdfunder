@@ -1,0 +1,96 @@
+{
+    "categories": [
+        { 
+            "name": "Design & Tech", 
+            "href": "/category/design-tech" 
+        },
+        { 
+            "name": "Film", 
+            "href": "/category/film"
+        },
+        { 
+            "name": "Games", 
+            "href": "/category/games" 
+        },
+        { 
+            "name": "Comics & Illustration", 
+            "href": "/category/comics-illustration"
+        }
+    ],
+    "support": [
+        { 
+            "name": "Fees", 
+            "href": "#" 
+        },
+        { 
+            "name": "Feedback", 
+            "href": "#" 
+        },
+        { 
+            "name": "Guides", 
+            "href": "#" 
+        },
+        { 
+            "name": "Status", 
+            "href": "#" 
+        }
+    ],
+    "company": [
+        { 
+            "name": "About", 
+            "href": "#" 
+        },
+        { 
+            "name": "Blog", 
+            "href": "#" 
+        },
+        { 
+            "name": "Careers", 
+            "href": "#" 
+        },
+        { 
+            "name": "Press", 
+            "href": "#" 
+        },
+        { 
+            "name": "Partners", 
+            "href": "#" 
+        }
+    ],
+    "legal": [
+        { 
+            "name": "Terms of Service", 
+            "href": "#" 
+        },
+        { 
+            "name": "Privacy Policy", 
+            "href": "#" 
+        },
+        { 
+            "name": "Cookie Policy", 
+            "href": "#" 
+        }
+    ],
+    "social": [
+        {
+            "name": "Facebook",
+            "href": "#",
+            "icon": "fa-brands fa-facebook"
+        },
+        {
+            "name": "Instagram",
+            "href": "#",
+            "icon": "fa-brands fa-instagram"
+        },
+        {
+            "name": "Twitter",
+            "href": "#",
+            "icon": "fa-brands fa-twitter"
+        },
+        {
+            "name": "GitHub",
+            "href": "#",
+            "icon": "fa-brands fa-github"
+        }
+    ]
+}

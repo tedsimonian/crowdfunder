@@ -1,0 +1,234 @@
+[
+    {
+        "id": "arts",
+        "enabled": true,
+        "name": "Arts",
+        "value": "arts",
+        "description": "Discover the artists and organizations using Fundmeister to realize ambitious projects in visual art and performance",
+        "color": "bg-rose-700",
+        "subcategories": [{
+            "id": "ceramics",
+            "name": "Ceramics",
+            "value": "ceramics",
+            "color": "bg-rose-500",
+            "enabled": true
+        },
+        {
+            "id": "digital-art",
+            "name": "Digital Art",
+            "value": "digital-art",
+            "color": "bg-rose-400",
+            "enabled": true
+        },
+        {
+            "id": "painting",
+            "name": "Painting",
+            "value": "painting",
+            "color": "bg-rose-300",
+            "enabled": true
+        }]
+    },
+    {
+        "id": "comics-illustration",
+        "enabled": true,
+        "name": "Comics & Illustration",
+        "value": "comics-illustration",
+        "color": "bg-pink-700",
+        "description": "Explore fantastical worlds and original characters from Fundmeister’s community of comics creators and illustrators",
+        "subcategories": [{
+            "id": "comic-books",
+            "name": "Comic Books",
+            "value": "comic-books",
+            "color": "bg-pink-500",
+            "enabled": true
+        },
+        {
+            "id": "anthologies",
+            "name": "Anthologies",
+            "value": "anthologies",
+            "color": "bg-pink-400",
+            "enabled": true
+        },
+        {
+            "id": "webtoons",
+            "name": "Webtoons",
+            "value": "webtoons",
+            "color": "bg-pink-300",
+            "enabled": true
+        }]
+    },
+    {
+        "id": "design-tech",
+        "enabled": true,
+        "name": "Design & Tech",
+        "value": "design-tech",
+        "color": "bg-fuchsia-700",
+        "description": "From fine design to innovative tech, discover projects from creators working to build a more beautiful future",
+        "subcategories": [{
+            "id": "apps",
+            "name": "Apps",
+            "value": "apps",
+            "color": "bg-fuchsia-500",
+            "enabled": true
+        },
+        {
+            "id": "hardware",
+            "name": "Hardware",
+            "value": "hardware",
+            "color": "bg-fuchsia-400",
+            "enabled": true
+        },
+        {
+            "id": "graphic-design",
+            "name": "Graphic Design",
+            "value": "graphic-design",
+            "color": "bg-fuchsia-300",
+            "enabled": true
+        }]
+    },
+    {
+        "id": "film",
+        "enabled": true,
+        "name": "Film",
+        "value": "film",
+        "color": "bg-purple-700",
+        "description": "Join forces with the intrepid filmmakers and festival creators changing the way stories get told on screen",
+        "subcategories": [{
+            "id": "animation",
+            "name": "Animation",
+            "value": "animation",
+            "color": "bg-purple-500",
+            "enabled": true
+        },
+        {
+            "id": "comedy",
+            "name": "Comedy",
+            "value": "comedy",
+            "color": "bg-purple-400",
+            "enabled": true
+        },
+        {
+            "id": "fantasy",
+            "name": "Fantasy",
+            "value": "fantasy",
+            "color": "bg-purple-300",
+            "enabled": true
+        }]
+    },
+    {
+        "id": "food-craft",
+        "enabled": true,
+        "name": "Food & Craft",
+        "value": "food-craft",
+        "color": "bg-amber-700",
+        "description": "See how artisans and entrepreneurs are using Fundmeister to break new ground in food, fashion, and crafts",
+        "subcategories": [{
+            "id": "cookbooks",
+            "name": "Cookbooks",
+            "value": "cookbooks",
+            "color": "bg-amber-500",
+            "enabled": true
+        },
+        {
+            "id": "drinks",
+            "name": "Drinks",
+            "value": "drinks",
+            "color": "bg-amber-400",
+            "enabled": true
+        },
+        {
+            "id": "food-trucks",
+            "name": "Food Trucks",
+            "value": "food-trucks",
+            "color": "bg-amber-300",
+            "enabled": true
+        }]
+    },
+    {
+        "id": "games",
+        "enabled": true,
+        "name": "Games",
+        "value": "games",
+        "color": "bg-emerald-700",
+        "description": "From tabletop adventures to beloved revivals, discover the projects forging the future of gameplay",
+        "subcategories": [{
+            "id": "gaming-hardware",
+            "name": "Gaming Hardware",
+            "value": "gaming-hardware",
+            "color": "bg-emerald-500",
+            "enabled": true
+        },
+        {
+            "id": "mobile-games",
+            "name": "Mobile Games",
+            "value": "mobile-games",
+            "color": "bg-emerald-400",
+            "enabled": true
+        },
+        {
+            "id": "puzzles",
+            "name": "Puzzles",
+            "value": "puzzles",
+            "color": "bg-emerald-300",
+            "enabled": true
+        }]
+    },
+    {
+        "id": "music",
+        "enabled": true,
+        "name": "Music",
+        "value": "music",
+        "color": "bg-indigo-700",
+        "description": "Discover new albums, performances, and independent venues from creators using Fundmeister to shape the future of sound",
+        "subcategories": [{
+            "id": "classical",
+            "name": "Classical",
+            "value": "classical",
+            "color": "bg-indigo-500",
+            "enabled": true
+        },
+        {
+            "id": "hip-hop",
+            "name": "Hip-Hop",
+            "value": "hip-hop",
+            "color": "bg-indigo-400",
+            "enabled": true
+        },
+        {
+            "id": "pop",
+            "name": "Pop",
+            "value": "pop",
+            "color": "bg-indigo-300",
+            "enabled": true
+        }]
+    },
+    {
+        "id": "publishing",
+        "enabled": true,
+        "name": "Publishing",
+        "value": "publishing",
+        "color": "bg-lime-700",
+        "description": "Explore how writers and publishers are using Fundmeister to bring new literature, periodicals, podcasts, and more to life",
+        "subcategories": [{
+            "id": "fiction",
+            "name": "Fiction",
+            "value": "fiction",
+            "color": "bg-lime-500",
+            "enabled": true
+        },
+        {
+            "id": "poetry",
+            "name": "Poetry",
+            "value": "poetry",
+            "color": "bg-lime-400",
+            "enabled": true
+        },
+        {
+            "id": "translations",
+            "name": "Translations",
+            "value": "translations",
+            "color": "bg-lime-300",
+            "enabled": true
+        }]
+    }
+]
