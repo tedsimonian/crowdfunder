@@ -5,7 +5,9 @@
     "pageview",
     "pageviews",
     "POSTHOG",
+    "Ratelimiting",
     "runtimes",
-    "UPLOADTHING"
+    "UPLOADTHING",
+    "Upstash"
   ]
 }

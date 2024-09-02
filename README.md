@@ -1,29 +1,58 @@
-# Create T3 App
+# Fundmeister
 
-This is a [T3 Stack](https://create.t3.gg/) project bootstrapped with `create-t3-app`.
+Fundmeister is a platform for creating and managing crowdfunding campaigns.
 
-## What's next? How do I make an app with this?
+## Our Mission
 
-We try to keep this project as simple as possible, so you can start with just the scaffolding we set up for you, and add additional things later when they become necessary.
+Our mission is to empower the community to come together and fund the projects they believe in. And to hold those projects and their creators accountable for their actions. Backers should be able to sleep well knowing that the funds they donate are being used correctly and that they have a say in how the funds are used.
 
-If you are not familiar with the different technologies used in this project, please refer to the respective docs. If you still are in the wind, please join our [Discord](https://t3.gg/discord) and ask for help.
+## What Makes Us Different
 
-- [Next.js](https://nextjs.org)
-- [NextAuth.js](https://next-auth.js.org)
-- [Prisma](https://prisma.io)
-- [Drizzle](https://orm.drizzle.team)
-- [Tailwind CSS](https://tailwindcss.com)
-- [tRPC](https://trpc.io)
+- Campaigns are tightly integrated with their backers
+- Backers have a say in how the funds are used
+- Campaigns are transparent and accountable
+- Campaign owners are held accountable for their actions
+- Campaign funds are held in escrow ensuring the funds are used correctly
+- and so much more!
 
-## Learn More
+## Our Technology
 
-To learn more about the [T3 Stack](https://create.t3.gg/), take a look at the following resources:
+- Next.js
+- TailwindCSS
+- Clerk Authentication
+- Drizzle ORM
+- PostHog Analytics
+- PostgreSQL
+- File Management (UploadThing)
+- Sentry Error Reporting
 
-- [Documentation](https://create.t3.gg/)
-- [Learn the T3 Stack](https://create.t3.gg/en/faq#what-learning-resources-are-currently-available) — Check out these awesome tutorials
+## Scripts
 
-You can check out the [create-t3-app GitHub repository](https://github.com/t3-oss/create-t3-app) — your feedback and contributions are welcome!
+Use `pnpm` as our package manager.
 
-## How do I deploy this?
+- `db:generate` - Generate a new migration
+- `db:migrate` - Run the migrations
+- `db:push` - Push the migrations to the database
+- `db:studio` - Start the Drizzle studio
+- `dev` - Start the development server
+- `build` - Build the project
+- `start` - Start the production server
+- `lint` - Run the linter
 
-Follow our deployment guides for [Vercel](https://create.t3.gg/en/deployment/vercel), [Netlify](https://create.t3.gg/en/deployment/netlify) and [Docker](https://create.t3.gg/en/deployment/docker) for more information.
+## Getting Started
+
+1. Clone the repository
+2. Run `pnpm install` to install the dependencies
+3. Run `pnpm run db:push` to push the migrations to the database
+   1. You only need to do this if you have no database or your database is out of sync.
+4. Run `pnpm run dev` to start the development server
+
+## Deployment
+
+We use Vercel to deploy our application. The `main` branch is automatically deployed to production.
+
+## Project Management
+
+We use Trello to manage our project.
+
+[Trello Board](https://trello.com/b/gtIzzEcd/fundmeister)
