@@ -1,4 +1,5 @@
-// app/posthog.js
+import "server-only";
+
 import { PostHog } from "posthog-node";
 import { env } from "~/env";
 
