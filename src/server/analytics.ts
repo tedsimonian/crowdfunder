@@ -14,4 +14,27 @@ const serverSideAnalytics = () => {
 
 const analyticsServerClient = serverSideAnalytics();
 
+// Add event types here...
+type VALID_SERVER_EVENTS = {
+  "Image Uploaded": {
+    url: string;
+    userId: string;
+  };
+};
+
+export const trackServerEvent = <TEventKey extends keyof VALID_SERVER_EVENTS>(
+  event: TEventKey,
+  payload: {
+    distinctId: string;
+    properties: VALID_SERVER_EVENTS[TEventKey];
+  },
+) => {
+  const { distinctId, properties } = payload;
+  analyticsServerClient.capture({
+    distinctId,
+    event,
+    properties,
+  });
+};
+
 export default analyticsServerClient;
