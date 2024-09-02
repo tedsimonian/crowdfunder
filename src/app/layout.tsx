@@ -1,3 +1,4 @@
+import dynamic from "next/dynamic";
 import { GeistSans } from "geist/font/sans";
 import { type Metadata } from "next";
 import { ClerkProvider } from "@clerk/nextjs";
@@ -6,6 +7,14 @@ import { extractRouterConfig } from "uploadthing/server";
 
 import { ourFileRouter } from "~/app/api/uploadthing/core";
 import { CSPostHogProvider } from "~/app/_analytics/provider";
+
+const PostHogPageView = dynamic(
+  () => import("~/app/_analytics/posthog-page-view"),
+  {
+    ssr: false,
+  },
+);
+
 import "~/styles/globals.css";
 
 export const metadata: Metadata = {
@@ -29,6 +38,7 @@ const RootLayout = ({ children }: Readonly<{ children: React.ReactNode }>) => {
                */
               routerConfig={extractRouterConfig(ourFileRouter)}
             />
+            <PostHogPageView />
             {children}
           </body>
         </html>
