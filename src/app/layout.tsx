@@ -8,6 +8,10 @@ import { extractRouterConfig } from "uploadthing/server";
 import { ourFileRouter } from "~/app/api/uploadthing/core";
 import { CSPostHogProvider } from "~/app/_analytics/provider";
 
+import Container from "~/components/ui/container";
+import Footer from "~/components/footer";
+import Navbar from "~/components/nav-bar";
+
 const PostHogPageView = dynamic(
   () => import("~/app/_analytics/posthog-page-view"),
   {
@@ -39,7 +43,13 @@ const RootLayout = ({ children }: Readonly<{ children: React.ReactNode }>) => {
               routerConfig={extractRouterConfig(ourFileRouter)}
             />
             <PostHogPageView />
-            {children}
+            <div className="flex h-screen flex-col justify-between">
+              <Navbar />
+              <div className="mb-auto">
+                <Container>{children}</Container>
+              </div>
+              <Footer />
+            </div>
           </body>
         </html>
       </CSPostHogProvider>
