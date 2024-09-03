@@ -108,13 +108,13 @@ const Footer = () => (
               placeholder="Enter your email"
             />
             <div className="mt-3 rounded-md sm:ml-3 sm:mt-0 sm:flex-shrink-0">
-              <button
+              {/* <button
                 type="submit"
                 disabled
                 className="flex w-full items-center justify-center rounded-md border border-transparent bg-indigo-500 px-4 py-2 text-base font-medium text-white hover:bg-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-gray-800 disabled:border-gray-500 disabled:bg-gray-200"
               >
                 Subscribe
-              </button>
+              </button> */}
             </div>
           </form>
         </div>

@@ -64,9 +64,9 @@ const NotFound = () => {
       <div className="hidden lg:absolute lg:inset-y-0 lg:right-0 lg:block lg:w-1/2">
         <Image
           src="https://images.unsplash.com/photo-1470847355775-e0e3c35a9a2c?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=1825&q=80"
-          width={1825}
-          height={937}
-          layout="fill"
+          // width={1825}
+          // height={937}
+          fill
           alt="404"
           className=""
         />

@@ -14,6 +14,13 @@ const coreConfig = {
   eslint: {
     ignoreDuringBuilds: true,
   },
+  images: {
+    remotePatterns: [
+      {
+        hostname: "images.unsplash.com",
+      },
+    ],
+  },
   // using rewrites as a reverse proxy for posthog
   async rewrites() {
     return [

@@ -1,12 +1,12 @@
 import React from "react";
 
-type ThreeColumnCardsProps = {
+type HeaderHOCProps = {
   header: string;
   subheading?: string;
   children: React.ReactNode;
 };
 
-const ThreeColumnCards = (props: ThreeColumnCardsProps) => {
+const HeaderHOC = (props: HeaderHOCProps) => {
   const { header, subheading, children } = props;
   return (
     <div className="relative bg-gray-50 px-4 sm:px-6 lg:px-8">
@@ -24,12 +24,10 @@ const ThreeColumnCards = (props: ThreeColumnCardsProps) => {
             </p>
           )}
         </div>
-        <div className="mx-auto mt-12 grid max-w-lg gap-5 lg:max-w-none lg:grid-cols-3">
-          {children}
-        </div>
+        {children}
       </div>
     </div>
   );
 };
 
-export default ThreeColumnCards;
+export default HeaderHOC;
