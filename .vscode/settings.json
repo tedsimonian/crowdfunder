@@ -13,6 +13,7 @@
     "runtimes",
     "sonner",
     "UPLOADTHING",
-    "Upstash"
+    "Upstash",
+    "zustand"
   ]
 }
