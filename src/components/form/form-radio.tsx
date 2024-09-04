@@ -1,5 +1,7 @@
 "use client";
 
+import { type FieldValues } from "react-hook-form";
+
 import {
   FormControl,
   FormField,
@@ -11,9 +13,12 @@ import { RadioGroupItem } from "~/components/ui/radio-group";
 
 import { type ReactHookFormControlProps } from "./types";
 
-type FormRadioProps = Omit<ReactHookFormControlProps, "placeholder">;
+type FormRadioProps<T extends FieldValues> = Omit<
+  ReactHookFormControlProps<T>,
+  "placeholder"
+>;
 
-const FormRadio = (props: FormRadioProps) => {
+const FormRadio = <T extends FieldValues>(props: FormRadioProps<T>) => {
   const { control, name, label, description } = props;
 
   return (
@@ -28,7 +33,9 @@ const FormRadio = (props: FormRadioProps) => {
               <FormControl>
                 <RadioGroupItem {...field} />
               </FormControl>
-              <FormLabel className="font-normal">{description}</FormLabel>
+              {description && (
+                <FormLabel className="font-normal">{description}</FormLabel>
+              )}
             </FormItem>
           </FormControl>
           <FormMessage />

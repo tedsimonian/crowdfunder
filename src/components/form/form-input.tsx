@@ -1,5 +1,7 @@
 "use client";
 
+import { type FieldValues } from "react-hook-form";
+
 import {
   FormControl,
   FormDescription,
@@ -12,9 +14,9 @@ import { Input } from "~/components/ui/input";
 
 import { type ReactHookFormControlProps } from "./types";
 
-type FormInputProps = ReactHookFormControlProps;
+type FormInputProps<T extends FieldValues> = ReactHookFormControlProps<T>;
 
-const FormInput = (props: FormInputProps) => {
+const FormInput = <T extends FieldValues>(props: FormInputProps<T>) => {
   const { control, name, label, placeholder, description } = props;
 
   return (
@@ -27,7 +29,7 @@ const FormInput = (props: FormInputProps) => {
           <FormControl>
             <Input placeholder={placeholder} {...field} />
           </FormControl>
-          <FormDescription>{description}</FormDescription>
+          {description && <FormDescription>{description}</FormDescription>}
           <FormMessage />
         </FormItem>
       )}

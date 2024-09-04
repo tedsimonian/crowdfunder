@@ -1,5 +1,7 @@
 "use client";
 
+import { type FieldValues } from "react-hook-form";
+
 import {
   Select,
   SelectContent,
@@ -23,11 +25,11 @@ type Option = {
   value: string;
 };
 
-type FormInputProps = {
+type FormSelectProps<T extends FieldValues> = {
   options: Option[];
-} & ReactHookFormControlProps;
+} & ReactHookFormControlProps<T>;
 
-const FormInput = (props: FormInputProps) => {
+const FormSelect = <T extends FieldValues>(props: FormSelectProps<T>) => {
   const { control, name, label, placeholder, description, options } = props;
 
   return (
@@ -37,10 +39,7 @@ const FormInput = (props: FormInputProps) => {
       render={({ field }) => (
         <FormItem>
           <FormLabel>{label}</FormLabel>
-          <Select
-            onValueChange={field.onChange}
-            defaultValue={field.value as string}
-          >
+          <Select onValueChange={field.onChange} defaultValue={field.value}>
             <FormControl>
               <SelectTrigger>
                 <SelectValue placeholder={placeholder} />
@@ -54,7 +53,7 @@ const FormInput = (props: FormInputProps) => {
               ))}
             </SelectContent>
           </Select>
-          <FormDescription>{description}</FormDescription>
+          {description && <FormDescription>{description}</FormDescription>}
           <FormMessage />
         </FormItem>
       )}
@@ -62,4 +61,4 @@ const FormInput = (props: FormInputProps) => {
   );
 };
 
-export default FormInput;
+export default FormSelect;

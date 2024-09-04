@@ -1,5 +1,7 @@
 "use client";
 
+import { type FieldValues } from "react-hook-form";
+
 import {
   FormControl,
   FormDescription,
@@ -12,9 +14,9 @@ import { Textarea } from "~/components/ui/textarea";
 
 import { type ReactHookFormControlProps } from "./types";
 
-type FormTextAreaProps = ReactHookFormControlProps;
+type FormTextAreaProps<T extends FieldValues> = ReactHookFormControlProps<T>;
 
-const FormTextArea = (props: FormTextAreaProps) => {
+const FormTextArea = <T extends FieldValues>(props: FormTextAreaProps<T>) => {
   const { control, name, label, placeholder, description } = props;
 
   return (
@@ -31,7 +33,7 @@ const FormTextArea = (props: FormTextAreaProps) => {
               {...field}
             />
           </FormControl>
-          <FormDescription>{description}</FormDescription>
+          {description && <FormDescription>{description}</FormDescription>}
           <FormMessage />
         </FormItem>
       )}

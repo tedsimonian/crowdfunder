@@ -1,4 +1,6 @@
 import React from "react";
+import { CheckIcon } from "@heroicons/react/24/outline";
+
 import { useWizard } from "~/hooks/useWizard";
 
 export type Step = {
@@ -29,10 +31,7 @@ const Step = (props: StepProps) => {
       <a href="#" className="group flex w-full items-center">
         <span className="flex items-center px-6 py-4 text-sm font-medium">
           <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-indigo-600 group-hover:bg-indigo-800">
-            <i
-              className="fa-solid fa-check h-auto w-6 text-center text-lg text-white lg:text-xl"
-              aria-hidden="true"
-            />
+            <CheckIcon className="h-auto w-6 text-center text-lg text-white lg:text-xl" />
           </span>
           <span className="ml-4 text-sm font-medium text-gray-900">
             {step.label}
@@ -75,7 +74,7 @@ const Step = (props: StepProps) => {
   return (
     <li key={step.id} className="relative md:flex md:flex-1">
       {innerContent}
-      {currentStep !== steps && (
+      {currentStep !== steps - 1 && (
         <>
           {/* Arrow separator for lg screens and up */}
           <div

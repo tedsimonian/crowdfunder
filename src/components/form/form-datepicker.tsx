@@ -1,4 +1,6 @@
 "use client";
+
+import { type FieldValues } from "react-hook-form";
 import { format } from "date-fns";
 import { CalendarIcon } from "lucide-react";
 
@@ -21,9 +23,14 @@ import { Button } from "~/components/ui/button";
 import { type ReactHookFormControlProps } from "./types";
 import { cn } from "~/lib/utils";
 
-type FormDatePickerProps = Omit<ReactHookFormControlProps, "placeholder">;
+type FormDatePickerProps<T extends FieldValues> = Omit<
+  ReactHookFormControlProps<T>,
+  "placeholder"
+>;
 
-const FormDatePicker = (props: FormDatePickerProps) => {
+const FormDatePicker = <T extends FieldValues>(
+  props: FormDatePickerProps<T>,
+) => {
   const { control, name, label, description } = props;
 
   return (
@@ -66,7 +73,7 @@ const FormDatePicker = (props: FormDatePickerProps) => {
               />
             </PopoverContent>
           </Popover>
-          <FormDescription>{description}</FormDescription>
+          {description && <FormDescription>{description}</FormDescription>}
           <FormMessage />
         </FormItem>
       )}

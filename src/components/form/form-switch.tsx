@@ -1,5 +1,7 @@
 "use client";
 
+import { type FieldValues } from "react-hook-form";
+
 import {
   FormControl,
   FormDescription,
@@ -11,9 +13,12 @@ import {
 import { type ReactHookFormControlProps } from "./types";
 import { Switch } from "../ui/switch";
 
-type FormSwitchProps = Omit<ReactHookFormControlProps, "placeholder">;
+type FormSwitchProps<T extends FieldValues> = Omit<
+  ReactHookFormControlProps<T>,
+  "placeholder"
+>;
 
-const FormSwitch = (props: FormSwitchProps) => {
+const FormSwitch = <T extends FieldValues>(props: FormSwitchProps<T>) => {
   const { control, name, label, description } = props;
 
   return (
@@ -24,7 +29,7 @@ const FormSwitch = (props: FormSwitchProps) => {
         <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
           <div className="space-y-0.5">
             <FormLabel className="text-base">{label}</FormLabel>
-            <FormDescription>{description}</FormDescription>
+            {description && <FormDescription>{description}</FormDescription>}
           </div>
           <FormControl>
             <Switch

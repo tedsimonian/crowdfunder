@@ -1,24 +1,23 @@
-export type Store<T> = {
+export type StartStore = {
   title: string;
   subtitle?: string;
-  category: CategoryType;
-  subcategory: SubcategoryType;
-  location: OptionObjectType<T>;
+  category: string;
+  subcategory: string;
+  location: string;
 };
 
-export type CategoryType = {
+export type CategoryBase = {
   id: string;
-  name: string;
-  value: string;
+  label: string;
+};
+
+export type CategoryType = CategoryBase & {
   enabled: boolean;
   color: string;
   subcategories: Array<SubcategoryType>;
 };
 
-export type SubcategoryType = {
-  id: string;
-  name: string;
-  value: string;
+export type SubcategoryType = CategoryBase & {
   color: string;
   enabled: boolean;
 };

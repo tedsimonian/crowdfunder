@@ -1,5 +1,6 @@
 "use client";
 
+import { type FieldValues } from "react-hook-form";
 import { NumericFormat } from "react-number-format";
 
 import {
@@ -14,9 +15,12 @@ import { Input } from "~/components/ui/input";
 
 import { type ReactHookFormControlProps } from "./types";
 
-type FormCurrencyInputProps = ReactHookFormControlProps;
+type FormCurrencyInputProps<T extends FieldValues> =
+  ReactHookFormControlProps<T>;
 
-const FormCurrencyInput = (props: FormCurrencyInputProps) => {
+const FormCurrencyInput = <T extends FieldValues>(
+  props: FormCurrencyInputProps<T>,
+) => {
   const { control, name, label, placeholder, description } = props;
 
   return (
@@ -39,7 +43,7 @@ const FormCurrencyInput = (props: FormCurrencyInputProps) => {
               {...field}
             />
           </FormControl>
-          <FormDescription>{description}</FormDescription>
+          {description && <FormDescription>{description}</FormDescription>}
           <FormMessage />
         </FormItem>
       )}

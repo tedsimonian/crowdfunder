@@ -5,6 +5,9 @@ import { useRouter } from "next/navigation";
 
 import HeadingCentered from "~/components/centered-header";
 import Wizard from "~/components/wizard/wizard";
+import TitleForm from "./_components/title-form";
+import CategoryForm from "./_components/category-form";
+import LocationForm from "./_components/location-form";
 
 const steps = [
   {
@@ -34,17 +37,11 @@ const StartPage = () => {
         line1="Let's get started!"
         line2="We just need to collect some basic information first"
       />
-      <Wizard steps={steps} store={{}} onCancel={handleCancel}>
+      <Wizard steps={steps} defaultStore={{}} onCancel={handleCancel}>
         <Wizard.Pages>
-          <div>
-            <h1>Hi</h1>
-          </div>
-          <div>
-            <h1>What is up?</h1>
-          </div>
-          <div>
-            <h1>Bye</h1>
-          </div>
+          <TitleForm />
+          <CategoryForm />
+          <LocationForm />
         </Wizard.Pages>
       </Wizard>
     </main>

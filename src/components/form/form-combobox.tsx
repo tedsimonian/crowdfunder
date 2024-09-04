@@ -1,5 +1,6 @@
 "use client";
 
+import { type FieldValues } from "react-hook-form";
 import { Check, ChevronsUpDown } from "lucide-react";
 
 import { Button } from "~/components/ui/button";
@@ -33,13 +34,13 @@ type Option = {
   value: string;
 };
 
-type FormComboboxProps = {
+type FormComboboxProps<T extends FieldValues> = {
   options: Option[];
   buttonLabel: string;
   emptyMessage: string;
-} & ReactHookFormControlProps;
+} & ReactHookFormControlProps<T>;
 
-const FormCombobox = (props: FormComboboxProps) => {
+const FormCombobox = <T extends FieldValues>(props: FormComboboxProps<T>) => {
   const {
     control,
     name,
@@ -107,7 +108,7 @@ const FormCombobox = (props: FormComboboxProps) => {
               </Command>
             </PopoverContent>
           </Popover>
-          <FormDescription>{description}</FormDescription>
+          {description && <FormDescription>{description}</FormDescription>}
           <FormMessage />
         </FormItem>
       )}

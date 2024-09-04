@@ -1,10 +1,10 @@
-import { type Control, type FieldValues } from "react-hook-form";
+import { type Control, type FieldValues, type Path } from "react-hook-form";
 
-export type ReactHookFormControlProps = {
-  control: Control<FieldValues, object>;
-  name: string;
+export type ReactHookFormControlProps<T extends FieldValues> = {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  control: Control<T, any>;
+  name: Path<T>;
   label: string;
   placeholder: string;
-  description: string;
-  message: string;
+  description?: string | null;
 };
