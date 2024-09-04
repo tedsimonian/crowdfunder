@@ -1,14 +1,15 @@
-import React from "react";
+import React, { useState } from "react";
 
 import Stepper, { type Step } from "./stepper";
-import { WizardStoreProvider, useWizardStore } from "./wizard-store-provider";
+
+import { type ContextProps, useWizard, WizardContext } from "~/hooks/useWizard";
 
 type WizardProps<T> = {
   title?: string;
   steps: Step[];
   onSubmit?: () => void;
   onCancel?: () => void;
-  store?: T;
+  defaultStore?: T;
   children: React.ReactNode;
 };
 
@@ -25,11 +26,10 @@ type ButtonNextProps = {
   onNext?: () => void;
 };
 
+const WIZARD_SUBMITTING_STATE_DELAY = 500;
+
 const ButtonPrevious = ({ onPrevious }: ButtonPreviousProps) => {
-  const activePageIndex: number = useWizardStore(
-    (state) => state.activePageIndex,
-  );
-  const handleBack: () => void = useWizardStore((state) => state.handleBack);
+  const { activePageIndex, handleBack } = useWizard();
 
   const handleClick = (event: React.MouseEvent<HTMLElement>) => {
     event.preventDefault();
@@ -45,13 +45,9 @@ const ButtonPrevious = ({ onPrevious }: ButtonPreviousProps) => {
 };
 
 const ButtonNext = ({ disabled, onNext }: ButtonNextProps) => {
-  const activePageIndex: number = useWizardStore(
-    (state) => state.activePageIndex,
-  );
-  const steps: number = useWizardStore((state) => state.steps);
-  const handleNext: () => void = useWizardStore((state) => state.handleNext);
+  const { activePageIndex, handleNext, numOfSteps } = useWizard();
 
-  if (!steps) {
+  if (!numOfSteps) {
     return <></>;
   }
 
@@ -63,26 +59,22 @@ const ButtonNext = ({ disabled, onNext }: ButtonNextProps) => {
 
   return (
     <button onClick={handleClick} disabled={!!disabled}>
-      {activePageIndex === steps - 1 ? "Submit" : "Next"}
+      {activePageIndex === numOfSteps - 1 ? "Submit" : "Next"}
     </button>
   );
 };
-const Pages = ({ children }: PagesProps) => {
-  const activePageIndex: number = useWizardStore(
-    (state) => state.activePageIndex,
-  );
-  const updateSteps: (steps: number) => void = useWizardStore(
-    (state) => state.updateSteps,
-  );
 
-  const Pages = React.Children.toArray(children);
+const Pages = ({ children }: PagesProps) => {
+  const { activePageIndex, setNumOfSteps } = useWizard();
+
+  const pages = React.Children.toArray(children);
   const steps = React.Children.count(children);
 
-  updateSteps(steps);
+  setNumOfSteps(steps);
 
-  const CurrentStepComponent = Pages[activePageIndex ? activePageIndex : 0];
+  const currentStep = pages[activePageIndex ? activePageIndex : 0];
 
-  return <div>{CurrentStepComponent}</div>;
+  return <div>{currentStep}</div>;
 };
 
 const Wizard = <T extends Record<string, unknown>>({
@@ -90,17 +82,54 @@ const Wizard = <T extends Record<string, unknown>>({
   steps,
   onSubmit,
   onCancel,
-  store,
+  defaultStore,
   children,
 }: WizardProps<T>): JSX.Element => {
+  const [numOfSteps, setNumOfSteps] = useState<number>(0);
+  const [activePageIndex, setActivePageIndex] = useState<number>(0);
+  const [store, updateStore] = useState<T>(defaultStore ?? ({} as T));
+  const [submitting, setSubmitting] = useState<boolean>(false);
+
+  const handleNext = () => {
+    if (activePageIndex === numOfSteps - 1) {
+      onSubmit?.();
+      setSubmitting(true);
+      // set the submitting state to false after 10 seconds
+      setTimeout(() => {
+        setSubmitting(false);
+      }, WIZARD_SUBMITTING_STATE_DELAY);
+    } else {
+      setActivePageIndex(activePageIndex + 1);
+    }
+  };
+
+  const handleBack = () => {
+    if (activePageIndex === 0) {
+      onCancel?.();
+    } else {
+      setActivePageIndex(activePageIndex - 1);
+    }
+  };
+
+  const context = {
+    activePageIndex,
+    numOfSteps,
+    store,
+    submitting,
+    updateStore,
+    setNumOfSteps,
+    handleNext,
+    handleBack,
+  } satisfies ContextProps<T>;
+
   return (
-    <WizardStoreProvider store={store} onSubmit={onSubmit} onCancel={onCancel}>
+    <WizardContext.Provider value={context}>
       <div>
         {title && <h2>{title}</h2>}
         <Stepper steps={steps} />
         {children}
       </div>
-    </WizardStoreProvider>
+    </WizardContext.Provider>
   );
 };
 

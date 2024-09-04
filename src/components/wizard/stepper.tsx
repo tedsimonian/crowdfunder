@@ -1,5 +1,5 @@
 import React from "react";
-import { useWizardStore } from "./wizard-store-provider";
+import { useWizard } from "~/hooks/useWizard";
 
 export type Step = {
   id: number;
@@ -23,9 +23,6 @@ const Step = (props: StepProps) => {
   const currentStep = step.id;
 
   let innerContent = <></>;
-
-  console.log("activeStep", activeStep);
-  console.log("currentStep", currentStep);
 
   if (activeStep > currentStep) {
     innerContent = (
@@ -107,9 +104,7 @@ const Step = (props: StepProps) => {
 
 const Stepper = (props: StepperProps) => {
   const { steps } = props;
-  const activePageIndex: number = useWizardStore(
-    (state) => state.activePageIndex,
-  );
+  const { activePageIndex } = useWizard();
 
   return (
     <nav aria-label="Stepper">
