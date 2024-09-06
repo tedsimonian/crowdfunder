@@ -11,6 +11,7 @@ export enum ErrorType {
   INTERNAL_SERVER_ERROR = "INTERNAL_SERVER_ERROR",
   BAD_REQUEST = "BAD_REQUEST",
   SIGN_IN_REQUIRED = "SIGN_IN_REQUIRED",
+  PROJECT_CREATION_FAILED = "PROJECT_CREATION_FAILED",
 }
 
 export const ERRORS: Record<ErrorType, ErrorDetails> = {
@@ -43,6 +44,11 @@ export const ERRORS: Record<ErrorType, ErrorDetails> = {
     type: ErrorType.SIGN_IN_REQUIRED,
     message: "You must be signed in.",
     statusCode: 401,
+  },
+  [ErrorType.PROJECT_CREATION_FAILED]: {
+    type: ErrorType.PROJECT_CREATION_FAILED,
+    message: "Failed to create project. Please try again.",
+    statusCode: 500,
   },
 };
 

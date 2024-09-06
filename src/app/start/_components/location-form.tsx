@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useFormState } from "react-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -21,6 +21,7 @@ import { toFormData } from "~/lib/utils";
 import _countries from "~/data/countries.json";
 
 const LocationForm = () => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const { handleBack, store } = useWizard<StartStore>();
   const router = useRouter();
   const [state, formAction] = useFormState(onStartFormSubmitAction, {
@@ -31,10 +32,11 @@ const LocationForm = () => {
 
   useEffect(() => {
     if (state.success) {
-      toast.success("Success");
-      router.push("/");
+      toast.success(state.message);
+      router.push(state.redirectUrl ?? "/");
     } else if (state.error) {
       toast.error(state.message || "An error occurred");
+      setIsSubmitting(false);
     }
   }, [state, router]);
 
@@ -55,6 +57,11 @@ const LocationForm = () => {
   });
 
   const onSubmit = async (data: z.infer<typeof StartLocationFormSchema>) => {
+    setIsSubmitting(true);
+    toast("Submitting...", {
+      description: "Please wait while we process your request.",
+    });
+
     const payload = {
       ...store,
       ...data,
@@ -66,7 +73,7 @@ const LocationForm = () => {
   return (
     <div className="mt-5">
       <Form {...form}>
-        <form action={formAction} onSubmit={form.handleSubmit(onSubmit)}>
+        <form onSubmit={form.handleSubmit(onSubmit)}>
           <div className="grid grid-cols-1 grid-rows-1 lg:grid-cols-2 lg:space-x-5 lg:space-y-0">
             <FormCombobox
               control={form.control}
@@ -84,13 +91,11 @@ const LocationForm = () => {
           </div>
           <FormIssues issues={state.issues} />
           <div className="my-5 flex flex-row items-center justify-between">
-            <WizardBackButton
-              onClick={handleBack}
-              disabled={form.formState.isSubmitting}
-            />
+            <WizardBackButton onClick={handleBack} disabled={isSubmitting} />
             <WizardNextButton
-              disabled={form.formState.isSubmitting}
-              aria-busy={form.formState.isSubmitting}
+              loading={isSubmitting}
+              disabled={isSubmitting}
+              aria-busy={isSubmitting}
             />
           </div>
         </form>

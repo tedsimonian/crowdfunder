@@ -10,6 +10,7 @@ export type FormActionState<TFormFields> = {
   message: string;
   success: boolean;
   error?: boolean;
+  redirectUrl?: string;
   fields?: TFormFields;
   issues?: string[];
 };

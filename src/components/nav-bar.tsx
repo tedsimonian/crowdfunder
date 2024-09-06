@@ -3,6 +3,8 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { Building2, Menu, PlusIcon } from "lucide-react";
+import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/nextjs";
+import * as VisuallyHidden from "@radix-ui/react-visually-hidden";
 
 import {
   NavigationMenu,
@@ -13,11 +15,23 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from "~/components/ui/navigation-menu";
-import { Sheet, SheetContent, SheetTrigger } from "~/components/ui/sheet";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetTitle,
+  SheetTrigger,
+} from "~/components/ui/sheet";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "~/components/ui/accordion";
 import { Button } from "~/components/ui/button";
-import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar";
 
 import { cn } from "~/lib/utils";
+import { companyName } from "~/constants";
 
 type Item = {
   title: string;
@@ -64,7 +78,7 @@ const Navbar = () => {
       <div className="flex items-center">
         <Link href="/" className="flex items-center space-x-2">
           <Building2 className="h-6 w-6" />
-          <span className="text-lg font-bold">Company</span>
+          <span className="text-lg font-bold">{companyName}</span>
         </Link>
       </div>
 
@@ -112,7 +126,7 @@ const Navbar = () => {
 
       <div className="flex items-center space-x-4">
         <div className="relative hidden md:block">
-          <div className="mx-2 flex-shrink-0">
+          <div className="flex-shrink-0">
             <NavigationMenu className="hidden md:flex">
               <NavigationMenuList>
                 <NavigationMenuItem>
@@ -131,10 +145,14 @@ const Navbar = () => {
             </NavigationMenu>
           </div>
         </div>
-        <Avatar className="hidden md:block">
-          <AvatarImage src="/placeholder-avatar.jpg" alt="User" />
-          <AvatarFallback>U</AvatarFallback>
-        </Avatar>
+        <div className="relative hidden md:block">
+          <SignedOut>
+            <SignInButton />
+          </SignedOut>
+          <SignedIn>
+            <UserButton />
+          </SignedIn>
+        </div>
         <Sheet open={isOpen} onOpenChange={setIsOpen}>
           <SheetTrigger asChild>
             <Button variant="ghost" size="icon" className="md:hidden">
@@ -143,35 +161,47 @@ const Navbar = () => {
             </Button>
           </SheetTrigger>
           <SheetContent side="right" className="w-[300px] sm:w-[400px]">
+            <VisuallyHidden.Root>
+              <SheetTitle>Menu</SheetTitle>
+              <SheetDescription>Sidebar menu</SheetDescription>
+            </VisuallyHidden.Root>
             <div className="flex h-full flex-col">
               <nav className="mt-4 flex flex-grow flex-col space-y-4">
-                {menuItems.map((item) => (
-                  <React.Fragment key={item.title}>
-                    {item.submenu ? (
-                      <div className="space-y-2">
-                        <h2 className="text-lg font-semibold">{item.title}</h2>
-                        {item.submenu.map((subItem) => (
-                          <Link
-                            key={subItem.title}
-                            href={subItem.href}
-                            className="block py-2 text-sm text-muted-foreground hover:text-foreground"
-                            onClick={() => setIsOpen(false)}
-                          >
-                            {subItem.title}
-                          </Link>
-                        ))}
-                      </div>
-                    ) : (
-                      <Link
-                        href={item.href}
-                        className="block py-2 text-lg font-semibold hover:text-muted-foreground"
-                        onClick={() => setIsOpen(false)}
-                      >
-                        {item.title}
-                      </Link>
-                    )}
-                  </React.Fragment>
-                ))}
+                <Accordion type="single" collapsible className="w-full">
+                  {menuItems.map((item, index) => (
+                    <AccordionItem value={`item-${index}`} key={item.title}>
+                      {item.submenu ? (
+                        <>
+                          <AccordionTrigger className="text-lg font-semibold">
+                            {item.title}
+                          </AccordionTrigger>
+                          <AccordionContent>
+                            <div className="ml-4 space-y-2">
+                              {item.submenu.map((subItem) => (
+                                <Link
+                                  key={subItem.title}
+                                  href={subItem.href}
+                                  className="block py-2 text-sm text-muted-foreground hover:text-foreground"
+                                  onClick={() => setIsOpen(false)}
+                                >
+                                  {subItem.title}
+                                </Link>
+                              ))}
+                            </div>
+                          </AccordionContent>
+                        </>
+                      ) : (
+                        <Link
+                          href={item.href}
+                          className="block py-2 text-lg font-semibold hover:text-muted-foreground"
+                          onClick={() => setIsOpen(false)}
+                        >
+                          {item.title}
+                        </Link>
+                      )}
+                    </AccordionItem>
+                  ))}
+                </Accordion>
               </nav>
               <div className="mt-auto flex flex-col items-center space-y-4">
                 <Link href="/start" className="w-full">
@@ -183,17 +213,13 @@ const Navbar = () => {
                     <PlusIcon className="mr-2 h-4 w-4" /> Start a project
                   </Button>
                 </Link>
-                <div className="flex w-full items-center space-x-4 border-t pt-4">
-                  <Avatar>
-                    <AvatarImage src="/placeholder-avatar.jpg" alt="User" />
-                    <AvatarFallback>U</AvatarFallback>
-                  </Avatar>
-                  <div>
-                    <p className="text-sm font-medium">John Doe</p>
-                    <p className="text-xs text-muted-foreground">
-                      john@example.com
-                    </p>
-                  </div>
+                <div className="flex w-full items-center justify-center space-x-4 border-t pt-4">
+                  <SignedOut>
+                    <SignInButton />
+                  </SignedOut>
+                  <SignedIn>
+                    <UserButton showName />
+                  </SignedIn>
                 </div>
               </div>
             </div>
