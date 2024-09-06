@@ -1,9 +1,8 @@
 "use client";
 
+import React, { useState } from "react";
 import Link from "next/link";
-import { BeakerIcon } from "@heroicons/react/24/solid";
-
-import { cn } from "~/lib/utils";
+import { Building2, Menu, PlusIcon } from "lucide-react";
 
 import {
   NavigationMenu,
@@ -14,109 +13,194 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from "~/components/ui/navigation-menu";
-import React from "react";
+import { Sheet, SheetContent, SheetTrigger } from "~/components/ui/sheet";
+import { Button } from "~/components/ui/button";
+import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar";
 
-const components: { title: string; href: string; description: string }[] = [
+import { cn } from "~/lib/utils";
+
+type Item = {
+  title: string;
+  href: string;
+  description?: string;
+};
+
+type MenuItem = Item & {
+  submenu?: Item[];
+};
+
+const menuItems: MenuItem[] = [
+  { title: "Home", href: "/" },
   {
-    title: "Alert Dialog",
-    href: "/docs/primitives/alert-dialog",
-    description:
-      "A modal dialog that interrupts the user with important content and expects a response.",
+    title: "Products",
+    href: "#",
+    submenu: [
+      {
+        title: "Product A",
+        description: "Innovative solution for your business needs.",
+        href: "/",
+      },
+      {
+        title: "Product B",
+        description: "Advanced features for enhanced productivity.",
+        href: "/",
+      },
+      {
+        title: "Product C",
+        description: "Cutting-edge technology for modern businesses.",
+        href: "/",
+      },
+    ],
   },
-  {
-    title: "Hover Card",
-    href: "/docs/primitives/hover-card",
-    description:
-      "For sighted users to preview content available behind a link.",
-  },
-  {
-    title: "Progress",
-    href: "/docs/primitives/progress",
-    description:
-      "Displays an indicator showing the completion progress of a task, typically displayed as a progress bar.",
-  },
-  {
-    title: "Scroll-area",
-    href: "/docs/primitives/scroll-area",
-    description: "Visually or semantically separates content.",
-  },
-  {
-    title: "Tabs",
-    href: "/docs/primitives/tabs",
-    description:
-      "A set of layered sections of content—known as tab panels—that are displayed one at a time.",
-  },
-  {
-    title: "Tooltip",
-    href: "/docs/primitives/tooltip",
-    description:
-      "A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.",
-  },
+  { title: "About", href: "/about" },
+  { title: "Contact", href: "/contact" },
 ];
 
 const Navbar = () => {
+  const [isOpen, setIsOpen] = useState(false);
+
   return (
-    <NavigationMenu>
-      <NavigationMenuList>
-        <NavigationMenuItem>
-          <NavigationMenuTrigger>Getting started</NavigationMenuTrigger>
-          <NavigationMenuContent>
-            <ul className="grid gap-3 p-6 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
-              <li className="row-span-3">
-                <NavigationMenuLink asChild>
-                  <a
-                    className="flex h-full w-full select-none flex-col justify-end rounded-md bg-gradient-to-b from-muted/50 to-muted p-6 no-underline outline-none focus:shadow-md"
-                    href="/"
-                  >
-                    <BeakerIcon className="h-6 w-6" />
-                    <div className="mb-2 mt-4 text-lg font-medium">
-                      shadcn/ui
-                    </div>
-                    <p className="text-sm leading-tight text-muted-foreground">
-                      Beautifully designed components that you can copy and
-                      paste into your apps. Accessible. Customizable. Open
-                      Source.
-                    </p>
-                  </a>
-                </NavigationMenuLink>
-              </li>
-              <ListItem href="/docs" title="Introduction">
-                Re-usable components built using Radix UI and Tailwind CSS.
-              </ListItem>
-              <ListItem href="/docs/installation" title="Installation">
-                How to install dependencies and structure your app.
-              </ListItem>
-              <ListItem href="/docs/primitives/typography" title="Typography">
-                Styles for headings, paragraphs, lists...etc
-              </ListItem>
-            </ul>
-          </NavigationMenuContent>
-        </NavigationMenuItem>
-        <NavigationMenuItem>
-          <NavigationMenuTrigger>Components</NavigationMenuTrigger>
-          <NavigationMenuContent>
-            <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
-              {components.map((component) => (
-                <ListItem
-                  key={component.title}
-                  title={component.title}
-                  href={component.href}
+    <div className="flex items-center justify-between border-b bg-background px-4">
+      <div className="flex items-center">
+        <Link href="/" className="flex items-center space-x-2">
+          <Building2 className="h-6 w-6" />
+          <span className="text-lg font-bold">Company</span>
+        </Link>
+      </div>
+
+      <NavigationMenu className="hidden md:flex">
+        <NavigationMenuList>
+          {menuItems.map((item) => (
+            <NavigationMenuItem key={item.title}>
+              {item.submenu ? (
+                <>
+                  <NavigationMenuTrigger>{item.title}</NavigationMenuTrigger>
+                  <NavigationMenuContent>
+                    <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
+                      {item.submenu.map((subItem) => (
+                        <li key={subItem.title}>
+                          <NavigationMenuLink asChild>
+                            <a
+                              className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
+                              href={subItem.href}
+                            >
+                              <div className="text-sm font-medium leading-none">
+                                {subItem.title}
+                              </div>
+                              <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
+                                {subItem.description}
+                              </p>
+                            </a>
+                          </NavigationMenuLink>
+                        </li>
+                      ))}
+                    </ul>
+                  </NavigationMenuContent>
+                </>
+              ) : (
+                <NavigationMenuLink
+                  className={navigationMenuTriggerStyle()}
+                  href={item.href}
                 >
-                  {component.description}
-                </ListItem>
-              ))}
-            </ul>
-          </NavigationMenuContent>
-        </NavigationMenuItem>
-        <NavigationMenuItem>
-          <Link href="/docs" legacyBehavior passHref>
-            <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-              Documentation
-            </NavigationMenuLink>
-          </Link>
-        </NavigationMenuItem>
-      </NavigationMenuList>
-    </NavigationMenu>
+                  {item.title}
+                </NavigationMenuLink>
+              )}
+            </NavigationMenuItem>
+          ))}
+        </NavigationMenuList>
+      </NavigationMenu>
+
+      <div className="flex items-center space-x-4">
+        <div className="relative hidden md:block">
+          <div className="mx-2 flex-shrink-0">
+            <NavigationMenu className="hidden md:flex">
+              <NavigationMenuList>
+                <NavigationMenuItem>
+                  <NavigationMenuLink
+                    className={cn(
+                      navigationMenuTriggerStyle(),
+                      "items-center text-indigo-600 hover:text-indigo-800",
+                    )}
+                    href={"/start"}
+                  >
+                    <PlusIcon className="-ml-1 mr-2 h-5 w-5" />
+                    <span>Start a Project</span>
+                  </NavigationMenuLink>
+                </NavigationMenuItem>
+              </NavigationMenuList>
+            </NavigationMenu>
+          </div>
+        </div>
+        <Avatar className="hidden md:block">
+          <AvatarImage src="/placeholder-avatar.jpg" alt="User" />
+          <AvatarFallback>U</AvatarFallback>
+        </Avatar>
+        <Sheet open={isOpen} onOpenChange={setIsOpen}>
+          <SheetTrigger asChild>
+            <Button variant="ghost" size="icon" className="md:hidden">
+              <Menu className="h-6 w-6" />
+              <span className="sr-only">Toggle menu</span>
+            </Button>
+          </SheetTrigger>
+          <SheetContent side="right" className="w-[300px] sm:w-[400px]">
+            <div className="flex h-full flex-col">
+              <nav className="mt-4 flex flex-grow flex-col space-y-4">
+                {menuItems.map((item) => (
+                  <React.Fragment key={item.title}>
+                    {item.submenu ? (
+                      <div className="space-y-2">
+                        <h2 className="text-lg font-semibold">{item.title}</h2>
+                        {item.submenu.map((subItem) => (
+                          <Link
+                            key={subItem.title}
+                            href={subItem.href}
+                            className="block py-2 text-sm text-muted-foreground hover:text-foreground"
+                            onClick={() => setIsOpen(false)}
+                          >
+                            {subItem.title}
+                          </Link>
+                        ))}
+                      </div>
+                    ) : (
+                      <Link
+                        href={item.href}
+                        className="block py-2 text-lg font-semibold hover:text-muted-foreground"
+                        onClick={() => setIsOpen(false)}
+                      >
+                        {item.title}
+                      </Link>
+                    )}
+                  </React.Fragment>
+                ))}
+              </nav>
+              <div className="mt-auto flex flex-col items-center space-y-4">
+                <Link href="/start" className="w-full">
+                  <Button
+                    variant="outline"
+                    className="w-full justify-center py-6 text-base font-semibold text-indigo-600 hover:text-indigo-800"
+                    onClick={() => setIsOpen(false)}
+                  >
+                    <PlusIcon className="mr-2 h-4 w-4" /> Start a project
+                  </Button>
+                </Link>
+                <div className="flex w-full items-center space-x-4 border-t pt-4">
+                  <Avatar>
+                    <AvatarImage src="/placeholder-avatar.jpg" alt="User" />
+                    <AvatarFallback>U</AvatarFallback>
+                  </Avatar>
+                  <div>
+                    <p className="text-sm font-medium">John Doe</p>
+                    <p className="text-xs text-muted-foreground">
+                      john@example.com
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </SheetContent>
+        </Sheet>
+      </div>
+    </div>
   );
 };
 
