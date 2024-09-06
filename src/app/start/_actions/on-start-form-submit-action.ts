@@ -4,6 +4,8 @@ import { type z } from "zod";
 
 import { type FormActionState } from "~/types";
 import { StartFormSchema } from "../_schemas";
+import { createProject } from "~/server/queries";
+import { redirect } from "next/navigation";
 
 type StartFormState = FormActionState<z.infer<typeof StartFormSchema>>;
 
@@ -17,7 +19,7 @@ export const onStartFormSubmitAction = async (
 
   if (!parsed.success) {
     return {
-      message: "Invalid form data",
+      message: "Something went wrong",
       success: false,
       error: true,
       fields: parsed.data,
@@ -25,5 +27,17 @@ export const onStartFormSubmitAction = async (
     };
   }
 
-  return { message: "Success", success: true, error: false };
+  try {
+    const project = await createProject(parsed.data);
+    console.log("Project created successfully:", project);
+    redirect(`/start/${project[0]?.slug}`);
+  } catch (error) {
+    console.error("Error creating project:", error);
+    return {
+      message: error instanceof Error ? error.message : String(error),
+      success: false,
+      error: true,
+      fields: parsed.data,
+    };
+  }
 };

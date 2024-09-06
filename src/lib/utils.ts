@@ -1,5 +1,6 @@
 import { clsx, type ClassValue } from "clsx";
 import moment from "moment";
+import slugifylib from "slugify";
 import { twMerge } from "tailwind-merge";
 
 export function cn(...inputs: ClassValue[]) {
@@ -135,4 +136,22 @@ export const toFormData = (obj: Record<string, string>) => {
     formData.append(key, value);
   });
   return formData;
+};
+
+export const slugify = (item: string, isDuplicate?: boolean) => {
+  let slug = slugifylib(`${item}`, {
+    lower: true,
+    strict: true,
+    remove: /[*+~.()'"!:@]/g,
+  });
+
+  if (isDuplicate) {
+    slug = slugifylib(`${item}-${crypto.randomUUID()}`, {
+      lower: true,
+      strict: true,
+      remove: /[*+~.()'"!:@]/g,
+    });
+  }
+
+  return slug;
 };

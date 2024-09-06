@@ -12,6 +12,7 @@
     "POSTHOG",
     "Ratelimiting",
     "runtimes",
+    "slugifylib",
     "sonner",
     "UPLOADTHING",
     "Upstash",

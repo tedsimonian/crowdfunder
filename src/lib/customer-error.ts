@@ -1,0 +1,70 @@
+export type ErrorDetails = {
+  type: ErrorType;
+  message: string;
+  statusCode: number;
+};
+
+export enum ErrorType {
+  NOT_FOUND = "NOT_FOUND",
+  UNAUTHORIZED = "UNAUTHORIZED",
+  FORBIDDEN = "FORBIDDEN",
+  INTERNAL_SERVER_ERROR = "INTERNAL_SERVER_ERROR",
+  BAD_REQUEST = "BAD_REQUEST",
+  SIGN_IN_REQUIRED = "SIGN_IN_REQUIRED",
+}
+
+export const ERRORS: Record<ErrorType, ErrorDetails> = {
+  [ErrorType.NOT_FOUND]: {
+    type: ErrorType.NOT_FOUND,
+    message: "The requested resource was not found.",
+    statusCode: 404,
+  },
+  [ErrorType.UNAUTHORIZED]: {
+    type: ErrorType.UNAUTHORIZED,
+    message: "You are not authorized to access this resource.",
+    statusCode: 401,
+  },
+  [ErrorType.FORBIDDEN]: {
+    type: ErrorType.FORBIDDEN,
+    message: "You do not have permission to access this resource.",
+    statusCode: 403,
+  },
+  [ErrorType.INTERNAL_SERVER_ERROR]: {
+    type: ErrorType.INTERNAL_SERVER_ERROR,
+    message: "An internal server error occurred.",
+    statusCode: 500,
+  },
+  [ErrorType.BAD_REQUEST]: {
+    type: ErrorType.BAD_REQUEST,
+    message: "The request was invalid or cannot be served.",
+    statusCode: 400,
+  },
+  [ErrorType.SIGN_IN_REQUIRED]: {
+    type: ErrorType.SIGN_IN_REQUIRED,
+    message: "You must be signed in.",
+    statusCode: 401,
+  },
+};
+
+export class CustomError extends Error {
+  type: ErrorType;
+  statusCode: number;
+
+  constructor(details: ErrorDetails) {
+    super(details.message);
+    this.type = details.type;
+    this.statusCode = details.statusCode;
+    this.name = "CustomError";
+  }
+}
+
+export function throwCustomError(
+  type: keyof typeof ErrorType,
+  customMessage?: string,
+): never {
+  const errorDetails = ERRORS[type];
+  throw new CustomError({
+    ...errorDetails,
+    message: customMessage ?? errorDetails.message,
+  });
+}

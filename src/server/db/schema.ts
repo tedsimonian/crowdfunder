@@ -11,6 +11,7 @@ import {
   boolean,
   decimal,
   integer,
+  uuid,
   primaryKey,
   uniqueIndex,
 } from "drizzle-orm/pg-core";
@@ -83,7 +84,7 @@ export const createTable = pgTableCreator((name) => `crowdfunder_${name}`);
 export const projects = createTable(
   "project",
   {
-    id: varchar("id", { length: 255 }).primaryKey(),
+    id: uuid("id").defaultRandom().primaryKey(),
     title: varchar("title", { length: 255 }).notNull(),
     subtitle: text("subtitle"),
     description: text("description"),
@@ -122,7 +123,7 @@ export const projects = createTable(
 );
 
 export const contracts = createTable("contract", {
-  id: varchar("id", { length: 255 }).primaryKey(),
+  id: uuid("id").defaultRandom().primaryKey(),
   projectId: varchar("projectId", { length: 255 }).notNull().unique(),
   createdAt: timestamp("created_at", { withTimezone: true })
     .default(sql`CURRENT_TIMESTAMP`)
@@ -133,7 +134,7 @@ export const contracts = createTable("contract", {
 });
 
 export const funds = createTable("fund", {
-  id: varchar("id", { length: 255 }).primaryKey(),
+  id: uuid("id").defaultRandom().primaryKey(),
   amount: decimal("amount", { precision: 65, scale: 30 }).default("0"),
   contractId: varchar("contractId", { length: 255 }).notNull(),
   userId: varchar("userId", { length: 255 }).notNull(),
@@ -148,7 +149,7 @@ export const funds = createTable("fund", {
 export const voteQuestions = createTable(
   "vote_question",
   {
-    id: varchar("id", { length: 255 }).primaryKey(),
+    id: uuid("id").defaultRandom().primaryKey(),
     scenario: varchar("scenario", { length: 20 }),
     contractId: varchar("contractId", { length: 255 }).notNull(),
     memo: text("memo"),
@@ -171,7 +172,7 @@ export const voteQuestions = createTable(
 export const votes = createTable(
   "vote",
   {
-    id: varchar("id", { length: 255 }).primaryKey(),
+    id: uuid("id").defaultRandom().primaryKey(),
     choice: varchar("choice", { length: 10 }),
     questionId: varchar("questionId", { length: 255 }).notNull(),
     userId: varchar("userId", { length: 255 }).notNull(),
@@ -188,7 +189,7 @@ export const votes = createTable(
 );
 
 export const transactions = createTable("transaction", {
-  id: varchar("id", { length: 255 }).primaryKey(),
+  id: uuid("id").defaultRandom().primaryKey(),
   type: varchar("type", { length: 20 }).notNull(),
   amount: decimal("amount", { precision: 65, scale: 30 }).notNull(),
   memo: text("memo"),
@@ -202,7 +203,7 @@ export const transactions = createTable("transaction", {
 });
 
 export const budgets = createTable("budget", {
-  id: varchar("id", { length: 255 }).primaryKey(),
+  id: uuid("id").defaultRandom().primaryKey(),
   projectId: varchar("projectId", { length: 255 }).notNull(),
   category: varchar("category", { length: 255 }).notNull(),
   description: text("description"),
@@ -221,7 +222,7 @@ export const budgets = createTable("budget", {
 });
 
 export const rewards = createTable("reward", {
-  id: varchar("id", { length: 255 }).primaryKey(),
+  id: uuid("id").defaultRandom().primaryKey(),
   projectId: varchar("projectId", { length: 255 }).notNull(),
   title: varchar("title", { length: 255 }).notNull(),
   amount: decimal("amount", { precision: 65, scale: 30 }).notNull(),
@@ -238,7 +239,7 @@ export const rewards = createTable("reward", {
 });
 
 export const rewardItems = createTable("reward_item", {
-  id: varchar("id", { length: 255 }).primaryKey(),
+  id: uuid("id").defaultRandom().primaryKey(),
   title: varchar("title", { length: 255 }).notNull(),
   projectId: varchar("projectId", { length: 255 }).notNull(),
   createdAt: timestamp("created_at", { withTimezone: true })
@@ -250,7 +251,7 @@ export const rewardItems = createTable("reward_item", {
 });
 
 export const milestones = createTable("milestone", {
-  id: varchar("id", { length: 255 }).primaryKey(),
+  id: uuid("id").defaultRandom().primaryKey(),
   title: varchar("title", { length: 255 }).notNull(),
   description: text("description"),
   deliveryDate: timestamp("deliveryDate"),
@@ -278,7 +279,7 @@ export const rewardToRewardItems = createTable(
 );
 
 export const images = createTable("image", {
-  id: varchar("id", { length: 255 }).primaryKey(),
+  id: uuid("id").defaultRandom().primaryKey(),
   url: varchar("url", { length: 1028 }).notNull(),
   createdAt: timestamp("created_at", { withTimezone: true })
     .default(sql`CURRENT_TIMESTAMP`)
