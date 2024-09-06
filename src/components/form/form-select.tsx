@@ -30,7 +30,8 @@ type FormSelectProps<T extends FieldValues> = {
 } & ReactHookFormControlProps<T>;
 
 const FormSelect = <T extends FieldValues>(props: FormSelectProps<T>) => {
-  const { control, name, label, placeholder, description, options } = props;
+  const { control, name, label, placeholder, description, options, required } =
+    props;
 
   return (
     <FormField
@@ -38,7 +39,7 @@ const FormSelect = <T extends FieldValues>(props: FormSelectProps<T>) => {
       name={name}
       render={({ field }) => (
         <FormItem>
-          <FormLabel>{label}</FormLabel>
+          <FormLabel>{`${label}${required ? "*" : ""}`}</FormLabel>
           <Select onValueChange={field.onChange} defaultValue={field.value}>
             <FormControl>
               <SelectTrigger>

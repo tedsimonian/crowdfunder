@@ -1,6 +1,8 @@
+"use client";
+
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import * as z from "zod";
+import type * as z from "zod";
 
 import { Form } from "~/components/ui/form";
 import { WizardBackButton, WizardNextButton } from "~/components/wizard";
@@ -9,17 +11,7 @@ import { FormSelect } from "~/components/form";
 import { useWizard } from "~/hooks/useWizard";
 import _categories from "~/data/_categories.json";
 import { type CategoryType, type StartStore } from "../types";
-
-const FormSchema = z.object({
-  category: z.string({
-    required_error: "Please select a category",
-    invalid_type_error: "Please select a category",
-  }),
-  subcategory: z.string({
-    required_error: "Please select a subcategory",
-    invalid_type_error: "Please select a subcategory",
-  }),
-});
+import { StartCategoryFormSchema } from "../_schemas";
 
 const CategoryForm = () => {
   const { handleBack, handleNext, store, updateStore } =
@@ -27,8 +19,8 @@ const CategoryForm = () => {
 
   const categories = _categories as CategoryType[];
 
-  const form = useForm<z.infer<typeof FormSchema>>({
-    resolver: zodResolver(FormSchema),
+  const form = useForm<z.infer<typeof StartCategoryFormSchema>>({
+    resolver: zodResolver(StartCategoryFormSchema),
     defaultValues: {
       category: store?.category,
       subcategory: store?.subcategory,
@@ -39,7 +31,7 @@ const CategoryForm = () => {
   const subcategories =
     categories.find((c) => c.id === watchCategory)?.subcategories ?? [];
 
-  const onSubmit = (data: z.infer<typeof FormSchema>) => {
+  const onSubmit = (data: z.infer<typeof StartCategoryFormSchema>) => {
     updateStore((previousState) => {
       return {
         ...previousState,
@@ -59,6 +51,7 @@ const CategoryForm = () => {
               control={form.control}
               name="category"
               label="Category"
+              required
               placeholder="Select a category..."
               options={categories.map((c) => ({
                 label: c.label,
@@ -70,6 +63,7 @@ const CategoryForm = () => {
                 control={form.control}
                 name="subcategory"
                 label="Subcategory"
+                required
                 placeholder="Select a subcategory..."
                 options={subcategories.map((s) => ({
                   label: s.label,

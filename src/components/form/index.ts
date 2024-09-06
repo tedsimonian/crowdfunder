@@ -8,5 +8,6 @@ export { default as FormRadio } from "./form-radio";
 export { default as FormSelect } from "./form-select";
 export { default as FormSwitch } from "./form-switch";
 export { default as FormTextArea } from "./form-text-area";
+export { default as FormIssues } from "./form-issues";
 
 export type { ReactHookFormControlProps } from "./types";

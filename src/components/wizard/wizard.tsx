@@ -1,4 +1,6 @@
-import React, { useState } from "react";
+"use client";
+
+import React, { useState, useEffect } from "react";
 
 import Stepper, { type Step } from "./stepper";
 
@@ -70,7 +72,9 @@ const Pages = ({ children }: PagesProps) => {
   const pages = React.Children.toArray(children);
   const steps = React.Children.count(children);
 
-  setNumOfSteps(steps);
+  useEffect(() => {
+    setNumOfSteps(steps);
+  }, [steps, setNumOfSteps]);
 
   const currentStep = pages[activePageIndex ? activePageIndex : 0];
 

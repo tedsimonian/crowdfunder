@@ -50,6 +50,7 @@ const FormCombobox = <T extends FieldValues>(props: FormComboboxProps<T>) => {
     options,
     buttonLabel,
     emptyMessage,
+    required,
   } = props;
 
   return (
@@ -58,7 +59,7 @@ const FormCombobox = <T extends FieldValues>(props: FormComboboxProps<T>) => {
       name={name}
       render={({ field }) => (
         <FormItem className="flex flex-col">
-          <FormLabel>{label}</FormLabel>
+          <FormLabel>{`${label}${required ? "*" : ""}`}</FormLabel>
           <Popover>
             <PopoverTrigger asChild>
               <FormControl>

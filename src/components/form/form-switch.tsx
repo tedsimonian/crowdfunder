@@ -19,7 +19,7 @@ type FormSwitchProps<T extends FieldValues> = Omit<
 >;
 
 const FormSwitch = <T extends FieldValues>(props: FormSwitchProps<T>) => {
-  const { control, name, label, description } = props;
+  const { control, name, label, description, required } = props;
 
   return (
     <FormField
@@ -28,7 +28,7 @@ const FormSwitch = <T extends FieldValues>(props: FormSwitchProps<T>) => {
       render={({ field }) => (
         <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
           <div className="space-y-0.5">
-            <FormLabel className="text-base">{label}</FormLabel>
+            <FormLabel className="text-base">{`${label}${required ? "*" : ""}`}</FormLabel>
             {description && <FormDescription>{description}</FormDescription>}
           </div>
           <FormControl>

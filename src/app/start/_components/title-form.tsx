@@ -1,6 +1,8 @@
+"use client";
+
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import * as z from "zod";
+import type * as z from "zod";
 
 import { Form } from "~/components/ui/form";
 import { FormInput } from "~/components/form";
@@ -8,25 +10,21 @@ import { WizardBackButton, WizardNextButton } from "~/components/wizard";
 
 import type { StartStore } from "../types";
 import { useWizard } from "~/hooks/useWizard";
-
-const FormSchema = z.object({
-  title: z.string().min(1).max(100),
-  subtitle: z.string().min(1).optional(),
-});
+import { StartTitleFormSchema } from "../_schemas";
 
 const TitleForm = () => {
   const { handleBack, handleNext, store, updateStore } =
     useWizard<StartStore>();
 
-  const form = useForm<z.infer<typeof FormSchema>>({
-    resolver: zodResolver(FormSchema),
+  const form = useForm<z.infer<typeof StartTitleFormSchema>>({
+    resolver: zodResolver(StartTitleFormSchema),
     defaultValues: {
-      title: store?.title,
-      subtitle: store?.subtitle,
+      title: store?.title ?? "",
+      subtitle: store?.subtitle ?? "",
     },
   });
 
-  const onSubmit = (data: z.infer<typeof FormSchema>) => {
+  const onSubmit = (data: z.infer<typeof StartTitleFormSchema>) => {
     updateStore((previousState) => ({
       ...previousState,
       ...data,
@@ -41,6 +39,7 @@ const TitleForm = () => {
           <div className="grid grid-cols-1 grid-rows-1 space-y-2 lg:grid-cols-2 lg:space-x-5 lg:space-y-0">
             <FormInput
               control={form.control}
+              required
               name="title"
               label="Title"
               placeholder="Enter your title"
@@ -48,7 +47,7 @@ const TitleForm = () => {
             <FormInput
               control={form.control}
               name="subtitle"
-              label="Subtitle (optional)"
+              label="Subtitle"
               placeholder="Enter your subtitle"
             />
           </div>

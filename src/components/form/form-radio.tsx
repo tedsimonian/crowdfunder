@@ -19,7 +19,7 @@ type FormRadioProps<T extends FieldValues> = Omit<
 >;
 
 const FormRadio = <T extends FieldValues>(props: FormRadioProps<T>) => {
-  const { control, name, label, description } = props;
+  const { control, name, label, description, required } = props;
 
   return (
     <FormField
@@ -27,7 +27,7 @@ const FormRadio = <T extends FieldValues>(props: FormRadioProps<T>) => {
       name={name}
       render={({ field }) => (
         <FormItem className="space-y-3">
-          <FormLabel>{label}</FormLabel>
+          <FormLabel>{`${label}${required ? "*" : ""}`}</FormLabel>
           <FormControl>
             <FormItem className="flex items-center space-x-3 space-y-0">
               <FormControl>

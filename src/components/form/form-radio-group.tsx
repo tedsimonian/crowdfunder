@@ -36,7 +36,7 @@ const RadioItem = (props: RadioOption) => {
 const FormRadioGroup = <T extends FieldValues>(
   props: FormRadioGroupProps<T>,
 ) => {
-  const { control, name, label, options } = props;
+  const { control, name, label, options, required } = props;
 
   return (
     <FormField
@@ -44,7 +44,7 @@ const FormRadioGroup = <T extends FieldValues>(
       name={name}
       render={({ field }) => (
         <FormItem className="space-y-3">
-          <FormLabel>{label}</FormLabel>
+          <FormLabel>{`${label}${required ? "*" : ""}`}</FormLabel>
           <FormControl>
             <RadioGroup
               onValueChange={field.onChange}

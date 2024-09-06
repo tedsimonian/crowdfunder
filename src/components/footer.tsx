@@ -86,7 +86,7 @@ const Footer = () => (
             </div>
           </div>
         </div>
-        <div className="mt-8 xl:mt-0">
+        {/* <div className="mt-8 xl:mt-0">
           <h3 className="text-sm font-semibold uppercase tracking-wider text-gray-400">
             Subscribe to our newsletter
           </h3>
@@ -108,16 +108,16 @@ const Footer = () => (
               placeholder="Enter your email"
             />
             <div className="mt-3 rounded-md sm:ml-3 sm:mt-0 sm:flex-shrink-0">
-              {/* <button
+              <button
                 type="submit"
                 disabled
                 className="flex w-full items-center justify-center rounded-md border border-transparent bg-indigo-500 px-4 py-2 text-base font-medium text-white hover:bg-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-gray-800 disabled:border-gray-500 disabled:bg-gray-200"
               >
                 Subscribe
-              </button> */}
+              </button>
             </div>
           </form>
-        </div>
+        </div> */}
       </div>
       <div className="mt-8 border-t border-gray-700 pt-8 md:flex md:items-center md:justify-between">
         <div className="flex space-x-6 md:order-2">

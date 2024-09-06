@@ -21,7 +21,7 @@ type FormCurrencyInputProps<T extends FieldValues> =
 const FormCurrencyInput = <T extends FieldValues>(
   props: FormCurrencyInputProps<T>,
 ) => {
-  const { control, name, label, placeholder, description } = props;
+  const { control, name, label, placeholder, description, required } = props;
 
   return (
     <FormField
@@ -29,7 +29,7 @@ const FormCurrencyInput = <T extends FieldValues>(
       name={name}
       render={({ field: { onChange, ...field } }) => (
         <FormItem>
-          <FormLabel>{label}</FormLabel>
+          <FormLabel>{`${label}${required ? "*" : ""}`}</FormLabel>
           <FormControl>
             <NumericFormat
               placeholder={placeholder}

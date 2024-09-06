@@ -1,68 +1,78 @@
-import { useState } from "react";
+"use client";
+
+import { useEffect, useMemo } from "react";
+import { useFormState } from "react-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import * as z from "zod";
+import type * as z from "zod";
+import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 
 import { Form } from "~/components/ui/form";
-import { FormCombobox } from "~/components/form";
+import { FormCombobox, FormIssues } from "~/components/form";
 import { WizardBackButton, WizardNextButton } from "~/components/wizard";
 
 import type { StartStore } from "../types";
 import { useWizard } from "~/hooks/useWizard";
+import { onStartFormSubmitAction } from "../_actions/on-start-form-submit-action";
 
+import { StartLocationFormSchema } from "../_schemas";
+import { toFormData } from "~/lib/utils";
 import _countries from "~/data/countries.json";
 
-const FormSchema = z.object({
-  location: z.string({
-    required_error: "Please select a location",
-    invalid_type_error: "Please select a location",
-  }),
-});
-
 const LocationForm = () => {
-  const { handleBack, store, updateStore } = useWizard<StartStore>();
-  const [isProcessing, setIsProcessing] = useState(false);
+  const { handleBack, store } = useWizard<StartStore>();
+  const router = useRouter();
+  const [state, formAction] = useFormState(onStartFormSubmitAction, {
+    message: "",
+    success: false,
+    error: false,
+  });
 
-  const countries = _countries.map((country) => ({
-    id: country.code,
-    label: country.name,
-  }));
+  useEffect(() => {
+    if (state.success) {
+      toast.success("Success");
+      router.push("/");
+    } else if (state.error) {
+      toast.error(state.message || "An error occurred");
+    }
+  }, [state, router]);
 
-  const form = useForm<z.infer<typeof FormSchema>>({
-    resolver: zodResolver(FormSchema),
+  const countries = useMemo(
+    () =>
+      _countries.map((country) => ({
+        id: country.code,
+        label: country.name,
+      })),
+    [],
+  );
+
+  const form = useForm<z.infer<typeof StartLocationFormSchema>>({
+    resolver: zodResolver(StartLocationFormSchema),
     defaultValues: {
       location: store?.location,
     },
   });
 
-  const onSubmit = (data: z.infer<typeof FormSchema>) => {
-    setIsProcessing(true);
-    updateStore((previousState) => ({
-      ...previousState,
+  const onSubmit = async (data: z.infer<typeof StartLocationFormSchema>) => {
+    const payload = {
+      ...store,
       ...data,
-    }));
-
-    // const dataInput = {
-    //   title: store.title,
-    //   subtitle: store?.subtitle ?? "",
-    //   category: store.category.value,
-    //   subcategory: store.subcategory.value,
-    //   location: data.location.value,
-    // };
-
-    // TODO: create project through db call
-    console.log(store);
+    };
+    const formData = toFormData(payload);
+    formAction(formData);
   };
 
   return (
     <div className="mt-5">
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)}>
+        <form action={formAction} onSubmit={form.handleSubmit(onSubmit)}>
           <div className="grid grid-cols-1 grid-rows-1 lg:grid-cols-2 lg:space-x-5 lg:space-y-0">
             <FormCombobox
               control={form.control}
               name="location"
               label="Location"
+              required
               placeholder="Select a location..."
               buttonLabel="Select a location..."
               emptyMessage="No location found"
@@ -72,13 +82,15 @@ const LocationForm = () => {
               }))}
             />
           </div>
+          <FormIssues issues={state.issues} />
           <div className="my-5 flex flex-row items-center justify-between">
             <WizardBackButton
               onClick={handleBack}
               disabled={form.formState.isSubmitting}
             />
             <WizardNextButton
-              disabled={form.formState.isSubmitting || isProcessing}
+              disabled={form.formState.isSubmitting}
+              aria-busy={form.formState.isSubmitting}
             />
           </div>
         </form>

@@ -31,7 +31,7 @@ type FormDatePickerProps<T extends FieldValues> = Omit<
 const FormDatePicker = <T extends FieldValues>(
   props: FormDatePickerProps<T>,
 ) => {
-  const { control, name, label, description } = props;
+  const { control, name, label, description, required } = props;
 
   return (
     <FormField
@@ -39,7 +39,7 @@ const FormDatePicker = <T extends FieldValues>(
       name={name}
       render={({ field }) => (
         <FormItem className="flex flex-col">
-          <FormLabel>{label}</FormLabel>
+          <FormLabel>{`${label}${required ? "*" : ""}`}</FormLabel>
           <Popover>
             <PopoverTrigger asChild>
               <FormControl>

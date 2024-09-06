@@ -5,6 +5,7 @@ export type ReactHookFormControlProps<T extends FieldValues> = {
   control: Control<T, any>;
   name: Path<T>;
   label: string;
+  required?: boolean;
   placeholder: string;
   description?: string | null;
 };
