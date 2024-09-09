@@ -81,6 +81,8 @@ const Pages = ({ children }: PagesProps) => {
   return <div>{currentStep}</div>;
 };
 
+export type AnimationDirection = "forward" | "backward";
+
 const Wizard = <T extends Record<string, unknown>>({
   title,
   steps,
@@ -91,10 +93,26 @@ const Wizard = <T extends Record<string, unknown>>({
 }: WizardProps<T>): JSX.Element => {
   const [numOfSteps, setNumOfSteps] = useState<number>(0);
   const [activePageIndex, setActivePageIndex] = useState<number>(0);
+  const [animatingStep, setAnimatingStep] = useState<number>(-1);
+  const [animationDirection, setAnimationDirection] =
+    useState<AnimationDirection>("forward");
+  const [isAnimating, setIsAnimating] = useState(false);
   const [store, updateStore] = useState<T>(defaultStore ?? ({} as T));
   const [submitting, setSubmitting] = useState<boolean>(false);
 
+  useEffect(() => {
+    if (animatingStep !== -1) {
+      setIsAnimating(true);
+      const timer = setTimeout(() => {
+        setIsAnimating(false);
+        setAnimatingStep(-1);
+      }, 1000);
+      return () => clearTimeout(timer);
+    }
+  }, [animatingStep]);
+
   const handleNext = () => {
+    setAnimationDirection("forward");
     if (activePageIndex === numOfSteps - 1) {
       onSubmit?.();
       setSubmitting(true);
@@ -104,20 +122,26 @@ const Wizard = <T extends Record<string, unknown>>({
       }, WIZARD_SUBMITTING_STATE_DELAY);
     } else {
       setActivePageIndex(activePageIndex + 1);
+      setAnimatingStep(activePageIndex);
     }
   };
 
   const handleBack = () => {
+    setAnimationDirection("backward");
     if (activePageIndex === 0) {
       onCancel?.();
     } else {
       setActivePageIndex(activePageIndex - 1);
+      setAnimatingStep(activePageIndex - 1);
     }
   };
 
   const context = {
     activePageIndex,
     numOfSteps,
+    animatingStep,
+    animationDirection,
+    isAnimating,
     store,
     submitting,
     updateStore,

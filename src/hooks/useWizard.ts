@@ -10,6 +10,9 @@ export type ContextProps<T> = {
   store: T;
   updateStore: Dispatch<SetStateAction<T>>;
   activePageIndex: number;
+  animatingStep: number;
+  animationDirection: "forward" | "backward";
+  isAnimating: boolean;
   numOfSteps: number;
   submitting?: boolean;
   setNumOfSteps: (newStep: number) => void;
