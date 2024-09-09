@@ -8,14 +8,11 @@ import type * as z from "zod";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { useAuth } from "@clerk/nextjs";
+import { useAtom } from "jotai";
 
 import { Form } from "~/components/ui/form";
 import { FormCombobox, FormIssues } from "~/components/form";
-import {
-  WizardBackButton,
-  WizardNextButton,
-  FORM_DATA_LOCAL_STORAGE_KEY,
-} from "~/components/wizard";
+import { WizardBackButton, WizardNextButton } from "~/components/wizard";
 
 import type { StartStore } from "../types";
 import { useWizard } from "~/hooks/useWizard";
@@ -23,6 +20,7 @@ import { onStartFormSubmitAction } from "../_actions/on-start-form-submit-action
 
 import { StartLocationFormSchema } from "../_schemas";
 import { toFormData } from "~/lib/utils";
+import { startStoreAtom } from "~/atoms";
 import _countries from "~/data/countries.json";
 
 const LocationForm = () => {
@@ -30,6 +28,7 @@ const LocationForm = () => {
   const { isSignedIn } = useAuth();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { handleBack, store } = useWizard<StartStore>();
+  const [startStore, setStartStore] = useAtom(startStoreAtom);
   const [state, formAction] = useFormState(onStartFormSubmitAction, {
     message: "",
     success: false,
@@ -77,13 +76,9 @@ const LocationForm = () => {
 
   const onSubmit = async (data: z.infer<typeof StartLocationFormSchema>) => {
     if (!isSignedIn) {
-      localStorage.setItem(
-        FORM_DATA_LOCAL_STORAGE_KEY,
-        JSON.stringify({ ...store, ...data }),
-      );
+      setStartStore({ ...startStore, ...data });
       const encodedRedirectUrl = encodeURIComponent(window.location.href);
       router.push(`/sign-in?redirect_url=${encodedRedirectUrl}`);
-
       return;
     }
 

@@ -6,11 +6,12 @@ import Stepper, { type Step } from "./stepper";
 
 import { type ContextProps, useWizard, WizardContext } from "~/hooks/useWizard";
 
-type WizardProps = {
+type WizardProps<T> = {
   title?: string;
   steps: Step[];
   onSubmit?: () => void;
   onCancel?: () => void;
+  defaultStore?: T;
   children: React.ReactNode;
 };
 
@@ -86,27 +87,19 @@ export type AnimationDirection = "forward" | "backward";
 const Wizard = <T extends Record<string, unknown>>({
   title,
   steps,
+  defaultStore,
   onSubmit,
   onCancel,
   children,
-}: WizardProps): JSX.Element => {
+}: WizardProps<T>): JSX.Element => {
   const [numOfSteps, setNumOfSteps] = useState<number>(0);
   const [activePageIndex, setActivePageIndex] = useState<number>(0);
   const [animatingStep, setAnimatingStep] = useState<number>(-1);
   const [animationDirection, setAnimationDirection] =
     useState<AnimationDirection>("forward");
   const [isAnimating, setIsAnimating] = useState(false);
-  const [store, updateStore] = useState<T>({} as T);
+  const [store, updateStore] = useState<T>(defaultStore ?? ({} as T));
   const [submitting, setSubmitting] = useState<boolean>(false);
-
-  // TODO: Fix issue with stale data
-  useEffect(() => {
-    const data = localStorage.getItem(FORM_DATA_LOCAL_STORAGE_KEY);
-    if (data) {
-      localStorage.removeItem(FORM_DATA_LOCAL_STORAGE_KEY);
-      updateStore(JSON.parse(data) as T);
-    }
-  }, []);
 
   useEffect(() => {
     if (animatingStep !== -1) {
