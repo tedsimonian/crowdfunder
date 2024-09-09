@@ -8,6 +8,7 @@ export type Tuple<
 
 export type FormActionState<TFormFields> = {
   message: string;
+  description?: string;
   success: boolean;
   error?: boolean;
   redirectUrl?: string;

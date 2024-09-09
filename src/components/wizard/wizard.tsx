@@ -6,12 +6,11 @@ import Stepper, { type Step } from "./stepper";
 
 import { type ContextProps, useWizard, WizardContext } from "~/hooks/useWizard";
 
-type WizardProps<T> = {
+type WizardProps = {
   title?: string;
   steps: Step[];
   onSubmit?: () => void;
   onCancel?: () => void;
-  defaultStore?: T;
   children: React.ReactNode;
 };
 
@@ -29,6 +28,7 @@ type ButtonNextProps = {
 };
 
 const WIZARD_SUBMITTING_STATE_DELAY = 500;
+export const FORM_DATA_LOCAL_STORAGE_KEY = "start-project-form-data";
 
 const ButtonPrevious = ({ onPrevious }: ButtonPreviousProps) => {
   const { activePageIndex, handleBack } = useWizard();
@@ -88,17 +88,25 @@ const Wizard = <T extends Record<string, unknown>>({
   steps,
   onSubmit,
   onCancel,
-  defaultStore,
   children,
-}: WizardProps<T>): JSX.Element => {
+}: WizardProps): JSX.Element => {
   const [numOfSteps, setNumOfSteps] = useState<number>(0);
   const [activePageIndex, setActivePageIndex] = useState<number>(0);
   const [animatingStep, setAnimatingStep] = useState<number>(-1);
   const [animationDirection, setAnimationDirection] =
     useState<AnimationDirection>("forward");
   const [isAnimating, setIsAnimating] = useState(false);
-  const [store, updateStore] = useState<T>(defaultStore ?? ({} as T));
+  const [store, updateStore] = useState<T>({} as T);
   const [submitting, setSubmitting] = useState<boolean>(false);
+
+  // TODO: Fix issue with stale data
+  useEffect(() => {
+    const data = localStorage.getItem(FORM_DATA_LOCAL_STORAGE_KEY);
+    if (data) {
+      localStorage.removeItem(FORM_DATA_LOCAL_STORAGE_KEY);
+      updateStore(JSON.parse(data) as T);
+    }
+  }, []);
 
   useEffect(() => {
     if (animatingStep !== -1) {
@@ -116,7 +124,6 @@ const Wizard = <T extends Record<string, unknown>>({
     if (activePageIndex === numOfSteps - 1) {
       onSubmit?.();
       setSubmitting(true);
-      // set the submitting state to false after 10 seconds
       setTimeout(() => {
         setSubmitting(false);
       }, WIZARD_SUBMITTING_STATE_DELAY);

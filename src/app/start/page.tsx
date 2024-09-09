@@ -37,7 +37,7 @@ const StartPage = () => {
         line1="Let's get started!"
         line2="We just need to collect some basic information first"
       />
-      <Wizard steps={steps} defaultStore={{}} onCancel={handleCancel}>
+      <Wizard steps={steps} onCancel={handleCancel}>
         <Wizard.Pages>
           <TitleForm />
           <CategoryForm />

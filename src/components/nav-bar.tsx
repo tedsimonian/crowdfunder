@@ -32,6 +32,7 @@ import { Button } from "~/components/ui/button";
 
 import { cn } from "~/lib/utils";
 import { companyName } from "~/constants";
+import CustomUserButton from "./authentication/custom-user-button";
 
 type Item = {
   title: string;
@@ -150,7 +151,7 @@ const Navbar = () => {
             <SignInButton />
           </SignedOut>
           <SignedIn>
-            <UserButton />
+            <CustomUserButton />
           </SignedIn>
         </div>
         <Sheet open={isOpen} onOpenChange={setIsOpen}>

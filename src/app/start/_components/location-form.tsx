@@ -7,10 +7,15 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import type * as z from "zod";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { useAuth } from "@clerk/nextjs";
 
 import { Form } from "~/components/ui/form";
 import { FormCombobox, FormIssues } from "~/components/form";
-import { WizardBackButton, WizardNextButton } from "~/components/wizard";
+import {
+  WizardBackButton,
+  WizardNextButton,
+  FORM_DATA_LOCAL_STORAGE_KEY,
+} from "~/components/wizard";
 
 import type { StartStore } from "../types";
 import { useWizard } from "~/hooks/useWizard";
@@ -21,9 +26,10 @@ import { toFormData } from "~/lib/utils";
 import _countries from "~/data/countries.json";
 
 const LocationForm = () => {
+  const router = useRouter();
+  const { isSignedIn } = useAuth();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { handleBack, store } = useWizard<StartStore>();
-  const router = useRouter();
   const [state, formAction] = useFormState(onStartFormSubmitAction, {
     message: "",
     success: false,
@@ -32,10 +38,23 @@ const LocationForm = () => {
 
   useEffect(() => {
     if (state.success) {
-      toast.success(state.message);
+      if (state.description) {
+        toast.success(state.message, {
+          description: state.description,
+        });
+      } else {
+        toast.success(state.message);
+      }
       router.push(state.redirectUrl ?? "/");
     } else if (state.error) {
-      toast.error(state.message || "An error occurred");
+      const message = state.message || "An error occurred";
+      if (state.description) {
+        toast.error(message, {
+          description: state.description,
+        });
+      } else {
+        toast.error(message);
+      }
       setIsSubmitting(false);
     }
   }, [state, router]);
@@ -57,6 +76,17 @@ const LocationForm = () => {
   });
 
   const onSubmit = async (data: z.infer<typeof StartLocationFormSchema>) => {
+    if (!isSignedIn) {
+      localStorage.setItem(
+        FORM_DATA_LOCAL_STORAGE_KEY,
+        JSON.stringify({ ...store, ...data }),
+      );
+      const encodedRedirectUrl = encodeURIComponent(window.location.href);
+      router.push(`/sign-in?redirect_url=${encodedRedirectUrl}`);
+
+      return;
+    }
+
     setIsSubmitting(true);
     toast("Submitting...", {
       description: "Please wait while we process your request.",

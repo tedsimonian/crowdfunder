@@ -30,6 +30,7 @@ export const onStartFormSubmitAction = async (
     console.log("Project created successfully:", project);
     return {
       message: "Project created successfully",
+      description: "Redirecting to your project...",
       success: true,
       error: false,
       redirectUrl: `/project/${project[0]?.slug}`,
