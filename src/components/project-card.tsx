@@ -44,13 +44,15 @@ const ProjectCard = ({
   return (
     <Card className="w-full overflow-hidden">
       <CardHeader className="p-0">
-        <Image
-          src={imageUrl}
-          alt={title}
-          width={300}
-          height={300}
-          className="h-48 w-full object-cover"
-        />
+        <div className="relative h-48 w-full">
+          <Image
+            src={imageUrl}
+            alt={title}
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            className="object-cover"
+          />
+        </div>
       </CardHeader>
       <CardContent className="p-4">
         <div className="mb-2 flex items-start justify-between">

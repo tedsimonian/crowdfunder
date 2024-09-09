@@ -1,9 +1,10 @@
-import { useMemo } from "react";
+import { useMemo, Suspense } from "react";
 import HeaderHOC from "~/components/header-hoc";
 
 import Stats from "~/components/stats";
 import { type StatObject } from "~/components/ui/stat";
 import AllProjectsList from "./_components/all-projects-list";
+import AllProjectsSkeleton from "~/components/skeletons/all-projects-skeleton";
 
 import { formatCurrency, formatNumber } from "~/lib/utils";
 import { type Tuple } from "~/types";
@@ -38,7 +39,9 @@ const HomePage = () => {
           header="All Projects"
           subheading="Explore creative projects brought to you by passionate people"
         >
-          <AllProjectsList />
+          <Suspense fallback={<AllProjectsSkeleton />}>
+            <AllProjectsList />
+          </Suspense>
         </HeaderHOC>
       </div>
     </main>
