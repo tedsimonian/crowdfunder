@@ -29,7 +29,6 @@ type ButtonNextProps = {
 };
 
 const WIZARD_SUBMITTING_STATE_DELAY = 500;
-export const FORM_DATA_LOCAL_STORAGE_KEY = "start-project-form-data";
 
 const ButtonPrevious = ({ onPrevious }: ButtonPreviousProps) => {
   const { activePageIndex, handleBack } = useWizard();

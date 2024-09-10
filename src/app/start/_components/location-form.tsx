@@ -8,7 +8,7 @@ import type * as z from "zod";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { useAuth } from "@clerk/nextjs";
-import { useAtom } from "jotai";
+import { useSetAtom } from "jotai";
 
 import { Form } from "~/components/ui/form";
 import { FormCombobox, FormIssues } from "~/components/form";
@@ -28,7 +28,7 @@ const LocationForm = () => {
   const { isSignedIn } = useAuth();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { handleBack, store } = useWizard<StartStore>();
-  const [startStore, setStartStore] = useAtom(startStoreAtom);
+  const setStartStore = useSetAtom(startStoreAtom);
   const [state, formAction] = useFormState(onStartFormSubmitAction, {
     message: "",
     success: false,
@@ -44,6 +44,8 @@ const LocationForm = () => {
       } else {
         toast.success(state.message);
       }
+      // reset the start store
+      setStartStore({});
       router.push(state.redirectUrl ?? "/");
     } else if (state.error) {
       const message = state.message || "An error occurred";
@@ -56,7 +58,7 @@ const LocationForm = () => {
       }
       setIsSubmitting(false);
     }
-  }, [state, router]);
+  }, [state, router, setStartStore]);
 
   const countries = useMemo(
     () =>
@@ -75,8 +77,13 @@ const LocationForm = () => {
   });
 
   const onSubmit = async (data: z.infer<typeof StartLocationFormSchema>) => {
+    const payload = {
+      ...store,
+      ...data,
+    };
+
     if (!isSignedIn) {
-      setStartStore({ ...startStore, ...data });
+      setStartStore(payload);
       const encodedRedirectUrl = encodeURIComponent(window.location.href);
       router.push(`/sign-in?redirect_url=${encodedRedirectUrl}`);
       return;
@@ -87,10 +94,6 @@ const LocationForm = () => {
       description: "Please wait while we process your request.",
     });
 
-    const payload = {
-      ...store,
-      ...data,
-    };
     const formData = toFormData(payload);
     formAction(formData);
   };

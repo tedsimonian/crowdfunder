@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { Building2, Menu, PlusIcon } from "lucide-react";
-import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/nextjs";
+import { SignedIn, SignedOut } from "@clerk/nextjs";
 import * as VisuallyHidden from "@radix-ui/react-visually-hidden";
 
 import {
@@ -29,10 +29,11 @@ import {
   AccordionTrigger,
 } from "~/components/ui/accordion";
 import { Button } from "~/components/ui/button";
+import CustomUserButton from "~/components/authentication/custom-user-button";
+import CustomSignInButton from "~/components/authentication/custom-signin-button";
 
 import { cn } from "~/lib/utils";
 import { companyName } from "~/constants";
-import CustomUserButton from "./authentication/custom-user-button";
 
 type Item = {
   title: string;
@@ -125,7 +126,7 @@ const Navbar = () => {
         </NavigationMenuList>
       </NavigationMenu>
 
-      <div className="flex items-center space-x-4">
+      <div className="flex items-center">
         <div className="relative hidden md:block">
           <div className="flex-shrink-0">
             <NavigationMenu className="hidden md:flex">
@@ -148,7 +149,7 @@ const Navbar = () => {
         </div>
         <div className="relative hidden md:block">
           <SignedOut>
-            <SignInButton />
+            <CustomSignInButton />
           </SignedOut>
           <SignedIn>
             <CustomUserButton />
@@ -216,10 +217,10 @@ const Navbar = () => {
                 </Link>
                 <div className="flex w-full items-center justify-center space-x-4 border-t pt-4">
                   <SignedOut>
-                    <SignInButton />
+                    <CustomSignInButton />
                   </SignedOut>
                   <SignedIn>
-                    <UserButton showName />
+                    <CustomUserButton showName />
                   </SignedIn>
                 </div>
               </div>

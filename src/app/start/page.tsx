@@ -2,7 +2,7 @@
 
 import React from "react";
 import { useRouter } from "next/navigation";
-import { useAtom } from "jotai";
+import { useAtomValue } from "jotai";
 
 import HeadingCentered from "~/components/centered-header";
 import Wizard from "~/components/wizard/wizard";
@@ -10,7 +10,9 @@ import TitleForm from "./_components/title-form";
 import CategoryForm from "./_components/category-form";
 import LocationForm from "./_components/location-form";
 
+import ClientOnly from "~/components/client-only";
 import { startStoreAtom } from "~/atoms";
+import { type StartStore } from "./types";
 
 const steps = [
   {
@@ -30,32 +32,33 @@ const steps = [
   },
 ];
 
-const StartPage = () => {
+export default function StartPage() {
   const router = useRouter();
-  const [startStore] = useAtom(startStoreAtom);
+  const startStore = useAtomValue(startStoreAtom);
 
-  const handleCancel = () => router.push("/");
+  const handleCancel = () => {
+    router.push("/");
+  };
 
   return (
-    <main>
+    <main className="container mx-auto px-4 py-8">
       <HeadingCentered
         line1="Let's get started!"
         line2="We just need to collect some basic information first"
       />
-      <Wizard
-        key={JSON.stringify(startStore)}
-        steps={steps}
-        defaultStore={startStore}
-        onCancel={handleCancel}
-      >
-        <Wizard.Pages>
-          <TitleForm />
-          <CategoryForm />
-          <LocationForm />
-        </Wizard.Pages>
-      </Wizard>
+      <ClientOnly>
+        <Wizard<StartStore>
+          steps={steps}
+          defaultStore={startStore as StartStore}
+          onCancel={handleCancel}
+        >
+          <Wizard.Pages>
+            <TitleForm />
+            <CategoryForm />
+            <LocationForm />
+          </Wizard.Pages>
+        </Wizard>
+      </ClientOnly>
     </main>
   );
-};
-
-export default StartPage;
+}

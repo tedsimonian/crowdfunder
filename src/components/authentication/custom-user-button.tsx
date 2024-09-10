@@ -14,10 +14,14 @@ const DotIcon = () => {
   );
 };
 
-export default function CustomUserButton() {
+type CustomUserButtonProps = {
+  showName?: boolean;
+};
+
+const CustomUserButton = (props: CustomUserButtonProps) => {
   return (
     <header>
-      <UserButton>
+      <UserButton {...props}>
         <UserButton.MenuItems>
           <UserButton.Link
             label="Create organization"
@@ -30,4 +34,6 @@ export default function CustomUserButton() {
       </UserButton>
     </header>
   );
-}
+};
+
+export default CustomUserButton;

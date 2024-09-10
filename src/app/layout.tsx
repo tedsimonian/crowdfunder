@@ -5,6 +5,7 @@ import { ClerkProvider } from "@clerk/nextjs";
 import { NextSSRPlugin } from "@uploadthing/react/next-ssr-plugin";
 import { extractRouterConfig } from "uploadthing/server";
 import { Toaster } from "~/components/ui/sonner";
+import { Provider as JotaiProvider } from "jotai";
 
 import { ourFileRouter } from "~/app/api/uploadthing/core";
 import { CSPostHogProvider } from "~/app/_analytics/provider";
@@ -45,11 +46,13 @@ const RootLayout = ({ children }: Readonly<{ children: React.ReactNode }>) => {
             />
             <PostHogPageView />
             <div className="flex h-screen flex-col justify-between">
-              <Navbar />
-              <div className="mb-auto">
-                <Container>{children}</Container>
-              </div>
-              <Footer />
+              <JotaiProvider>
+                <Navbar />
+                <div className="mb-auto">
+                  <Container>{children}</Container>
+                </div>
+                <Footer />
+              </JotaiProvider>
             </div>
             <Toaster />
           </body>

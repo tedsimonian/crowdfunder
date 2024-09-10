@@ -1,2 +1,2 @@
-export { default as useIsMounted } from "./useIsMounted";
+export { default as useHasMounted } from "./useHasMounted";
 export { default as useWizard } from "./useWizard";
