@@ -50,6 +50,7 @@
     "@tanstack/react-table": "^8.20.5",
     "@uploadthing/react": "^6.7.2",
     "@vercel/postgres": "^0.9.0",
+    "@vercel/speed-insights": "^1.0.12",
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.1",
     "cmdk": "1.0.0",

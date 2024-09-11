@@ -6,6 +6,7 @@ import { NextSSRPlugin } from "@uploadthing/react/next-ssr-plugin";
 import { extractRouterConfig } from "uploadthing/server";
 import { Toaster } from "~/components/ui/sonner";
 import { Provider as JotaiProvider } from "jotai";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 import { ourFileRouter } from "~/app/api/uploadthing/core";
 import { CSPostHogProvider } from "~/app/_analytics/provider";
@@ -49,7 +50,10 @@ const RootLayout = ({ children }: Readonly<{ children: React.ReactNode }>) => {
               <TooltipProvider>
                 <JotaiProvider>
                   <Navbar />
-                  <div className="mb-auto">{children}</div>
+                  <div className="mb-auto">
+                    {children}
+                    <SpeedInsights />
+                  </div>
                   <Footer />
                 </JotaiProvider>
               </TooltipProvider>
