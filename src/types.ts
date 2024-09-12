@@ -6,6 +6,10 @@ export type Tuple<
   R extends T[] = [],
 > = R["length"] extends N ? R : Tuple<T, N, [T, ...R]>;
 
+export type DynamicPageProps<T extends Record<string, string>> = {
+  params: T;
+};
+
 // Add event types here...
 export type VALID_ANALYTIC_EVENTS = {
   "Image Uploaded": {

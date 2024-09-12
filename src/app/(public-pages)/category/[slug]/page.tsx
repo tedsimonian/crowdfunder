@@ -10,11 +10,16 @@ import {
 } from "~/components/ui/card";
 import ThreeColumns from "~/components/ui/three-columns";
 
+import { type DynamicPageProps } from "~/types";
 import _categories from "~/data/_categories.json";
 
-const CategoryPage = ({ params }: { params: { slug: string } }) => {
+type CategoryPageProps = DynamicPageProps<{ slug: string }>;
+
+const CategoryPage = ({ params }: CategoryPageProps) => {
   const _category = _categories.find((cat) => cat.id === params.slug);
-  const headerText = _category ? `${_category?.name} Projects` : "All Projects";
+  const headerText = _category
+    ? `${_category?.label} Projects`
+    : "All Projects";
   const subheadingText =
     _category?.description ??
     "Explore creative projects brought to you by passionate people";
