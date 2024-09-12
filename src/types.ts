@@ -6,6 +6,14 @@ export type Tuple<
   R extends T[] = [],
 > = R["length"] extends N ? R : Tuple<T, N, [T, ...R]>;
 
+// Add event types here...
+export type VALID_ANALYTIC_EVENTS = {
+  "Image Uploaded": {
+    url: string;
+    userId: string;
+  };
+};
+
 export type FormActionState<TFormFields> = {
   message: string;
   description?: string;

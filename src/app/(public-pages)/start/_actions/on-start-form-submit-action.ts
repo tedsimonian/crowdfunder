@@ -33,7 +33,7 @@ export const onStartFormSubmitAction = async (
       description: "Redirecting to your project...",
       success: true,
       error: false,
-      redirectUrl: `/project/${project[0]?.slug}`,
+      redirectUrl: `/project/${project[0]?.id}/${project[0]?.slug}`,
     };
   } catch (error) {
     return {

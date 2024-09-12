@@ -32,9 +32,9 @@ export const createProject = async (data: NewProject) => {
         .where(eq(projects.slug, slug))
         .limit(1);
 
-      // If a project with the same slug exists, generate a new slug
+      // If a project with the same slug exists, generate a new slug with a counter
       if (existingProject.length > 0) {
-        slug = slugify(data.title, true);
+        slug = slugify(data.title, existingProject.length);
       }
 
       // Insert the project with the unique slug

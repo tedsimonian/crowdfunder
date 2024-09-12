@@ -9,14 +9,14 @@ import { Provider as JotaiProvider } from "jotai";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
 import { ourFileRouter } from "~/app/api/uploadthing/core";
-import { CSPostHogProvider } from "~/app/_analytics/provider";
+import { CSPostHogProvider } from "~/components/analytics/provider";
 
 import Footer from "~/components/footer";
 import Navbar from "~/components/nav-bar";
 import { TooltipProvider } from "~/components/ui/tooltip";
 
 const PostHogPageView = dynamic(
-  () => import("~/app/_analytics/posthog-page-view"),
+  () => import("~/components/analytics/posthog-page-view"),
   {
     ssr: false,
   },

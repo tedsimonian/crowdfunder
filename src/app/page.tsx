@@ -3,7 +3,7 @@ import HeaderHOC from "~/components/header-hoc";
 
 import Stats from "~/components/stats";
 import { type StatObject } from "~/components/ui/stat";
-import AllProjectsList from "./_components/all-projects-list";
+import AllProjectsList from "~/components/all-projects-list";
 import AllProjectsSkeleton from "~/components/skeletons/all-projects-skeleton";
 
 import { formatCurrency, formatNumber } from "~/lib/utils";

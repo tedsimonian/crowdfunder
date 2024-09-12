@@ -1,7 +1,9 @@
 import "server-only";
 
 import { PostHog } from "posthog-node";
+
 import { env } from "~/env";
+import { type VALID_ANALYTIC_EVENTS } from "~/types";
 
 const serverSideAnalytics = () => {
   const posthogClient = new PostHog(env.NEXT_PUBLIC_POSTHOG_KEY, {
@@ -14,19 +16,11 @@ const serverSideAnalytics = () => {
 
 const analyticsServerClient = serverSideAnalytics();
 
-// Add event types here...
-type VALID_SERVER_EVENTS = {
-  "Image Uploaded": {
-    url: string;
-    userId: string;
-  };
-};
-
-export const trackServerEvent = <TEventKey extends keyof VALID_SERVER_EVENTS>(
+export const trackServerEvent = <TEventKey extends keyof VALID_ANALYTIC_EVENTS>(
   event: TEventKey,
   payload: {
     distinctId: string;
-    properties: VALID_SERVER_EVENTS[TEventKey];
+    properties: VALID_ANALYTIC_EVENTS[TEventKey];
   },
 ) => {
   const { distinctId, properties } = payload;

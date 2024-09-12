@@ -64,6 +64,13 @@ export class CustomError extends Error {
   }
 }
 
+/**
+ * Throw a custom error
+ * @param type - The type of error to throw
+ * @param customMessage - The custom message to throw
+ * @example throwCustomError("NOT_FOUND") -> CustomError: The requested resource was not found.
+ * @returns The custom error
+ */
 export function throwCustomError(
   type: keyof typeof ErrorType,
   customMessage?: string,
