@@ -11,7 +11,7 @@ import CategoryForm from "./_components/category-form";
 import LocationForm from "./_components/location-form";
 
 import ClientOnly from "~/components/client-only";
-import { startStoreAtom } from "~/atoms";
+import { startStoreAtom } from "~/state/atoms";
 import { type StartStore } from "./types";
 
 const steps = [

@@ -20,7 +20,7 @@ import { onStartFormSubmitAction } from "../_actions/on-start-form-submit-action
 
 import { StartLocationFormSchema } from "../_schemas";
 import { toFormData } from "~/lib/utils";
-import { startStoreAtom } from "~/atoms";
+import { startStoreAtom } from "~/state/atoms";
 import _countries from "~/data/countries.json";
 
 const LocationForm = () => {
