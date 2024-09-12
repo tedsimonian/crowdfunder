@@ -15,6 +15,12 @@ export const getProjects = async () => {
   return db.query.projects.findMany();
 };
 
+export const getProjectsByCategory = async (category: string) => {
+  return db.query.projects.findMany({
+    where: eq(projects.category, category),
+  });
+};
+
 export const createProject = async (data: NewProject) => {
   const user = auth();
 

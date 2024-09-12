@@ -1,5 +1,7 @@
+import PageContainer from "~/components/page-container";
+
 const DashboardProjectsPage = () => {
-  return <div>DashboardProjectsPage</div>;
+  return <PageContainer>DashboardProjectsPage</PageContainer>;
 };
 
 export default DashboardProjectsPage;

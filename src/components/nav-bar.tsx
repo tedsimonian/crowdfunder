@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useCallback, useMemo, useState } from "react";
 import Link from "next/link";
 import { Building2, Menu, PlusIcon } from "lucide-react";
 import { SignedIn, SignedOut } from "@clerk/nextjs";
@@ -34,10 +34,14 @@ import CustomSignInButton from "~/components/authentication/custom-signin-button
 
 import { cn } from "~/lib/utils";
 import { companyName } from "~/constants";
+import { categories } from "~/data/categories";
 
 type Item = {
+  id: string;
   title: string;
   href: string;
+  icon?: React.ElementType;
+  background?: string;
   description?: string;
 };
 
@@ -45,38 +49,36 @@ type MenuItem = Item & {
   submenu?: Item[];
 };
 
-const menuItems: MenuItem[] = [
-  { title: "Home", href: "/" },
-  {
-    title: "Products",
-    href: "#",
-    submenu: [
-      {
-        title: "Product A",
-        description: "Innovative solution for your business needs.",
-        href: "/",
-      },
-      {
-        title: "Product B",
-        description: "Advanced features for enhanced productivity.",
-        href: "/",
-      },
-      {
-        title: "Product C",
-        description: "Cutting-edge technology for modern businesses.",
-        href: "/",
-      },
-    ],
-  },
-  { title: "About", href: "/about" },
-  { title: "Contact", href: "/contact" },
-];
-
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
 
+  const generateCategoryItems = useCallback(() => {
+    return categories.map((category) => ({
+      id: category.id,
+      title: category.label,
+      description: category.description,
+      icon: category.icon,
+      background: category.color,
+      href: `/category/${category.id}`,
+    })) as MenuItem[];
+  }, []);
+
+  const menuItems = useMemo<MenuItem[]>(() => {
+    return [
+      { id: "home", title: "Home", href: "/" },
+      {
+        id: "products",
+        title: "Products",
+        href: "#",
+        submenu: generateCategoryItems(),
+      },
+      { id: "about", title: "About", href: "/about" },
+      { id: "contact", title: "Contact", href: "/contact" },
+    ];
+  }, [generateCategoryItems]);
+
   return (
-    <div className="flex items-center justify-between border-b bg-background px-4">
+    <div className="relative flex items-center justify-between border-b bg-background px-4">
       <div className="flex items-center">
         <Link href="/" className="flex items-center space-x-2">
           <Building2 className="h-6 w-6" />
@@ -92,25 +94,24 @@ const Navbar = () => {
                 <>
                   <NavigationMenuTrigger>{item.title}</NavigationMenuTrigger>
                   <NavigationMenuContent>
-                    <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
-                      {item.submenu.map((subItem) => (
-                        <li key={subItem.title}>
-                          <NavigationMenuLink asChild>
-                            <a
-                              className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
+                    <div className="left-0 right-0 top-full w-screen bg-white shadow-lg">
+                      <div className="w-full">
+                        <ul className="grid grid-cols-4 gap-4 p-6">
+                          {item.submenu.map((subItem) => (
+                            <ListItem
+                              key={subItem.id}
+                              title={subItem.title}
                               href={subItem.href}
+                              icon={subItem.icon}
+                              background={subItem.background}
+                              className="font-semibold text-gray-900"
                             >
-                              <div className="text-sm font-medium leading-none">
-                                {subItem.title}
-                              </div>
-                              <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
-                                {subItem.description}
-                              </p>
-                            </a>
-                          </NavigationMenuLink>
-                        </li>
-                      ))}
-                    </ul>
+                              {subItem.description}
+                            </ListItem>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
                   </NavigationMenuContent>
                 </>
               ) : (
@@ -155,6 +156,7 @@ const Navbar = () => {
             <CustomUserButton />
           </SignedIn>
         </div>
+        {/* Mobile menu */}
         <Sheet open={isOpen} onOpenChange={setIsOpen}>
           <SheetTrigger asChild>
             <Button variant="ghost" size="icon" className="md:hidden">
@@ -234,8 +236,11 @@ const Navbar = () => {
 
 const ListItem = React.forwardRef<
   React.ElementRef<"a">,
-  React.ComponentPropsWithoutRef<"a">
->(({ className, title, children, ...props }, ref) => {
+  React.ComponentPropsWithoutRef<"a"> & {
+    icon?: React.ElementType;
+    background?: string;
+  }
+>(({ className, title, icon: Icon, background, children, ...props }, ref) => {
   return (
     <li>
       <NavigationMenuLink asChild>
@@ -243,14 +248,27 @@ const ListItem = React.forwardRef<
           ref={ref}
           className={cn(
             "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
+            "flex flex-row sm:flex-col sm:gap-3",
             className,
           )}
           {...props}
         >
-          <div className="text-sm font-medium leading-none">{title}</div>
-          <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
-            {children}
-          </p>
+          {Icon && (
+            <div
+              className={cn(
+                "flex h-11 w-11 flex-none items-center justify-center rounded-lg bg-gray-50 group-hover:bg-white",
+                background,
+              )}
+            >
+              <Icon aria-hidden="true" className="h-6 w-6 text-white" />
+            </div>
+          )}
+          <div className="text-md font-medium leading-none">
+            {title}
+            <p className="mt-2 line-clamp-2 text-xs leading-snug text-muted-foreground">
+              {children}
+            </p>
+          </div>
         </a>
       </NavigationMenuLink>
     </li>

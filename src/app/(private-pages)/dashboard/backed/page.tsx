@@ -1,5 +1,7 @@
+import PageContainer from "~/components/page-container";
+
 const DashboardBackedPage = () => {
-  return <div>DashboardBackedPage</div>;
+  return <PageContainer>DashboardBackedPage</PageContainer>;
 };
 
 export default DashboardBackedPage;

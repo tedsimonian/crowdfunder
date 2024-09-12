@@ -1,10 +1,12 @@
 import { useMemo, Suspense } from "react";
-import HeaderHOC from "~/components/header-hoc";
 
 import Stats from "~/components/stats";
 import { type StatObject } from "~/components/ui/stat";
 import AllProjectsList from "~/components/all-projects-list";
-import AllProjectsSkeleton from "~/components/skeletons/all-projects-skeleton";
+import PageContainer from "~/components/page-container";
+import { Header, HeaderHOC } from "~/components/header";
+import Spacer from "~/components/ui/spacer";
+import ProjectsSkeleton from "~/components/skeletons/projects-skeleton";
 
 import { formatCurrency, formatNumber } from "~/lib/utils";
 import { type Tuple } from "~/types";
@@ -32,19 +34,22 @@ const HomePage = () => {
   );
 
   return (
-    <main>
-      <Stats stats={_stats} />
-      <div className="mb-12">
-        <HeaderHOC
-          header="All Projects"
-          subheading="Explore creative projects brought to you by passionate people"
-        >
-          <Suspense fallback={<AllProjectsSkeleton />}>
-            <AllProjectsList />
-          </Suspense>
-        </HeaderHOC>
-      </div>
-    </main>
+    <PageContainer className="mb-12">
+      <HeaderHOC
+        header="Bring a creative project to life"
+        subheading="on Fundmeister"
+      >
+        <Stats stats={_stats} />
+      </HeaderHOC>
+      <Spacer />
+      <Header
+        header="All Projects"
+        subheading="Explore creative projects brought to you by passionate people"
+      />
+      <Suspense fallback={<ProjectsSkeleton />}>
+        <AllProjectsList />
+      </Suspense>
+    </PageContainer>
   );
 };
 

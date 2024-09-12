@@ -9,15 +9,15 @@ import { WizardBackButton, WizardNextButton } from "~/components/wizard";
 import { FormSelect } from "~/components/form";
 
 import { useWizard } from "~/hooks/useWizard";
-import _categories from "~/data/_categories.json";
-import { type CategoryType, type StartStore } from "../types";
+import { categories as _categories } from "~/data/categories";
+import { type StartStore } from "../types";
 import { StartCategoryFormSchema } from "../_schemas";
 
 const CategoryForm = () => {
   const { handleBack, handleNext, store, updateStore } =
     useWizard<StartStore>();
 
-  const categories = _categories as CategoryType[];
+  const categories = _categories;
 
   const form = useForm<z.infer<typeof StartCategoryFormSchema>>({
     resolver: zodResolver(StartCategoryFormSchema),

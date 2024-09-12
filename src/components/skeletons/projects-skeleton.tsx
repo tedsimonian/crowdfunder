@@ -1,7 +1,7 @@
 import ThreeColumns from "../ui/three-columns";
 import ProjectCardSkeleton from "./project-card-skeleton";
 
-const AllProjectsSkeleton = () => {
+const ProjectsSkeleton = () => {
   return (
     <ThreeColumns>
       {Array(6).map((_, index) => (
@@ -11,4 +11,4 @@ const AllProjectsSkeleton = () => {
   );
 };
 
-export default AllProjectsSkeleton;
+export default ProjectsSkeleton;

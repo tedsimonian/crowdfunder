@@ -1,22 +1,17 @@
-import HeaderHOC from "~/components/header-hoc";
+import { Suspense } from "react";
 
-import {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-  CardContent,
-  CardFooter,
-} from "~/components/ui/card";
-import ThreeColumns from "~/components/ui/three-columns";
+import HeaderHOC from "~/components/header/header-hoc";
+import PageContainer from "~/components/page-container";
+import CategoryProjectsList from "~/components/category-projects-list";
+import ProjectsSkeleton from "~/components/skeletons/projects-skeleton";
 
 import { type DynamicPageProps } from "~/types";
-import _categories from "~/data/_categories.json";
+import { categories } from "~/data/categories";
 
 type CategoryPageProps = DynamicPageProps<{ slug: string }>;
 
 const CategoryPage = ({ params }: CategoryPageProps) => {
-  const _category = _categories.find((cat) => cat.id === params.slug);
+  const _category = categories.find((cat) => cat.id === params.slug);
   const headerText = _category
     ? `${_category?.label} Projects`
     : "All Projects";
@@ -25,32 +20,13 @@ const CategoryPage = ({ params }: CategoryPageProps) => {
     "Explore creative projects brought to you by passionate people";
 
   return (
-    <div className="mb-12">
+    <PageContainer>
       <HeaderHOC header={headerText} subheading={subheadingText}>
-        <ThreeColumns>
-          <SampleCard />
-          <SampleCard />
-          <SampleCard />
-        </ThreeColumns>
+        <Suspense fallback={<ProjectsSkeleton />}>
+          <CategoryProjectsList category={params.slug} />
+        </Suspense>
       </HeaderHOC>
-    </div>
-  );
-};
-
-const SampleCard = () => {
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Card Title</CardTitle>
-        <CardDescription>Card Description</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <p>Card Content</p>
-      </CardContent>
-      <CardFooter>
-        <p>Card Footer</p>
-      </CardFooter>
-    </Card>
+    </PageContainer>
   );
 };
 
