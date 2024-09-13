@@ -11,7 +11,6 @@ import {
 
 import { Button } from "~/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "~/components/ui/sheet";
-import Container from "~/components/ui/container";
 import RoutedBreadCrumb from "~/components/routed-bread-crumb";
 import { LinksList, type NavItem } from "./_components/navigation-links";
 
@@ -43,8 +42,8 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
           </div>
         </div>
       </div>
-      <div className="flex flex-col">
-        <header className="flex items-center gap-4 p-2 sm:p-4 lg:px-6">
+      <div className="flex flex-col gap-4 p-2 sm:p-4 lg:px-6">
+        <div className="flex items-center gap-4">
           <RoutedBreadCrumb className="hidden md:flex" />
           <Sheet>
             <SheetTrigger asChild>
@@ -63,8 +62,8 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
               </nav>
             </SheetContent>
           </Sheet>
-        </header>
-        <Container>{children}</Container>
+        </div>
+        <main>{children}</main>
       </div>
     </div>
   );

@@ -1,7 +1,7 @@
 export const oneDayInSeconds = 60 * 60 * 24;
 export const companyName = "Fundmeister";
 
-// 5% fee for each project succesfully funded
+// 5% fee for each project successfully funded
 export const fundmeisterFee = 0.05;
 
 export enum ProjectStatusColor {

@@ -220,6 +220,21 @@ export const formatNumber = (number: number) =>
   Intl.NumberFormat("en-US").format(number);
 
 /**
+ * Format a status string
+ * @param status - The status to format
+ * @example "PENDING" -> "Pending"
+ * @example "REVISION_NEEDED" -> "Revision Needed"
+ * @returns The formatted status
+ */
+export const formatStatus = (status: string) => {
+  return status
+    .toLowerCase()
+    .split("_")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
+};
+
+/**
  * Format a number into a currency string
  * @param number - The number to format
  * @example 1000 -> "$1,000"
