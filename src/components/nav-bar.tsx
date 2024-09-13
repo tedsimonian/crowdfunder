@@ -86,7 +86,7 @@ const Navbar = () => {
         </Link>
       </div>
 
-      <NavigationMenu className="hidden md:flex">
+      <NavigationMenu className="hidden md:flex" fullWidth>
         <NavigationMenuList>
           {menuItems.map((item) => (
             <NavigationMenuItem key={item.title}>
@@ -94,23 +94,21 @@ const Navbar = () => {
                 <>
                   <NavigationMenuTrigger>{item.title}</NavigationMenuTrigger>
                   <NavigationMenuContent>
-                    <div className="left-0 right-0 top-full w-screen bg-white shadow-lg">
-                      <div className="w-full">
-                        <ul className="grid grid-cols-4 gap-4 p-6">
-                          {item.submenu.map((subItem) => (
-                            <ListItem
-                              key={subItem.id}
-                              title={subItem.title}
-                              href={subItem.href}
-                              icon={subItem.icon}
-                              background={subItem.background}
-                              className="font-semibold text-gray-900"
-                            >
-                              {subItem.description}
-                            </ListItem>
-                          ))}
-                        </ul>
-                      </div>
+                    <div className="w-screen sm:max-w-2xl lg:max-w-5xl">
+                      <ul className="grid grid-cols-4 gap-4 p-6">
+                        {item.submenu.map((subItem) => (
+                          <ListItem
+                            key={subItem.id}
+                            title={subItem.title}
+                            href={subItem.href}
+                            icon={subItem.icon}
+                            background={subItem.background}
+                            className="font-semibold text-gray-900"
+                          >
+                            {subItem.description}
+                          </ListItem>
+                        ))}
+                      </ul>
                     </div>
                   </NavigationMenuContent>
                 </>

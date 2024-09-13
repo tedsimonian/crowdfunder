@@ -46,6 +46,7 @@ const HomePage = () => {
         header="All Projects"
         subheading="Explore creative projects brought to you by passionate people"
       />
+      <Spacer />
       <Suspense fallback={<ProjectsSkeleton />}>
         <AllProjectsList />
       </Suspense>

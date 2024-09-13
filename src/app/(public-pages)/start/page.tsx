@@ -9,8 +9,8 @@ import Wizard from "~/components/wizard/wizard";
 import TitleForm from "./_components/title-form";
 import CategoryForm from "./_components/category-form";
 import LocationForm from "./_components/location-form";
-
 import ClientOnly from "~/components/client-only";
+
 import { startStoreAtom } from "~/state/atoms";
 import { type StartStore } from "./types";
 

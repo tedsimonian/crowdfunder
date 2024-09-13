@@ -15,15 +15,12 @@ const CategoryProjectsList = async ({
   category,
 }: CategoryProjectsListProps) => {
   const projects = await getProjectsByCategory(category);
-
+  const isEmpty = projects.length === 0;
   // Create an end date 1 day from now
   const endDate = new Date(Date.now() + 72 * 60 * 60 * 1000);
 
   return (
-    <Fallback
-      shouldShow={projects.length === 0}
-      fallback={<EmptyProjectList />}
-    >
+    <Fallback shouldShow={!isEmpty} fallback={<EmptyProjectList />}>
       <ThreeColumns>
         {projects.map((project) => (
           <ProjectCard

@@ -10,12 +10,12 @@ import { getProjects } from "~/server/queries";
 const AllProjectsList = async () => {
   const projects = await getProjects();
 
-  const isEmptyProjects = projects.length === 0;
+  const isEmpty = projects.length === 0;
   // Create an end date 1 day from now
   const endDate = new Date(Date.now() + 72 * 60 * 60 * 1000);
 
   return (
-    <Fallback shouldShow={isEmptyProjects} fallback={<EmptyProjectList />}>
+    <Fallback shouldShow={!isEmpty} fallback={<EmptyProjectList />}>
       <ThreeColumns>
         {projects.map((project) => (
           <ProjectCard
