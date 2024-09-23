@@ -99,7 +99,7 @@ export const projects = createTable(
     campaignEndDate: timestamp("campaignEndDate"),
     currency: varchar("currency", { length: 3 }),
     goalAmount: decimal("goalAmount", { precision: 65, scale: 30 }),
-    slug: varchar("slug", { length: 255 }).unique(),
+    slug: varchar("slug", { length: 255 }).unique().notNull(),
     pinned: boolean("pinned").default(false),
     deleted: boolean("deleted").default(false),
     launchDate: timestamp("launchDate"),

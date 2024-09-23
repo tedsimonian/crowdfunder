@@ -12,6 +12,9 @@ export enum ErrorType {
   BAD_REQUEST = "BAD_REQUEST",
   SIGN_IN_REQUIRED = "SIGN_IN_REQUIRED",
   PROJECT_CREATION_FAILED = "PROJECT_CREATION_FAILED",
+  PROJECT_DELETION_FAILED = "PROJECT_DELETION_FAILED",
+  PROJECT_NOT_FOUND = "PROJECT_NOT_FOUND",
+  PROJECT_BAD_STATUS = "PROJECT_BAD_STATUS",
 }
 
 export const ERRORS: Record<ErrorType, ErrorDetails> = {
@@ -48,6 +51,21 @@ export const ERRORS: Record<ErrorType, ErrorDetails> = {
   [ErrorType.PROJECT_CREATION_FAILED]: {
     type: ErrorType.PROJECT_CREATION_FAILED,
     message: "Failed to create project. Please try again.",
+    statusCode: 500,
+  },
+  [ErrorType.PROJECT_DELETION_FAILED]: {
+    type: ErrorType.PROJECT_DELETION_FAILED,
+    message: "Failed to delete project. Double check the project status.",
+    statusCode: 500,
+  },
+  [ErrorType.PROJECT_NOT_FOUND]: {
+    type: ErrorType.PROJECT_NOT_FOUND,
+    message: "Project not found.",
+    statusCode: 504,
+  },
+  [ErrorType.PROJECT_BAD_STATUS]: {
+    type: ErrorType.PROJECT_BAD_STATUS,
+    message: "Failed action. Double check the project status.",
     statusCode: 500,
   },
 };

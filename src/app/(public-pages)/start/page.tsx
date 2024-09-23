@@ -13,6 +13,7 @@ import ClientOnly from "~/components/client-only";
 
 import { startStoreAtom } from "~/state/atoms";
 import { type StartStore } from "./types";
+import PageContainer from "~/components/page-container";
 
 const steps = [
   {
@@ -41,7 +42,7 @@ export default function StartPage() {
   };
 
   return (
-    <main className="container mx-auto px-4 py-8">
+    <PageContainer>
       <HeadingCentered
         line1="Let's get started!"
         line2="We just need to collect some basic information first"
@@ -59,6 +60,6 @@ export default function StartPage() {
           </Wizard.Pages>
         </Wizard>
       </ClientOnly>
-    </main>
+    </PageContainer>
   );
 }

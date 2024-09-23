@@ -27,7 +27,6 @@ export const onStartFormSubmitAction = async (
 
   try {
     const project = await createProject(parsed.data);
-    console.log("Project created successfully:", project);
     return {
       message: "Project created successfully",
       description: "Redirecting to your project...",

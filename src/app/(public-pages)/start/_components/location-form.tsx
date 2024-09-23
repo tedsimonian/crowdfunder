@@ -40,9 +40,12 @@ const LocationForm = () => {
       if (state.description) {
         toast.success(state.message, {
           description: state.description,
+          richColors: true,
         });
       } else {
-        toast.success(state.message);
+        toast.success(state.message, {
+          richColors: true,
+        });
       }
       // reset the start store
       setStartStore({});
@@ -52,9 +55,12 @@ const LocationForm = () => {
       if (state.description) {
         toast.error(message, {
           description: state.description,
+          richColors: true,
         });
       } else {
-        toast.error(message);
+        toast.error(message, {
+          richColors: true,
+        });
       }
       setIsSubmitting(false);
     }

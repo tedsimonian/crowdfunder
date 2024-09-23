@@ -3,6 +3,9 @@ import moment from "moment";
 import slugifylib from "slugify";
 import { twMerge } from "tailwind-merge";
 
+import { ProjectStatus } from "~/server/db/schema";
+import { type ProjectStatusType } from "~/types";
+
 /**
  * Merge class names
  * @param inputs - The class names to merge
@@ -180,6 +183,19 @@ export const printLocalDateString = (
 };
 
 /**
+ * Get the number of days left between now and the end date
+ * @param endDate - The end date
+ * @example new Date() -> 0
+ * @returns The number of days left between the current date and the end date
+ */
+export const getDaysLeft = (endDate: Date) => {
+  const end = moment(endDate);
+  const start = moment(new Date());
+  const days = end.diff(start, "days");
+  return days;
+};
+
+/**
  * Get the initials of a name
  * @param name - The name to get the initials from
  * @example "John Doe" -> "JD"
@@ -310,5 +326,25 @@ export const getLocalStorage = (key: string) => {
 export const setLocalStorage = (key: string, value: string) => {
   if (typeof window !== "undefined") {
     localStorage.setItem(key, value);
+  }
+};
+
+export const getStatusBadgeVariant = (status: ProjectStatusType) => {
+  switch (status) {
+    case ProjectStatus.LIVE:
+    case ProjectStatus.FUNDED:
+      return "default";
+    case ProjectStatus.PENDING:
+    case ProjectStatus.SUBMITTED:
+    case ProjectStatus.APPROVED:
+      return "secondary";
+    case ProjectStatus.REVISION_NEEDED:
+    case ProjectStatus.CANCELLED:
+    case ProjectStatus.NOT_FUNDED:
+      return "destructive";
+    case ProjectStatus.DRAFT:
+      return "outline";
+    default:
+      return "default";
   }
 };

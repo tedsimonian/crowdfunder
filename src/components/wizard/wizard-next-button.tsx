@@ -9,7 +9,6 @@ import { useWizard } from "~/hooks/useWizard";
 type WizardNextButtonProps = {
   disabled?: boolean;
   loading?: boolean;
-  submitToastMessage?: string;
 };
 
 const WizardNextButton = (props: WizardNextButtonProps) => {

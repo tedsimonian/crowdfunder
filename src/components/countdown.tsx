@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import { Clock } from "lucide-react";
 
 type CountdownProps = {
-  endDate: Date;
-  endText: string;
+  endDate?: Date | null;
+  endText?: string | null;
 };
 
 const Countdown = ({ endDate, endText }: CountdownProps) => {
@@ -15,7 +15,7 @@ const Countdown = ({ endDate, endText }: CountdownProps) => {
   useEffect(() => {
     const timer = setInterval(() => {
       const now = new Date();
-      const difference = endDate.getTime() - now.getTime();
+      const difference = endDate ? endDate.getTime() - now.getTime() : 0;
 
       if (difference > 0) {
         const days = Math.floor(difference / (1000 * 60 * 60 * 24));
@@ -45,8 +45,12 @@ const Countdown = ({ endDate, endText }: CountdownProps) => {
     return () => clearInterval(timer);
   }, [endDate]);
 
+  if (!endDate) {
+    return <span className="text-muted-foreground">N/A</span>;
+  }
+
   if (hasEnded) {
-    return <span className="text-destructive">{endText}</span>;
+    return <span className="text-destructive">{endText ?? "Ended"}</span>;
   }
 
   return (

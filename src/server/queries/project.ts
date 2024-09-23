@@ -1,15 +1,13 @@
 import "server-only";
 
-import { eq } from "drizzle-orm";
+import { eq, and } from "drizzle-orm";
 import { auth } from "@clerk/nextjs/server";
 
 import { db } from "~/server/db";
-import { projects } from "../db/schema";
+import { projects, ProjectStatus } from "../db/schema";
 import { slugify } from "~/lib/utils";
-import { throwCustomError } from "~/lib/customer-error";
-
-export type Project = typeof projects.$inferSelect; // return type when queried
-export type NewProject = Omit<typeof projects.$inferInsert, "slug" | "userId">; // insert type
+import { throwCustomError } from "~/lib/custom-error";
+import { type ProjectStatusType, type NewProject } from "~/types";
 
 export const getProjects = async () => {
   return db.query.projects.findMany();
@@ -18,6 +16,22 @@ export const getProjects = async () => {
 export const getProjectsByCategory = async (category: string) => {
   return db.query.projects.findMany({
     where: eq(projects.category, category),
+  });
+};
+
+export const getProjectByIdAndSlug = async (id: string, slug: string) => {
+  return db.query.projects.findFirst({
+    where: and(eq(projects.id, id), eq(projects.slug, slug)),
+  });
+};
+
+export const getMyProjects = async () => {
+  const user = auth();
+
+  if (!user.userId) throwCustomError("UNAUTHORIZED");
+
+  return db.query.projects.findMany({
+    where: eq(projects.userId, user.userId),
   });
 };
 
@@ -56,4 +70,82 @@ export const createProject = async (data: NewProject) => {
     console.error("Error creating project:", error);
     throwCustomError("PROJECT_CREATION_FAILED");
   }
+};
+
+export const deleteProject = async (id: string) => {
+  const user = auth();
+
+  if (!user.userId) throwCustomError("SIGN_IN_REQUIRED");
+
+  return db.transaction(async (tx) => {
+    const project = await tx
+      .select()
+      .from(projects)
+      .where(and(eq(projects.id, id), eq(projects.userId, user.userId)))
+      .limit(1);
+
+    // Check if the project exists
+    if (project.length === 0) throwCustomError("PROJECT_NOT_FOUND");
+
+    const foundProject = project[0]!;
+
+    // Check if the project belongs to the user
+    if (foundProject.userId !== user.userId) throwCustomError("UNAUTHORIZED");
+
+    const projectStatus = foundProject.status as ProjectStatusType;
+
+    switch (projectStatus) {
+      case ProjectStatus.DRAFT:
+        return tx
+          .delete(projects)
+          .where(and(eq(projects.id, id), eq(projects.userId, user.userId)))
+          .returning({
+            id: projects.id,
+            slug: projects.slug,
+            title: projects.title,
+          });
+      case ProjectStatus.SUBMITTED:
+        throwCustomError(
+          "PROJECT_BAD_STATUS",
+          "You can't delete a submitted project.",
+        );
+      case ProjectStatus.PENDING:
+        throwCustomError(
+          "PROJECT_BAD_STATUS",
+          "You can't delete a pending project.",
+        );
+      case ProjectStatus.REVISION_NEEDED:
+        throwCustomError(
+          "PROJECT_BAD_STATUS",
+          "You can't delete a revision needed project.",
+        );
+      case ProjectStatus.APPROVED:
+        throwCustomError(
+          "PROJECT_BAD_STATUS",
+          "You can't delete an approved project.",
+        );
+      case ProjectStatus.LIVE:
+        throwCustomError(
+          "PROJECT_BAD_STATUS",
+          "You can't delete a live project.",
+        );
+      case ProjectStatus.FUNDED:
+        throwCustomError(
+          "PROJECT_BAD_STATUS",
+          "You can't delete a funded project.",
+        );
+      case ProjectStatus.NOT_FUNDED:
+        throwCustomError(
+          "PROJECT_BAD_STATUS",
+          "You can't delete a not funded project.",
+        );
+      case ProjectStatus.CANCELLED:
+        throwCustomError(
+          "PROJECT_BAD_STATUS",
+          "You can't delete a cancelled project.",
+        );
+      default:
+        throwCustomError("PROJECT_DELETION_FAILED");
+    }
+  });
 };

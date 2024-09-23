@@ -84,7 +84,7 @@ const StepCircle = (props: StepCircleProps) => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: 0.1 }}
           >
             <CheckIcon className="h-6 w-6 text-primary-foreground" />
           </motion.span>
@@ -98,7 +98,7 @@ const StepCircle = (props: StepCircleProps) => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: 0.1 }}
           >
             {counterText}
           </motion.span>

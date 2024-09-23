@@ -72,8 +72,6 @@ const Navbar = () => {
         href: "#",
         submenu: generateCategoryItems(),
       },
-      { id: "about", title: "About", href: "/about" },
-      { id: "contact", title: "Contact", href: "/contact" },
     ];
   }, [generateCategoryItems]);
 
