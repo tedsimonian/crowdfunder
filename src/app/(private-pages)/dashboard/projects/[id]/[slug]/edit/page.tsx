@@ -1,13 +1,19 @@
 import { type DynamicPageProps } from "~/types";
 
 type DashboardProjectsEditPageProps = DynamicPageProps<{
-  projectId: string;
+  id: string;
+  slug: string;
 }>;
 
 const DashboardProjectsEditPage = ({
   params,
 }: DashboardProjectsEditPageProps) => {
-  return <div>DashboardProjectsEditPage {params.projectId}</div>;
+  const { id, slug } = params;
+  return (
+    <div>
+      DashboardProjectsEditPage {id} {slug}
+    </div>
+  );
 };
 
 export default DashboardProjectsEditPage;

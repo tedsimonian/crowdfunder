@@ -67,8 +67,8 @@ const Navbar = () => {
     return [
       { id: "home", title: "Home", href: "/" },
       {
-        id: "products",
-        title: "Products",
+        id: "projects",
+        title: "Projects",
         href: "#",
         submenu: generateCategoryItems(),
       },

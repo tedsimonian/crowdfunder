@@ -5,9 +5,10 @@ import { deleteProject } from "~/server/queries";
 
 export const onDeleteProjectAction = async (
   projectId: string,
+  slug: string,
 ): Promise<ActionState> => {
   try {
-    const deletedProjects = await deleteProject(projectId);
+    const deletedProjects = await deleteProject(projectId, slug);
     const deletedProject = deletedProjects[0]!;
 
     return {

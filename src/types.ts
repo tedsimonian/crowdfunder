@@ -8,7 +8,7 @@ export type Tuple<
   R extends T[] = [],
 > = R["length"] extends N ? R : Tuple<T, N, [T, ...R]>;
 
-export type DynamicPageProps<T extends Record<string, string>> = {
+export type DynamicPageProps<T extends Record<string, string | string[]>> = {
   params: T;
 };
 

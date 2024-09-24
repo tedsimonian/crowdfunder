@@ -80,12 +80,16 @@ const MyProjectCard = ({ project }: MyProjectCardProps) => {
   });
 
   useEffect(() => {
-    if (actionState.success) {
+    if (actionState.toastId) {
       toast.dismiss(actionState.toastId);
+    }
+
+    if (actionState.success) {
       toast.success(actionState.message, {
         richColors: true,
       });
       setIsVisible(false);
+      router.refresh();
     } else if (actionState.error) {
       toast.error(actionState.message, {
         richColors: true,
@@ -97,15 +101,15 @@ const MyProjectCard = ({ project }: MyProjectCardProps) => {
     router.push(`/projects/${projectId}/${slug}`);
   };
 
-  const handleEditProject = (projectId: string) => {
-    router.push(`/dashboard/projects/${projectId}/edit`);
+  const handleEditProject = (projectId: string, slug: string) => {
+    router.push(`/dashboard/projects/${projectId}/${slug}/edit`);
   };
 
-  const handleDeleteProject = async (projectId: string) => {
+  const handleDeleteProject = async (projectId: string, slug: string) => {
     const toastId = toast.loading("Deleting project...", {
       richColors: true,
     });
-    const state = await onDeleteProjectAction(projectId);
+    const state = await onDeleteProjectAction(projectId, slug);
     setActionState({ ...state, toastId });
   };
 
@@ -116,14 +120,15 @@ const MyProjectCard = ({ project }: MyProjectCardProps) => {
         onClick: () => handleViewProject(project.id, project.slug),
       }}
       edit={{
-        onClick: () => handleEditProject(project.id),
+        onClick: () => handleEditProject(project.id, project.slug),
       }}
       destructive={{
         alertButtonLabel: "Delete",
         alertDescription:
           "This action cannot be undone. This will permanently delete the project.",
         alertTitle: `Are you sure you want to delete ${project.title}?`,
-        onConfirm: async () => await handleDeleteProject(project.id),
+        onConfirm: async () =>
+          await handleDeleteProject(project.id, project.slug),
       }}
     >
       <BaseCard project={project} />

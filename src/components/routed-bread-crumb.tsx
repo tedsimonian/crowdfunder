@@ -20,15 +20,17 @@ type RoutedBreadCrumbProps = {
 const RoutedBreadCrumb = ({ className }: RoutedBreadCrumbProps) => {
   const pathname = usePathname();
 
-  const segments = useMemo(
-    () => pathname.split("/").filter((segment) => segment !== ""),
-    [pathname],
-  );
+  const segments = useMemo(() => {
+    const rawSegments = pathname.split("/").filter((segment) => segment !== "");
+    return rawSegments.map(maskUUID).filter((segment) => segment);
+  }, [pathname]);
 
   return (
     <Breadcrumb className={className}>
       <BreadcrumbList>
         {segments.map((segment, index) => {
+          if (segment === null) return null;
+
           const href = `/${segments.slice(0, index + 1).join("/")}`;
           const isLast = index === segments.length - 1;
           const isFirst = index === 0;
@@ -53,6 +55,13 @@ const RoutedBreadCrumb = ({ className }: RoutedBreadCrumbProps) => {
       </BreadcrumbList>
     </Breadcrumb>
   );
+};
+
+// Function to mask UUID
+const maskUUID = (segment: string) => {
+  const uuidRegex =
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  return uuidRegex.test(segment) ? null : segment;
 };
 
 export default RoutedBreadCrumb;

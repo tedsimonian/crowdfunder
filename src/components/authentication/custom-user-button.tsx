@@ -10,7 +10,16 @@ type CustomUserButtonProps = {
 const CustomUserButton = (props: CustomUserButtonProps) => {
   return (
     <header>
-      <UserButton {...props}>
+      <UserButton
+        {...props}
+        appearance={{
+          elements: {
+            userButtonPopoverCard: {
+              pointerEvents: "initial",
+            },
+          },
+        }}
+      >
         <UserButton.MenuItems>
           <UserButton.Link
             label="Dashboard"

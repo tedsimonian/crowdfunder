@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Eye, Pencil, Trash2 } from "lucide-react";
+import { Eye, Pencil, Trash2, MoreVertical } from "lucide-react";
 
 import { Button } from "~/components/ui/button";
 import {
@@ -15,6 +15,12 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "~/components/ui/alert-dialog";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "~/components/ui/dropdown-menu";
 
 type HoverOverlayProps = {
   children: React.ReactNode;
@@ -45,6 +51,7 @@ const defaultAlertButtonLabel = "Delete";
 const ContextHoverOverlay = (props: HoverOverlayProps) => {
   const { children, view, edit, destructive, isVisible } = props;
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+  const [isOverlayVisible, setIsOverlayVisible] = useState(false);
 
   // Ensure only one child is passed
   const child = React.Children.only(children);
@@ -59,10 +66,44 @@ const ContextHoverOverlay = (props: HoverOverlayProps) => {
           transition={{ duration: 1 }}
         >
           {child}
+          <div className="absolute right-2 top-2 md:hidden">
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon">
+                  <MoreVertical className="h-4 w-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                {view && (
+                  <DropdownMenuItem onClick={view.onClick}>
+                    <Eye className="mr-2 h-4 w-4" />
+                    {view.buttonLabel ?? "View"}
+                  </DropdownMenuItem>
+                )}
+                {edit && (
+                  <DropdownMenuItem onClick={edit.onClick}>
+                    <Pencil className="mr-2 h-4 w-4" />
+                    {edit.buttonLabel ?? "Edit"}
+                  </DropdownMenuItem>
+                )}
+                {destructive && (
+                  <DropdownMenuItem
+                    onClick={() => setIsDeleteDialogOpen(true)}
+                    className="text-destructive"
+                  >
+                    <Trash2 className="mr-2 h-4 w-4" />
+                    {destructive.buttonLabel ?? "Delete"}
+                  </DropdownMenuItem>
+                )}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
           <motion.div
-            className="absolute inset-0 flex flex-col justify-between bg-black bg-opacity-50 p-4 opacity-0 transition-opacity group-hover:opacity-100"
+            className="absolute inset-0 flex hidden flex-col justify-between bg-black bg-opacity-50 p-4 opacity-0 transition-opacity group-hover:opacity-100 md:flex"
             initial={{ opacity: 0 }}
-            whileHover={{ opacity: 1 }}
+            animate={{ opacity: isOverlayVisible ? 1 : 0 }}
+            onHoverStart={() => setIsOverlayVisible(true)}
+            onHoverEnd={() => setIsOverlayVisible(false)}
           >
             <div className="flex justify-end space-x-2">
               {view && (

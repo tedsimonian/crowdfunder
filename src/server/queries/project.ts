@@ -72,7 +72,7 @@ export const createProject = async (data: NewProject) => {
   }
 };
 
-export const deleteProject = async (id: string) => {
+export const deleteProject = async (id: string, slug: string) => {
   const user = auth();
 
   if (!user.userId) throwCustomError("SIGN_IN_REQUIRED");
@@ -81,7 +81,7 @@ export const deleteProject = async (id: string) => {
     const project = await tx
       .select()
       .from(projects)
-      .where(and(eq(projects.id, id), eq(projects.userId, user.userId)))
+      .where(and(eq(projects.id, id), eq(projects.slug, slug)))
       .limit(1);
 
     // Check if the project exists
