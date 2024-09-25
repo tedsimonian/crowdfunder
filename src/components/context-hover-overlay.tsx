@@ -99,7 +99,7 @@ const ContextHoverOverlay = (props: HoverOverlayProps) => {
             </DropdownMenu>
           </div>
           <motion.div
-            className="absolute inset-0 flex hidden flex-col justify-between bg-black bg-opacity-50 p-4 opacity-0 transition-opacity group-hover:opacity-100 md:flex"
+            className="absolute inset-0 flex-col justify-between bg-black bg-opacity-50 p-4 opacity-0 transition-opacity group-hover:opacity-100 md:flex"
             initial={{ opacity: 0 }}
             animate={{ opacity: isOverlayVisible ? 1 : 0 }}
             onHoverStart={() => setIsOverlayVisible(true)}
