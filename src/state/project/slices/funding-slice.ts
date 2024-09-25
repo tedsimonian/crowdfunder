@@ -1,15 +1,6 @@
 import { type StateCreator } from "zustand";
 
-type BudgetPhase = "FUNDING" | "MAKING" | "FULFILLING" | "OTHER";
-
-type Budget = {
-  id?: string;
-  category: string;
-  description?: string;
-  phase: BudgetPhase;
-  estimatedCost: number;
-  currency: string;
-};
+import { type Budget } from "~/types";
 
 type FundingState = {
   goalAmount: number | null;

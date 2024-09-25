@@ -1,23 +1,6 @@
 import { type StateCreator } from "zustand";
 
-type Shipping = "NO_SHIPPING" | "SPECIFIC_COUNTRIES" | "ANYWHERE";
-
-type RewardItem = {
-  id?: string;
-  title: string;
-  quantity: number;
-};
-
-type Reward = {
-  id?: string;
-  title: string;
-  amount: number;
-  description: string | null;
-  items?: Array<RewardItem>;
-  shipping: Shipping;
-  estimatedDelivery: Date | null;
-  quantity: number;
-};
+import { type Reward } from "~/types";
 
 type RewardsState = {
   rewards: Array<Reward>;

@@ -1,11 +1,6 @@
 import { type StateCreator } from "zustand";
 
-type Milestone = {
-  id?: string;
-  title: string;
-  description: string | null;
-  deliveryDate: Date | null;
-};
+import { type Milestone } from "~/types";
 
 type MilestoneState = {
   milestones: Array<Milestone>;

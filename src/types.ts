@@ -1,4 +1,8 @@
-import { type projects, type ProjectStatus } from "./server/db/schema";
+import {
+  type projects,
+  type ProjectStatus,
+  type BudgetPhase,
+} from "./server/db/schema";
 
 // Custom type guard for Arrays of specific lengths
 // prevents accessing indexes out of the boundaries.
@@ -38,3 +42,40 @@ export type Project = typeof projects.$inferSelect; // return type when queried
 export type NewProject = Omit<typeof projects.$inferInsert, "slug" | "userId">; // insert type
 export type ProjectStatusType =
   (typeof ProjectStatus)[keyof typeof ProjectStatus];
+
+export type BudgetPhaseType = (typeof BudgetPhase)[keyof typeof BudgetPhase];
+
+export type Budget = {
+  id?: string;
+  category: string;
+  description?: string;
+  phase: BudgetPhaseType;
+  estimatedCost: number;
+  currency: string;
+};
+
+export type Milestone = {
+  id?: string;
+  title: string;
+  description: string | null;
+  deliveryDate: Date | null;
+};
+
+export type Shipping = "NO_SHIPPING" | "SPECIFIC_COUNTRIES" | "ANYWHERE";
+
+export type RewardItem = {
+  id?: string;
+  title: string;
+  quantity: number;
+};
+
+export type Reward = {
+  id?: string;
+  title: string;
+  amount: number;
+  description: string | null;
+  items?: Array<RewardItem>;
+  shipping: Shipping;
+  estimatedDelivery: Date | null;
+  quantity: number;
+};
