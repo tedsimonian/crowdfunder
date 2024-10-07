@@ -22,7 +22,7 @@ import {
   type Project,
   type ActionState,
 } from "~/types";
-import { onDeleteProjectAction } from "../projects/_actions/on-delete-project";
+import { onDeleteProjectAction } from "../projects/_actions/on-delete-project-action";
 
 type MyProjectCardProps = {
   project: Project;

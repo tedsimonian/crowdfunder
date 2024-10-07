@@ -27,7 +27,7 @@ import {
 } from "~/components/ui/popover";
 
 import { cn } from "~/lib/utils";
-import { type ReactHookFormControlProps } from "./types";
+import { type ReactHookFormControlProps } from "~/types";
 
 type Option = {
   label: string;
@@ -51,12 +51,14 @@ const FormCombobox = <T extends FieldValues>(props: FormComboboxProps<T>) => {
     buttonLabel,
     emptyMessage,
     required,
+    disabled,
   } = props;
 
   return (
     <FormField
       control={control}
       name={name}
+      disabled={disabled}
       render={({ field }) => (
         <FormItem className="flex flex-col">
           <FormLabel>{`${label}${required ? "*" : ""}`}</FormLabel>
@@ -81,7 +83,7 @@ const FormCombobox = <T extends FieldValues>(props: FormComboboxProps<T>) => {
             </PopoverTrigger>
             <PopoverContent className="w-[200px] p-0">
               <Command>
-                <CommandInput placeholder={placeholder} />
+                <CommandInput placeholder={placeholder} disabled={disabled} />
                 <CommandList>
                   <CommandEmpty>{emptyMessage}</CommandEmpty>
                   <CommandGroup>

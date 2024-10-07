@@ -1,82 +1,243 @@
 "use client";
 
+import { useEffect, useMemo, useState } from "react";
+import { useFormState } from "react-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import * as z from "zod";
+import { toast } from "sonner";
+import Image from "next/image";
 
+import { Button } from "~/components/ui/button";
 import {
   Form,
   FormControl,
-  FormField,
   FormItem,
   FormLabel,
   FormMessage,
 } from "~/components/ui/form";
-import { Input } from "~/components/ui/input";
-import { Textarea } from "~/components/ui/textarea";
-import { Button } from "~/components/ui/button";
+import {
+  FormCombobox,
+  FormInput,
+  FormIssues,
+  FormSelect,
+  FormTextArea,
+} from "~/components/form";
 
+import { BasicFormSchema } from "~/schemas";
 import { useProjectStore } from "~/state/project/project-store";
+import { onBasicFormSaveAction } from "../../_actions/on-basic-form-save-action";
+import { UploadDropzone } from "~/lib/uploadthing";
+import { type BasicFormSchemaType } from "~/types";
+import { toFormData } from "~/lib/utils";
 
-const basicSchema = z.object({
-  title: z.string().min(1, "Title is required"),
-  description: z.string().min(1, "Description is required"),
-  subtitle: z.string().nullable().optional(),
-  category: z.string().optional(),
-  subcategory: z.string().optional(),
-  location: z.string().optional(),
-  image: z.any().optional(),
-  campaignEndDate: z.date().nullable().optional(),
-});
+import { categories as _categories } from "~/data/categories";
+import _countries from "~/data/countries.json";
 
 const BasicForm = () => {
   const { basic, project } = useProjectStore();
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const { updateProgress } = project;
-  const { updateAll } = basic;
+  const { updateAll, updateImage } = basic;
 
-  const form = useForm<z.infer<typeof basicSchema>>({
-    resolver: zodResolver(basicSchema),
-    defaultValues: basic,
+  const [state, formAction] = useFormState(onBasicFormSaveAction, {
+    message: "",
+    success: false,
+    error: false,
   });
 
-  const onSubmit = async (data: z.infer<typeof basicSchema>) => {
-    updateAll(data);
+  const form = useForm<BasicFormSchemaType>({
+    resolver: zodResolver(BasicFormSchema),
+    defaultValues: {
+      title: basic.title,
+      description: basic.description,
+      subtitle: basic.subtitle ?? "",
+      category: basic.category,
+      subcategory: basic.subcategory,
+      location: basic.location,
+      campaignEndDate: basic.campaignEndDate,
+    },
+  });
+
+  useEffect(() => {
+    if (state.success) {
+      if (state.description) {
+        toast.success(state.message, {
+          description: state.description,
+          richColors: true,
+        });
+      } else {
+        toast.success(state.message, {
+          richColors: true,
+        });
+      }
+      setIsSubmitting(false);
+    } else if (state.error) {
+      const message = state.message || "An error occurred";
+      if (state.description) {
+        toast.error(message, {
+          description: state.description,
+          richColors: true,
+        });
+      } else {
+        toast.error(message, {
+          richColors: true,
+        });
+      }
+      setIsSubmitting(false);
+    }
+  }, [state]);
+  const categories = _categories;
+
+  const watchCategory = form.watch("category");
+  const subcategories =
+    categories.find((c) => c.id === watchCategory)?.subcategories ?? [];
+
+  const countries = useMemo(
+    () =>
+      _countries.map((country) => ({
+        id: country.code,
+        label: country.name,
+      })),
+    [],
+  );
+
+  const onSubmit = async (data: BasicFormSchemaType) => {
+    setIsSubmitting(true);
+
+    const payload = {
+      ...basic,
+      ...data,
+    };
+
+    updateAll(payload);
     updateProgress("basic", 100);
-    // Here you would typically call a server action to save the data
-    // For example: await saveBasicInfo(data)
+
+    toast("Saving...", {
+      description: "Please wait while we save your progress.",
+    });
+
+    const formData = toFormData(payload);
+    formAction(formData);
   };
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-        <FormField
-          control={form.control}
-          name="title"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Title</FormLabel>
-              <FormControl>
-                <Input placeholder="Project title" {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        <FormField
-          control={form.control}
-          name="description"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Description</FormLabel>
-              <FormControl>
-                <Textarea placeholder="Project description" {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        {/* Add more form fields for subtitle, category, subcategory, location, image, and campaignEndDate */}
-        <Button type="submit">Save Basic Info</Button>
+      <form onSubmit={form.handleSubmit(onSubmit)}>
+        <div className="flex flex-col gap-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <FormInput
+              control={form.control}
+              disabled
+              name="title"
+              label="Title"
+              placeholder="Enter your title"
+            />
+            <FormInput
+              control={form.control}
+              disabled
+              name="subtitle"
+              label="Subtitle"
+            />
+          </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <FormSelect
+              control={form.control}
+              required
+              name="category"
+              label="Category"
+              placeholder="Select your category"
+              options={categories.map((c) => ({
+                label: c.label,
+                value: c.id,
+              }))}
+            />
+            <FormSelect
+              control={form.control}
+              disabled={!watchCategory}
+              name="subcategory"
+              label="Subcategory"
+              required
+              placeholder="Select a subcategory..."
+              options={subcategories.map((s) => ({
+                label: s.label,
+                value: s.id,
+              }))}
+            />
+          </div>
+          <div className="grid grid-cols-1 gap-4">
+            <FormCombobox
+              control={form.control}
+              name="location"
+              label="Location"
+              required
+              placeholder="Select a location..."
+              buttonLabel="Select a location..."
+              emptyMessage="No location found"
+              options={countries.map((c) => ({
+                label: c.label,
+                value: c.id,
+              }))}
+            />
+          </div>
+
+          <FormItem>
+            <FormLabel>Image</FormLabel>
+            <FormControl>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <UploadDropzone
+                  endpoint="imageUploader"
+                  onClientUploadComplete={(res) => {
+                    // Do something with the response
+                    console.log("Files: ", res);
+                    updateImage(res?.[0]?.url);
+                    toast.success("Upload Completed", {
+                      description: "Your image has been uploaded.",
+                      richColors: true,
+                    });
+                  }}
+                  onUploadError={(error: Error) => {
+                    // Do something with the error.
+                    toast.error("Upload Failed", {
+                      description: error.message,
+                      richColors: true,
+                    });
+                  }}
+                  onUploadBegin={() => {
+                    toast("Uploading...", {
+                      description: "Please wait while we upload your image.",
+                    });
+                  }}
+                />
+                <Image
+                  alt="Image Preview"
+                  src={basic.image ?? ""}
+                  width={100}
+                  height={100}
+                />
+              </div>
+            </FormControl>
+            <FormMessage />
+          </FormItem>
+          <div className="grid grid-cols-1 gap-4">
+            <FormTextArea
+              control={form.control}
+              required
+              name="description"
+              label="Description"
+              placeholder="Enter your description"
+            />
+          </div>
+        </div>
+        <FormIssues issues={state.issues} />
+        <div className="mt-8 flex items-center justify-end gap-4">
+          <Button
+            type="submit"
+            className="justify-self-end"
+            disabled={isSubmitting}
+          >
+            Save Basic Info
+          </Button>
+        </div>
       </form>
     </Form>
   );

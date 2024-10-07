@@ -4,7 +4,6 @@ import { useEffect, useMemo, useState } from "react";
 import { useFormState } from "react-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import type * as z from "zod";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { useAuth } from "@clerk/nextjs";
@@ -18,7 +17,8 @@ import type { StartStore } from "../types";
 import { useWizard } from "~/hooks/useWizard";
 import { onStartFormSubmitAction } from "../_actions/on-start-form-submit-action";
 
-import { StartLocationFormSchema } from "../_schemas";
+import { BasicLocationFormSchema } from "~/schemas";
+import { type BasicLocationFormSchemaType } from "~/types";
 import { toFormData } from "~/lib/utils";
 import { startStoreAtom } from "~/state/atoms";
 import _countries from "~/data/countries.json";
@@ -75,14 +75,14 @@ const LocationForm = () => {
     [],
   );
 
-  const form = useForm<z.infer<typeof StartLocationFormSchema>>({
-    resolver: zodResolver(StartLocationFormSchema),
+  const form = useForm<BasicLocationFormSchemaType>({
+    resolver: zodResolver(BasicLocationFormSchema),
     defaultValues: {
       location: store?.location,
     },
   });
 
-  const onSubmit = async (data: z.infer<typeof StartLocationFormSchema>) => {
+  const onSubmit = async (data: BasicLocationFormSchemaType) => {
     const payload = {
       ...store,
       ...data,

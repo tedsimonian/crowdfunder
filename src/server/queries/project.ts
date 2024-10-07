@@ -7,7 +7,11 @@ import { db } from "~/server/db";
 import { projects, ProjectStatus } from "../db/schema";
 import { slugify } from "~/lib/utils";
 import { throwCustomError } from "~/lib/custom-error";
-import { type ProjectStatusType, type NewProject } from "~/types";
+import {
+  type ProjectStatusType,
+  type NewProject,
+  type BasicFormSchemaType,
+} from "~/types";
 
 export const getProjects = async () => {
   return db.query.projects.findMany();
@@ -70,6 +74,48 @@ export const createProject = async (data: NewProject) => {
     console.error("Error creating project:", error);
     throwCustomError("PROJECT_CREATION_FAILED");
   }
+};
+
+export const updateProjectBasicInfo = async (
+  id: string,
+  data: BasicFormSchemaType,
+) => {
+  const user = auth();
+
+  if (!user.userId) throwCustomError("SIGN_IN_REQUIRED");
+
+  return db.transaction(async (tx) => {
+    const project = await tx
+      .select()
+      .from(projects)
+      .where(and(eq(projects.id, id), eq(projects.userId, user.userId)))
+      .limit(1);
+
+    if (project.length === 0) throwCustomError("PROJECT_NOT_FOUND");
+
+    const foundProject = project[0]!;
+
+    if (foundProject.userId !== user.userId) throwCustomError("UNAUTHORIZED");
+
+    const dataToUpdate = data as typeof projects.$inferInsert;
+
+    // check if title has changed, if it has, regenerate slug
+    if (dataToUpdate.title !== foundProject.title) {
+      const slug = slugify(dataToUpdate.title);
+      dataToUpdate.slug = slug;
+    }
+
+    return tx
+      .update(projects)
+      .set({
+        ...dataToUpdate,
+      })
+      .returning({
+        id: projects.id,
+        slug: projects.slug,
+        title: projects.title,
+      });
+  });
 };
 
 export const deleteProject = async (id: string, slug: string) => {

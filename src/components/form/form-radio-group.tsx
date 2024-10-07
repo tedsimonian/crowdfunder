@@ -11,7 +11,7 @@ import {
 } from "~/components/ui/form";
 import { RadioGroup, RadioGroupItem } from "~/components/ui/radio-group";
 
-import { type ReactHookFormControlProps } from "./types";
+import { type ReactHookFormControlProps } from "~/types";
 
 type RadioOption = {
   label: string;
@@ -36,17 +36,19 @@ const RadioItem = (props: RadioOption) => {
 const FormRadioGroup = <T extends FieldValues>(
   props: FormRadioGroupProps<T>,
 ) => {
-  const { control, name, label, options, required } = props;
+  const { control, name, label, options, required, disabled } = props;
 
   return (
     <FormField
       control={control}
       name={name}
+      disabled={disabled}
       render={({ field }) => (
         <FormItem className="space-y-3">
           <FormLabel>{`${label}${required ? "*" : ""}`}</FormLabel>
           <FormControl>
             <RadioGroup
+              disabled={disabled}
               onValueChange={field.onChange}
               defaultValue={field.value as string | undefined}
               className="flex flex-col space-y-1"

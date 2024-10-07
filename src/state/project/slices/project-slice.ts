@@ -2,7 +2,7 @@ import { type StateCreator } from "zustand";
 
 import { type ProjectStatusType } from "~/types";
 
-type ProjectState = {
+export type ProjectState = {
   progress: {
     basic: number;
     funding: number;
@@ -14,7 +14,7 @@ type ProjectState = {
   projectStatus: ProjectStatusType;
 };
 
-type ProjectActions = {
+export type ProjectActions = {
   updateProgress: (step: keyof ProjectState["progress"], value: number) => void;
 };
 

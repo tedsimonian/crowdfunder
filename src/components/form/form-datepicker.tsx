@@ -20,7 +20,7 @@ import {
 import { Calendar } from "~/components/ui/calendar";
 import { Button } from "~/components/ui/button";
 
-import { type ReactHookFormControlProps } from "./types";
+import { type ReactHookFormControlProps } from "~/types";
 import { cn } from "~/lib/utils";
 
 type FormDatePickerProps<T extends FieldValues> = Omit<
@@ -31,12 +31,13 @@ type FormDatePickerProps<T extends FieldValues> = Omit<
 const FormDatePicker = <T extends FieldValues>(
   props: FormDatePickerProps<T>,
 ) => {
-  const { control, name, label, description, required } = props;
+  const { control, name, label, description, required, disabled } = props;
 
   return (
     <FormField
       control={control}
       name={name}
+      disabled={disabled}
       render={({ field }) => (
         <FormItem className="flex flex-col">
           <FormLabel>{`${label}${required ? "*" : ""}`}</FormLabel>

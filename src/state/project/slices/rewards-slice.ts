@@ -2,11 +2,11 @@ import { type StateCreator } from "zustand";
 
 import { type Reward } from "~/types";
 
-type RewardsState = {
+export type RewardsState = {
   rewards: Array<Reward>;
 };
 
-type RewardsActions = {
+export type RewardsActions = {
   updateAll: (data: RewardsState) => void;
   updateReward: (id: string, reward: Reward) => void;
 };

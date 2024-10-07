@@ -1,17 +1,17 @@
 import { type StateCreator } from "zustand";
 
-type BasicState = {
+export type BasicState = {
   title: string;
   description: string;
   subtitle?: string | null;
   category?: string;
   subcategory?: string;
   location?: string;
-  image?: unknown;
+  image?: string;
   campaignEndDate?: Date | null;
 };
 
-type BasicActions = {
+export type BasicActions = {
   updateAll: (data: BasicState) => void;
   updateTitle: (title: BasicState["title"]) => void;
   updateDescription: (description: BasicState["description"]) => void;

@@ -10,21 +10,21 @@ import { WizardBackButton, WizardNextButton } from "~/components/wizard";
 
 import type { StartStore } from "../types";
 import { useWizard } from "~/hooks/useWizard";
-import { StartTitleFormSchema } from "../_schemas";
+import { BasicTitleFormSchema } from "~/schemas";
 
 const TitleForm = () => {
   const { handleBack, handleNext, store, updateStore } =
     useWizard<StartStore>();
 
-  const form = useForm<z.infer<typeof StartTitleFormSchema>>({
-    resolver: zodResolver(StartTitleFormSchema),
+  const form = useForm<z.infer<typeof BasicTitleFormSchema>>({
+    resolver: zodResolver(BasicTitleFormSchema),
     defaultValues: {
       title: store?.title ?? "",
       subtitle: store?.subtitle ?? "",
     },
   });
 
-  const onSubmit = (data: z.infer<typeof StartTitleFormSchema>) => {
+  const onSubmit = (data: z.infer<typeof BasicTitleFormSchema>) => {
     updateStore((previousState) => ({
       ...previousState,
       ...data,

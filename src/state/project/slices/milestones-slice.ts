@@ -2,11 +2,11 @@ import { type StateCreator } from "zustand";
 
 import { type Milestone } from "~/types";
 
-type MilestoneState = {
+export type MilestoneState = {
   milestones: Array<Milestone>;
 };
 
-type MilestoneActions = {
+export type MilestoneActions = {
   updateAll: (data: MilestoneState) => void;
   updateMilestone: (id: string, milestone: Milestone) => void;
 };

@@ -11,7 +11,7 @@ import { FormSelect } from "~/components/form";
 import { useWizard } from "~/hooks/useWizard";
 import { categories as _categories } from "~/data/categories";
 import { type StartStore } from "../types";
-import { StartCategoryFormSchema } from "../_schemas";
+import { BasicCategoryFormSchema } from "~/schemas";
 
 const CategoryForm = () => {
   const { handleBack, handleNext, store, updateStore } =
@@ -19,8 +19,8 @@ const CategoryForm = () => {
 
   const categories = _categories;
 
-  const form = useForm<z.infer<typeof StartCategoryFormSchema>>({
-    resolver: zodResolver(StartCategoryFormSchema),
+  const form = useForm<z.infer<typeof BasicCategoryFormSchema>>({
+    resolver: zodResolver(BasicCategoryFormSchema),
     defaultValues: {
       category: store?.category,
       subcategory: store?.subcategory,
@@ -31,7 +31,7 @@ const CategoryForm = () => {
   const subcategories =
     categories.find((c) => c.id === watchCategory)?.subcategories ?? [];
 
-  const onSubmit = (data: z.infer<typeof StartCategoryFormSchema>) => {
+  const onSubmit = (data: z.infer<typeof BasicCategoryFormSchema>) => {
     updateStore((previousState) => {
       return {
         ...previousState,

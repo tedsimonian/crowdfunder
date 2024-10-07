@@ -1,10 +1,10 @@
 import { type StateCreator } from "zustand";
 
-type CommunityState = {
+export type CommunityState = {
   title: string;
 };
 
-type CommunityActions = {
+export type CommunityActions = {
   updateAll: (data: CommunityState) => void;
   updateTitle: (title: CommunityState["title"]) => void;
 };

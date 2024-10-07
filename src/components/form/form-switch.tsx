@@ -10,7 +10,7 @@ import {
   FormLabel,
 } from "~/components/ui/form";
 
-import { type ReactHookFormControlProps } from "./types";
+import { type ReactHookFormControlProps } from "~/types";
 import { Switch } from "../ui/switch";
 
 type FormSwitchProps<T extends FieldValues> = Omit<
@@ -19,12 +19,13 @@ type FormSwitchProps<T extends FieldValues> = Omit<
 >;
 
 const FormSwitch = <T extends FieldValues>(props: FormSwitchProps<T>) => {
-  const { control, name, label, description, required } = props;
+  const { control, name, label, description, required, disabled } = props;
 
   return (
     <FormField
       control={control}
       name={name}
+      disabled={disabled}
       render={({ field }) => (
         <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
           <div className="space-y-0.5">
@@ -33,6 +34,7 @@ const FormSwitch = <T extends FieldValues>(props: FormSwitchProps<T>) => {
           </div>
           <FormControl>
             <Switch
+              disabled={disabled}
               checked={field.value as boolean | undefined}
               onCheckedChange={field.onChange}
             />

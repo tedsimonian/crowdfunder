@@ -1,3 +1,13 @@
+import { type z } from "zod";
+import { type Control, type FieldValues, type Path } from "react-hook-form";
+
+import {
+  type BasicTitleFormSchema,
+  type BasicCategoryFormSchema,
+  type BasicLocationFormSchema,
+  type BasicOtherFormSchema,
+  type BasicFormSchema,
+} from "./schemas";
 import {
   type projects,
   type ProjectStatus,
@@ -36,6 +46,24 @@ export type ActionState = {
 export type FormActionState<TFormFields> = ActionState & {
   fields?: TFormFields;
   issues?: string[];
+};
+
+export type ReactHookFormControlProps<T extends FieldValues> = {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  control: Control<T, any>;
+  name: Path<T>;
+  label: string;
+  required?: boolean;
+  placeholder?: string;
+  description?: string | null;
+  disabled?: boolean;
+};
+
+export type OptionObjectType<T> = {
+  id: string;
+  name: string;
+  value: T;
+  enabled?: boolean;
 };
 
 export type Project = typeof projects.$inferSelect; // return type when queried
@@ -79,3 +107,13 @@ export type Reward = {
   estimatedDelivery: Date | null;
   quantity: number;
 };
+
+export type BasicTitleFormSchemaType = z.infer<typeof BasicTitleFormSchema>;
+export type BasicCategoryFormSchemaType = z.infer<
+  typeof BasicCategoryFormSchema
+>;
+export type BasicLocationFormSchemaType = z.infer<
+  typeof BasicLocationFormSchema
+>;
+export type BasicOtherFormSchemaType = z.infer<typeof BasicOtherFormSchema>;
+export type BasicFormSchemaType = z.infer<typeof BasicFormSchema>;

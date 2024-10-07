@@ -2,12 +2,12 @@ import { type StateCreator } from "zustand";
 
 import { type Budget } from "~/types";
 
-type FundingState = {
+export type FundingState = {
   goalAmount: number | null;
   budgets: Array<Budget>;
 };
 
-type FundingActions = {
+export type FundingActions = {
   updateAll: (data: FundingState) => void;
   updateGoalAmount: (goalAmount: FundingState["goalAmount"]) => void;
   updateBudgets: (budgets: FundingState["budgets"]) => void;

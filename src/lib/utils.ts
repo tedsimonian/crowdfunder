@@ -270,10 +270,18 @@ export const formatCurrency = (number: number) =>
  * @example { name: "John", age: "20" } -> FormData { name: "John", age: "20" }
  * @returns The FormData object
  */
-export const toFormData = (obj: Record<string, string>) => {
+export const toFormData = (obj: Record<string, unknown>) => {
   const formData = new FormData();
   Object.entries(obj).forEach(([key, value]) => {
-    formData.append(key, value);
+    if (typeof value === "string") {
+      formData.append(key, value);
+    } else if (typeof value === "number") {
+      formData.append(key, value.toString());
+    } else if (value instanceof Date) {
+      formData.append(key, value.toISOString());
+    }
+
+    // if the value isn't a string, number or date, ignore it
   });
   return formData;
 };

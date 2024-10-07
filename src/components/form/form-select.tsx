@@ -18,7 +18,7 @@ import {
   FormMessage,
 } from "~/components/ui/form";
 
-import { type ReactHookFormControlProps } from "./types";
+import { type ReactHookFormControlProps } from "~/types";
 
 type Option = {
   label: string;
@@ -30,17 +30,30 @@ type FormSelectProps<T extends FieldValues> = {
 } & ReactHookFormControlProps<T>;
 
 const FormSelect = <T extends FieldValues>(props: FormSelectProps<T>) => {
-  const { control, name, label, placeholder, description, options, required } =
-    props;
+  const {
+    control,
+    name,
+    label,
+    placeholder,
+    description,
+    options,
+    required,
+    disabled,
+  } = props;
 
   return (
     <FormField
       control={control}
       name={name}
+      disabled={disabled}
       render={({ field }) => (
         <FormItem>
           <FormLabel>{`${label}${required ? "*" : ""}`}</FormLabel>
-          <Select onValueChange={field.onChange} defaultValue={field.value}>
+          <Select
+            onValueChange={field.onChange}
+            defaultValue={field.value}
+            disabled={disabled}
+          >
             <FormControl>
               <SelectTrigger>
                 <SelectValue placeholder={placeholder} />

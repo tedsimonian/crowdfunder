@@ -19,6 +19,7 @@
     "slugifylib",
     "sonner",
     "tablename",
+    "trpc",
     "UPLOADTHING",
     "Upstash",
     "webtoons",
