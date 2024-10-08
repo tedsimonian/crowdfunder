@@ -28,8 +28,13 @@ export const ourFileRouter = {
     })
     .onUploadComplete(async ({ metadata, file }) => {
       // This code RUNS ON YOUR SERVER after upload
+      console.log("metadata", metadata);
       try {
-        await createImageAndUpdateProject(metadata.projectId, file.url);
+        await createImageAndUpdateProject(
+          metadata.projectId,
+          metadata.userId,
+          file.url,
+        );
       } catch (error: unknown) {
         console.error(error);
         if (error instanceof Error) {
@@ -38,7 +43,7 @@ export const ourFileRouter = {
         return { success: false, error: "Unknown error" };
       }
       // !!! Whatever is returned here is sent to the client-side `onClientUploadComplete` callback
-      return { success: true, uploadedBy: metadata.userId };
+      return { success: true, uploadedBy: metadata.userId, imageUrl: file.url };
     }),
 } satisfies FileRouter;
 

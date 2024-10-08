@@ -37,6 +37,7 @@ const DashboardProjectsEditLayout = async ({
   const defaultProjectStore = {
     ...project,
     ...projectProgress,
+    image: project?.image?.url ?? "",
     budgets: [],
     rewards: [],
     milestones: [],

@@ -93,7 +93,7 @@ export const projects = createTable(
     status: varchar("status", { length: 20 })
       .notNull()
       .default(ProjectStatus.DRAFT),
-    userId: uuid("userId").notNull(),
+    userId: text("userId").notNull(),
     location: varchar("location", { length: 255 }).notNull(),
     imageId: uuid("imageId"),
     campaignEndDate: timestamp("campaignEndDate"),
@@ -137,7 +137,7 @@ export const funds = createTable("fund", {
   id: uuid("id").defaultRandom().primaryKey(),
   amount: decimal("amount", { precision: 65, scale: 30 }).default("0"),
   contractId: uuid("contractId").notNull(),
-  userId: uuid("userId").notNull(),
+  userId: text("userId").notNull(),
   createdAt: timestamp("created_at", { withTimezone: true })
     .default(sql`CURRENT_TIMESTAMP`)
     .notNull(),
@@ -175,7 +175,7 @@ export const votes = createTable(
     id: uuid("id").defaultRandom().primaryKey(),
     choice: varchar("choice", { length: 10 }),
     questionId: uuid("questionId").notNull(),
-    userId: uuid("userId").notNull(),
+    userId: text("userId").notNull(),
     createdAt: timestamp("created_at", { withTimezone: true })
       .default(sql`CURRENT_TIMESTAMP`)
       .notNull(),
@@ -280,7 +280,7 @@ export const rewardToRewardItems = createTable(
 
 export const images = createTable("image", {
   id: uuid("id").defaultRandom().primaryKey(),
-  userId: uuid("userId").notNull(),
+  userId: text("userId").notNull(),
   url: varchar("url", { length: 1028 }).notNull(),
   createdAt: timestamp("created_at", { withTimezone: true })
     .default(sql`CURRENT_TIMESTAMP`)

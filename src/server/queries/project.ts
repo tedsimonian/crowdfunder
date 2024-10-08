@@ -33,6 +33,9 @@ export const getProjectsByCategory = async (category: string) => {
 
 export const getProjectByIdAndSlug = async (id: string, slug: string) => {
   return db.query.projects.findFirst({
+    with: {
+      image: true,
+    },
     where: and(eq(projects.id, id), eq(projects.slug, slug)),
   });
 };
@@ -43,6 +46,9 @@ export const getMyProjects = async () => {
   if (!user.userId) throwCustomError("UNAUTHORIZED");
 
   return db.query.projects.findMany({
+    with: {
+      image: true,
+    },
     where: eq(projects.userId, user.userId),
   });
 };

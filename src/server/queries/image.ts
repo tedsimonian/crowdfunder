@@ -1,6 +1,6 @@
 import "server-only";
 
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { auth } from "@clerk/nextjs/server";
 
 import { db } from "~/server/db";
@@ -21,27 +21,34 @@ export const createImage = async (url: string) => {
   return db.insert(images).values({ userId: user.userId, url }).returning();
 };
 
+/**
+ * This function creates an image and updates the project with the returned image id
+ * This function is specifically used for the UploadThing projectEditBasicImage route
+ *
+ * @param projectId The id of the project to update
+ * @param userId The user id of the user who is creating the image
+ * @param url The url of the image
+ * @returns The image that was created
+ */
 export const createImageAndUpdateProject = async (
   projectId: string,
+  userId: string,
   url: string,
 ) => {
-  const user = auth();
-  console.log("user", user);
-  if (!user.userId) throwCustomError("SIGN_IN_REQUIRED");
-
   const project = await db.query.projects.findFirst({
-    where: eq(projects.id, projectId),
+    where: and(eq(projects.id, projectId), eq(projects.userId, userId)),
   });
 
   if (!project) throwCustomError("PROJECT_NOT_FOUND");
 
-  if (user.userId !== project.userId) throwCustomError("UNAUTHORIZED");
+  // * We pass in the userId from the UploadThing middleware, as clerk auth() does not work in the upload complete callback
+  if (userId !== project.userId) throwCustomError("UNAUTHORIZED");
 
   try {
     return db.transaction(async (tx) => {
       const image = await tx
         .insert(images)
-        .values({ userId: user.userId, url })
+        .values({ userId: userId, url })
         .returning();
 
       if (!image) throwCustomError("IMAGE_CREATION_FAILED");
