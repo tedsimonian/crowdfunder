@@ -1,6 +1,6 @@
 import { CheckCircle, Circle } from "lucide-react";
 
-import { useProjectStore } from "~/state/project/project-store";
+import { useProjectStoreContext } from "~/app/(private-pages)/dashboard/_hooks/use-project-store-context";
 
 interface ProgressTrackerProps {
   steps: { name: string }[];
@@ -8,7 +8,7 @@ interface ProgressTrackerProps {
 }
 
 const ProgressTracker = ({ steps, currentStep }: ProgressTrackerProps) => {
-  const project = useProjectStore.use.project();
+  const project = useProjectStoreContext((state) => state.project);
   const { progress, projectStatus } = project;
 
   return (

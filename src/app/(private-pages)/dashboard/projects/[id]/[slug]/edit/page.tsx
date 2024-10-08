@@ -13,20 +13,11 @@ import {
   ReviewForm,
 } from "../../../_components/forms";
 
-import { useProjectStore } from "~/state/project/project-store";
-import { type DynamicPageProps } from "~/types";
+import { useProjectStoreContext } from "~/app/(private-pages)/dashboard/_hooks/use-project-store-context";
 
-type DashboardProjectsEditPageProps = DynamicPageProps<{
-  id: string;
-  slug: string;
-}>;
-
-const DashboardProjectsEditPage = ({
-  params,
-}: DashboardProjectsEditPageProps) => {
-  const { id, slug } = params;
+const DashboardProjectsEditPage = () => {
   const [currentStep, setCurrentStep] = useState(0);
-  const project = useProjectStore.use.project();
+  const project = useProjectStoreContext((state) => state.project);
   const { projectStatus } = project;
 
   const steps = [

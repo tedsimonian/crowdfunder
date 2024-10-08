@@ -13,17 +13,21 @@ export type CommunitySlice = {
   community: CommunityState & CommunityActions;
 };
 
-export const createCommunitySlice: StateCreator<
-  CommunitySlice,
-  [],
-  [],
-  CommunitySlice
-> = (set) => ({
-  community: {
-    title: "",
-    updateAll: (data) =>
-      set((state) => ({ community: { ...state.community, ...data } })),
-    updateTitle: (title) =>
-      set((state) => ({ community: { ...state.community, title } })),
-  },
-});
+const initialState: CommunityState = {
+  title: "",
+};
+
+export const createCommunitySlice =
+  (
+    defaultCommunity: Partial<CommunityState>,
+  ): StateCreator<CommunitySlice, [], [], CommunitySlice> =>
+  (set, _get, _store) => ({
+    community: {
+      ...initialState,
+      ...defaultCommunity,
+      updateAll: (data) =>
+        set((state) => ({ community: { ...state.community, ...data } })),
+      updateTitle: (title) =>
+        set((state) => ({ community: { ...state.community, title } })),
+    },
+  });

@@ -15,30 +15,33 @@ export type RewardsSlice = {
   rewards: RewardsState & RewardsActions;
 };
 
-export const createRewardsSlice: StateCreator<
-  RewardsSlice,
-  [],
-  [],
-  RewardsSlice
-> = (set) => ({
-  rewards: {
-    rewards: [],
+const initialState: RewardsState = {
+  rewards: [],
+};
 
-    updateAll: (data) =>
-      set((state) => ({
-        rewards: {
-          ...state.rewards,
-          rewards: data.rewards,
-        },
-      })),
-    updateReward: (id, reward) =>
-      set((state) => ({
-        rewards: {
-          ...state.rewards,
-          rewards: state.rewards.rewards.map((r) =>
-            r.id === id ? { ...r, ...reward } : r,
-          ),
-        },
-      })),
-  },
-});
+export const createRewardsSlice =
+  (
+    defaultRewards: Partial<RewardsState>,
+  ): StateCreator<RewardsSlice, [], [], RewardsSlice> =>
+  (set, _get, _store) => ({
+    rewards: {
+      ...initialState,
+      ...defaultRewards,
+      updateAll: (data) =>
+        set((state) => ({
+          rewards: {
+            ...state.rewards,
+            rewards: data.rewards,
+          },
+        })),
+      updateReward: (id, reward) =>
+        set((state) => ({
+          rewards: {
+            ...state.rewards,
+            rewards: state.rewards.rewards.map((r) =>
+              r.id === id ? { ...r, ...reward } : r,
+            ),
+          },
+        })),
+    },
+  });

@@ -15,6 +15,9 @@ export enum ErrorType {
   PROJECT_DELETION_FAILED = "PROJECT_DELETION_FAILED",
   PROJECT_NOT_FOUND = "PROJECT_NOT_FOUND",
   PROJECT_BAD_STATUS = "PROJECT_BAD_STATUS",
+  IMAGE_NOT_FOUND = "IMAGE_NOT_FOUND",
+  IMAGE_CREATION_FAILED = "IMAGE_CREATION_FAILED",
+  INSERT_IMAGE_TO_PROJECT = "INSERT_IMAGE_TO_PROJECT",
 }
 
 export const ERRORS: Record<ErrorType, ErrorDetails> = {
@@ -66,6 +69,21 @@ export const ERRORS: Record<ErrorType, ErrorDetails> = {
   [ErrorType.PROJECT_BAD_STATUS]: {
     type: ErrorType.PROJECT_BAD_STATUS,
     message: "Failed action. Double check the project status.",
+    statusCode: 500,
+  },
+  [ErrorType.IMAGE_NOT_FOUND]: {
+    type: ErrorType.IMAGE_NOT_FOUND,
+    message: "Image not found.",
+    statusCode: 504,
+  },
+  [ErrorType.IMAGE_CREATION_FAILED]: {
+    type: ErrorType.IMAGE_CREATION_FAILED,
+    message: "Failed to create image. Please try again.",
+    statusCode: 500,
+  },
+  [ErrorType.INSERT_IMAGE_TO_PROJECT]: {
+    type: ErrorType.INSERT_IMAGE_TO_PROJECT,
+    message: "Failed to update project with image. Please try again.",
     statusCode: 500,
   },
 };

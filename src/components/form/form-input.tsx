@@ -17,8 +17,16 @@ import { type ReactHookFormControlProps } from "~/types";
 type FormInputProps<T extends FieldValues> = ReactHookFormControlProps<T>;
 
 const FormInput = <T extends FieldValues>(props: FormInputProps<T>) => {
-  const { control, name, label, placeholder, description, required, disabled } =
-    props;
+  const {
+    control,
+    name,
+    label,
+    placeholder,
+    description,
+    required,
+    disabled,
+    readOnly,
+  } = props;
 
   return (
     <FormField
@@ -29,7 +37,12 @@ const FormInput = <T extends FieldValues>(props: FormInputProps<T>) => {
         <FormItem>
           <FormLabel>{`${label}${required ? "*" : ""}`}</FormLabel>
           <FormControl>
-            <Input disabled={disabled} placeholder={placeholder} {...field} />
+            <Input
+              disabled={disabled}
+              readOnly={readOnly}
+              placeholder={placeholder}
+              {...field}
+            />
           </FormControl>
           {description && <FormDescription>{description}</FormDescription>}
           <FormMessage />

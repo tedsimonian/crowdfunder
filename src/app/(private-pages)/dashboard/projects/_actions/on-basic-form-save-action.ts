@@ -2,7 +2,7 @@
 
 import { type BasicFormSchemaType, type FormActionState } from "~/types";
 import { BasicFormSchema } from "~/schemas";
-import { createProject } from "~/server/queries";
+import { updateProjectBasicInfo } from "~/server/queries";
 
 type BasicFormState = FormActionState<BasicFormSchemaType>;
 
@@ -13,24 +13,38 @@ export const onBasicFormSaveAction = async (
   const formData = Object.fromEntries(data);
   const parsed = BasicFormSchema.safeParse(formData);
 
+  const projectId = formData.id as string;
+  const toastId = formData.toastId as string | number;
+
+  if (!projectId) {
+    return {
+      message: "Something went wrong",
+      description: "Project not found",
+      success: false,
+      error: true,
+      toastId,
+    };
+  }
+
   if (!parsed.success) {
     return {
       message: "Something went wrong",
+      description: "Check the form for errors",
       success: false,
       error: true,
       fields: parsed.data,
       issues: parsed.error.issues.map((issue) => issue.message),
+      toastId,
     };
   }
 
   try {
-    const project = await createProject(parsed.data);
+    await updateProjectBasicInfo(projectId, parsed.data);
     return {
-      message: "Project created successfully",
-      description: "Redirecting to your project...",
+      message: "Basic info updated successfully",
       success: true,
       error: false,
-      redirectUrl: `/project/${project[0]?.id}/${project[0]?.slug}`,
+      toastId,
     };
   } catch (error) {
     return {
@@ -38,6 +52,7 @@ export const onBasicFormSaveAction = async (
       success: false,
       error: true,
       fields: parsed.data,
+      toastId,
     };
   }
 };

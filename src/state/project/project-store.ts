@@ -46,25 +46,16 @@ export type ProjectStateProps = ProjectBaseState &
   MilestoneState &
   CommunityState;
 
-export const createProjectStore = (
-  initialState: Partial<ProjectStateProps> = {},
-) =>
+export type ProjectStore = ReturnType<typeof createProjectStore>;
+
+export const createProjectStore = (defaultStore?: Partial<ProjectStateProps>) =>
   create<ProjectState>()((...a) => ({
-    ...createProjectSlice(...a),
-    ...createBasicSlice(...a),
-    ...createFundingSlice(...a),
-    ...createRewardsSlice(...a),
-    ...createMilestoneSlice(...a),
-    ...createCommunitySlice(...a),
+    ...createProjectSlice(defaultStore ?? {})(...a),
+    ...createBasicSlice(defaultStore ?? {})(...a),
+    ...createFundingSlice(defaultStore ?? {})(...a),
+    ...createRewardsSlice(defaultStore ?? {})(...a),
+    ...createMilestoneSlice(defaultStore ?? {})(...a),
+    ...createCommunitySlice(defaultStore ?? {})(...a),
   }));
 
-const useProjectStoreBase = create<ProjectState>()((...a) => ({
-  ...createProjectSlice(...a),
-  ...createBasicSlice(...a),
-  ...createFundingSlice(...a),
-  ...createRewardsSlice(...a),
-  ...createMilestoneSlice(...a),
-  ...createCommunitySlice(...a),
-}));
-
-export const useProjectStore = createSelectors(useProjectStoreBase);
+export const useProjectStore = createSelectors(createProjectStore());

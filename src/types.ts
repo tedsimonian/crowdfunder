@@ -57,6 +57,7 @@ export type ReactHookFormControlProps<T extends FieldValues> = {
   placeholder?: string;
   description?: string | null;
   disabled?: boolean;
+  readOnly?: boolean;
 };
 
 export type OptionObjectType<T> = {

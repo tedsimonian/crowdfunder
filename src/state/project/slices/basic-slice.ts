@@ -29,36 +29,42 @@ export type BasicSlice = {
   basic: BasicState & BasicActions;
 };
 
-export const createBasicSlice: StateCreator<BasicSlice, [], [], BasicSlice> = (
-  set,
-) => ({
-  basic: {
-    title: "",
-    description: "",
-    subtitle: "",
-    category: "",
-    subcategory: "",
-    location: "",
-    image: "",
-    campaignEndDate: null,
+const initialBasic: BasicState = {
+  title: "",
+  description: "",
+  subtitle: "",
+  category: "",
+  subcategory: "",
+  location: "",
+  image: "",
+  campaignEndDate: null,
+};
 
-    updateAll: (data) =>
-      set((state) => ({ basic: { ...state.basic, ...data } })),
-    updateTitle: (title) =>
-      set((state) => ({ basic: { ...state.basic, title } })),
-    updateDescription: (description) =>
-      set((state) => ({ basic: { ...state.basic, description } })),
-    updateSubtitle: (subtitle) =>
-      set((state) => ({ basic: { ...state.basic, subtitle } })),
-    updateCategory: (category) =>
-      set((state) => ({ basic: { ...state.basic, category } })),
-    updateSubcategory: (subcategory) =>
-      set((state) => ({ basic: { ...state.basic, subcategory } })),
-    updateLocation: (location) =>
-      set((state) => ({ basic: { ...state.basic, location } })),
-    updateImage: (image) =>
-      set((state) => ({ basic: { ...state.basic, image } })),
-    updateCampaignEndDate: (campaignEndDate) =>
-      set((state) => ({ basic: { ...state.basic, campaignEndDate } })),
-  },
-});
+export const createBasicSlice =
+  (
+    defaultBasic: Partial<BasicState>,
+  ): StateCreator<BasicSlice, [], [], BasicSlice> =>
+  (set, _get, _store) => ({
+    basic: {
+      ...initialBasic,
+      ...defaultBasic,
+      updateAll: (data) =>
+        set((state) => ({ basic: { ...state.basic, ...data } })),
+      updateTitle: (title) =>
+        set((state) => ({ basic: { ...state.basic, title } })),
+      updateDescription: (description) =>
+        set((state) => ({ basic: { ...state.basic, description } })),
+      updateSubtitle: (subtitle) =>
+        set((state) => ({ basic: { ...state.basic, subtitle } })),
+      updateCategory: (category) =>
+        set((state) => ({ basic: { ...state.basic, category } })),
+      updateSubcategory: (subcategory) =>
+        set((state) => ({ basic: { ...state.basic, subcategory } })),
+      updateLocation: (location) =>
+        set((state) => ({ basic: { ...state.basic, location } })),
+      updateImage: (image) =>
+        set((state) => ({ basic: { ...state.basic, image } })),
+      updateCampaignEndDate: (campaignEndDate) =>
+        set((state) => ({ basic: { ...state.basic, campaignEndDate } })),
+    },
+  });

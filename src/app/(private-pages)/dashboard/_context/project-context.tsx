@@ -1,19 +1,21 @@
+"use client";
+
 import { useRef } from "react";
 
 import {
   createProjectStore,
-  ProjectState,
+  type ProjectStore,
   type ProjectStateProps,
 } from "~/state/project/project-store";
 import { ProjectStoreContext } from "../_hooks/use-project-store-context";
 
-type ProjectStoreProviderProps = React.PropsWithChildren<ProjectState>;
+type ProjectStoreProviderProps = React.PropsWithChildren<ProjectStateProps>;
 
 export const ProjectStoreProvider = ({
   children,
   ...props
 }: ProjectStoreProviderProps) => {
-  const storeRef = useRef<ProjectState>();
+  const storeRef = useRef<ProjectStore>();
 
   if (!storeRef.current) {
     storeRef.current = createProjectStore(props);

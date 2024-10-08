@@ -16,7 +16,7 @@ import { Input } from "~/components/ui/input";
 import { Textarea } from "~/components/ui/textarea";
 import { Button } from "~/components/ui/button";
 
-import { useProjectStore } from "~/state/project/project-store";
+import { useProjectStoreContext } from "~/app/(private-pages)/dashboard/_hooks/use-project-store-context";
 
 const basicSchema = z.object({
   title: z.string().min(1, "Title is required"),
@@ -30,7 +30,7 @@ const basicSchema = z.object({
 });
 
 const MilestonesForm = () => {
-  const { basic, project } = useProjectStore();
+  const { basic, project } = useProjectStoreContext((state) => state);
   const { updateProgress } = project;
   const { updateAll } = basic;
 

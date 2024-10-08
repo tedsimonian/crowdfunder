@@ -93,9 +93,9 @@ export const projects = createTable(
     status: varchar("status", { length: 20 })
       .notNull()
       .default(ProjectStatus.DRAFT),
-    userId: varchar("userId", { length: 255 }).notNull(),
+    userId: uuid("userId").notNull(),
     location: varchar("location", { length: 255 }).notNull(),
-    imageId: varchar("imageId", { length: 255 }),
+    imageId: uuid("imageId"),
     campaignEndDate: timestamp("campaignEndDate"),
     currency: varchar("currency", { length: 3 }),
     goalAmount: decimal("goalAmount", { precision: 65, scale: 30 }),
@@ -124,7 +124,7 @@ export const projects = createTable(
 
 export const contracts = createTable("contract", {
   id: uuid("id").defaultRandom().primaryKey(),
-  projectId: varchar("projectId", { length: 255 }).notNull().unique(),
+  projectId: uuid("projectId").notNull().unique(),
   createdAt: timestamp("created_at", { withTimezone: true })
     .default(sql`CURRENT_TIMESTAMP`)
     .notNull(),
@@ -136,8 +136,8 @@ export const contracts = createTable("contract", {
 export const funds = createTable("fund", {
   id: uuid("id").defaultRandom().primaryKey(),
   amount: decimal("amount", { precision: 65, scale: 30 }).default("0"),
-  contractId: varchar("contractId", { length: 255 }).notNull(),
-  userId: varchar("userId", { length: 255 }).notNull(),
+  contractId: uuid("contractId").notNull(),
+  userId: uuid("userId").notNull(),
   createdAt: timestamp("created_at", { withTimezone: true })
     .default(sql`CURRENT_TIMESTAMP`)
     .notNull(),
@@ -151,7 +151,7 @@ export const voteQuestions = createTable(
   {
     id: uuid("id").defaultRandom().primaryKey(),
     scenario: varchar("scenario", { length: 20 }),
-    contractId: varchar("contractId", { length: 255 }).notNull(),
+    contractId: uuid("contractId").notNull(),
     memo: text("memo"),
     status: varchar("status", { length: 10 })
       .notNull()
@@ -174,8 +174,8 @@ export const votes = createTable(
   {
     id: uuid("id").defaultRandom().primaryKey(),
     choice: varchar("choice", { length: 10 }),
-    questionId: varchar("questionId", { length: 255 }).notNull(),
-    userId: varchar("userId", { length: 255 }).notNull(),
+    questionId: uuid("questionId").notNull(),
+    userId: uuid("userId").notNull(),
     createdAt: timestamp("created_at", { withTimezone: true })
       .default(sql`CURRENT_TIMESTAMP`)
       .notNull(),
@@ -193,7 +193,7 @@ export const transactions = createTable("transaction", {
   type: varchar("type", { length: 20 }).notNull(),
   amount: decimal("amount", { precision: 65, scale: 30 }).notNull(),
   memo: text("memo"),
-  contractId: varchar("contractId", { length: 255 }).notNull(),
+  contractId: uuid("contractId").notNull(),
   createdAt: timestamp("created_at", { withTimezone: true })
     .default(sql`CURRENT_TIMESTAMP`)
     .notNull(),
@@ -204,7 +204,7 @@ export const transactions = createTable("transaction", {
 
 export const budgets = createTable("budget", {
   id: uuid("id").defaultRandom().primaryKey(),
-  projectId: varchar("projectId", { length: 255 }).notNull(),
+  projectId: uuid("projectId").notNull(),
   category: varchar("category", { length: 255 }).notNull(),
   description: text("description"),
   phase: varchar("phase", { length: 20 }).notNull(),
@@ -223,7 +223,7 @@ export const budgets = createTable("budget", {
 
 export const rewards = createTable("reward", {
   id: uuid("id").defaultRandom().primaryKey(),
-  projectId: varchar("projectId", { length: 255 }).notNull(),
+  projectId: uuid("projectId").notNull(),
   title: varchar("title", { length: 255 }).notNull(),
   amount: decimal("amount", { precision: 65, scale: 30 }).notNull(),
   description: text("description"),
@@ -241,7 +241,7 @@ export const rewards = createTable("reward", {
 export const rewardItems = createTable("reward_item", {
   id: uuid("id").defaultRandom().primaryKey(),
   title: varchar("title", { length: 255 }).notNull(),
-  projectId: varchar("projectId", { length: 255 }).notNull(),
+  projectId: uuid("projectId").notNull(),
   createdAt: timestamp("created_at", { withTimezone: true })
     .default(sql`CURRENT_TIMESTAMP`)
     .notNull(),
@@ -261,17 +261,17 @@ export const milestones = createTable("milestone", {
   updatedAt: timestamp("updated_at", { withTimezone: true }).$onUpdate(
     () => new Date(),
   ),
-  projectId: varchar("projectId", { length: 255 }).notNull(),
+  projectId: uuid("projectId").notNull(),
 });
 
 export const rewardToRewardItems = createTable(
   "reward_to_reward_item",
   {
-    rewardId: varchar("rewardId", { length: 255 }).notNull(),
-    rewardItemId: varchar("rewardItemId", { length: 255 }).notNull(),
+    rewardId: uuid("rewardId").notNull(),
+    rewardItemId: uuid("rewardItemId").notNull(),
     quantity: integer("quantity").default(1),
     assignedAt: timestamp("assignedAt").default(sql`CURRENT_TIMESTAMP`),
-    assignedBy: varchar("assignedBy", { length: 255 }).notNull(),
+    assignedBy: uuid("assignedBy").notNull(),
   },
   (table) => ({
     pk: primaryKey(table.rewardId, table.rewardItemId),
@@ -280,6 +280,7 @@ export const rewardToRewardItems = createTable(
 
 export const images = createTable("image", {
   id: uuid("id").defaultRandom().primaryKey(),
+  userId: uuid("userId").notNull(),
   url: varchar("url", { length: 1028 }).notNull(),
   createdAt: timestamp("created_at", { withTimezone: true })
     .default(sql`CURRENT_TIMESTAMP`)

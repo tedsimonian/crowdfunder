@@ -5,10 +5,10 @@ import ThreeColumns from "~/components/ui/three-columns";
 import Fallback from "~/components/fallback";
 import EmptyProjectList from "~/components/empty/empty-project-list";
 
-import { getProjects } from "~/server/queries";
+import { getProjectsWithImage } from "~/server/queries";
 
 const AllProjectsList = async () => {
-  const projects = await getProjects();
+  const projects = await getProjectsWithImage();
 
   const isEmpty = projects.length === 0;
   // Create an end date 1 day from now
@@ -22,7 +22,7 @@ const AllProjectsList = async () => {
             key={project.id}
             title={project.title}
             description={project.description ?? ""}
-            imageUrl={project.imageId ?? ""}
+            imageUrl={project.image?.url ?? ""}
             fundingGoal={100}
             currentFunding={12}
             category={project.category || ""}

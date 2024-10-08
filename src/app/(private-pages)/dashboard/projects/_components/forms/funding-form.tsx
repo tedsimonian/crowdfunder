@@ -40,7 +40,7 @@ import {
 } from "~/components/ui/dialog";
 import { Textarea } from "~/components/ui/textarea";
 
-import { useProjectStore } from "~/state/project/project-store";
+import { useProjectStoreContext } from "~/app/(private-pages)/dashboard/_hooks/use-project-store-context";
 import { BudgetPhase } from "~/server/db/schema";
 
 const budgetItemSchema = z.object({
@@ -75,7 +75,7 @@ const marginOfErrorOptions = [
 ];
 
 const FundingForm = () => {
-  const { funding, project } = useProjectStore();
+  const { funding, project } = useProjectStoreContext((state) => state);
   const { updateProgress } = project;
   const { updateBudgets, updateBudget, updateAll } = funding;
 

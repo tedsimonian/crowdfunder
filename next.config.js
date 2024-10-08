@@ -19,6 +19,9 @@ const coreConfig = {
       {
         hostname: "images.unsplash.com",
       },
+      {
+        hostname: "utfs.io",
+      },
     ],
   },
   // using rewrites as a reverse proxy for posthog

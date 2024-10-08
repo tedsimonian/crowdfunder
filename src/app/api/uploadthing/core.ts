@@ -1,18 +1,22 @@
 /* eslint-disable @typescript-eslint/only-throw-error */
+import { z } from "zod";
+
 import { createUploadthing, type FileRouter } from "uploadthing/next";
 import { UploadThingError } from "uploadthing/server";
 import { auth } from "@clerk/nextjs/server";
+import { createImageAndUpdateProject } from "~/server/queries";
 
 const f = createUploadthing();
 
 // FileRouter for your app, can contain multiple FileRoutes
 export const ourFileRouter = {
   // Define as many FileRoutes as you like, each with a unique routeSlug
-  imageUploader: f({
+  projectEditBasicImage: f({
     image: { maxFileSize: "4MB", maxFileCount: 1, minFileCount: 1 },
   })
+    .input(z.object({ projectId: z.string() }))
     // Set permissions and file types for this FileRoute
-    .middleware(async ({ req: _req }) => {
+    .middleware(async ({ req: _req, input }) => {
       // This code runs on your server before upload
       const user = auth();
 
@@ -20,16 +24,21 @@ export const ourFileRouter = {
       if (!user.userId) throw new UploadThingError("Unauthorized");
 
       // Whatever is returned here is accessible in onUploadComplete as `metadata`
-      return { userId: user.userId };
+      return { userId: user.userId, projectId: input.projectId };
     })
     .onUploadComplete(async ({ metadata, file }) => {
       // This code RUNS ON YOUR SERVER after upload
-      console.log("Upload complete for userId:", metadata.userId);
-
-      console.log("file url", file.url);
-
+      try {
+        await createImageAndUpdateProject(metadata.projectId, file.url);
+      } catch (error: unknown) {
+        console.error(error);
+        if (error instanceof Error) {
+          return { success: false, error: error.message };
+        }
+        return { success: false, error: "Unknown error" };
+      }
       // !!! Whatever is returned here is sent to the client-side `onClientUploadComplete` callback
-      return { uploadedBy: metadata.userId };
+      return { success: true, uploadedBy: metadata.userId };
     }),
 } satisfies FileRouter;
 

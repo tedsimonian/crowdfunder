@@ -17,6 +17,14 @@ export const getProjects = async () => {
   return db.query.projects.findMany();
 };
 
+export const getProjectsWithImage = async () => {
+  return db.query.projects.findMany({
+    with: {
+      image: true,
+    },
+  });
+};
+
 export const getProjectsByCategory = async (category: string) => {
   return db.query.projects.findMany({
     where: eq(projects.category, category),

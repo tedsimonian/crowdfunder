@@ -1,23 +1,24 @@
 import { createContext, useContext } from "react";
 import { useStore } from "zustand";
 
-import { type ProjectStateProps } from "~/state/project/project-store";
+import {
+  type ProjectState,
+  type ProjectStore,
+} from "~/state/project/project-store";
 
-export const ProjectStoreContext = createContext<ProjectStateProps | null>(
-  null,
-);
+export const ProjectStoreContext = createContext<ProjectStore | null>(null);
 
 export const useProjectStoreContext = <T>(
-  selector: (state: ProjectStateProps) => T,
+  selector: (state: ProjectState) => T,
 ): T => {
-  const context = useContext(ProjectStoreContext);
+  const store = useContext(ProjectStoreContext);
 
-  if (!context)
+  if (!store)
     throw new Error(
       "The component cannot be rendered outside of the ProjectStoreProvider",
     );
 
-  return useStore(context, selector);
+  return useStore(store, selector);
 };
 
 export default useProjectStoreContext;

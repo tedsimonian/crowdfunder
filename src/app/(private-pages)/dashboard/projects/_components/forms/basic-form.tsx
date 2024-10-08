@@ -22,9 +22,10 @@ import {
   FormSelect,
   FormTextArea,
 } from "~/components/form";
+import ImageSkeleton from "~/components/skeletons/image-skeleton";
 
 import { BasicFormSchema } from "~/schemas";
-import { useProjectStore } from "~/state/project/project-store";
+import { useProjectStoreContext } from "~/app/(private-pages)/dashboard/_hooks/use-project-store-context";
 import { onBasicFormSaveAction } from "../../_actions/on-basic-form-save-action";
 import { UploadDropzone } from "~/lib/uploadthing";
 import { type BasicFormSchemaType } from "~/types";
@@ -34,7 +35,7 @@ import { categories as _categories } from "~/data/categories";
 import _countries from "~/data/countries.json";
 
 const BasicForm = () => {
-  const { basic, project } = useProjectStore();
+  const { basic, project } = useProjectStoreContext((state) => state);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { updateProgress } = project;
   const { updateAll, updateImage } = basic;
@@ -70,7 +71,6 @@ const BasicForm = () => {
           richColors: true,
         });
       }
-      setIsSubmitting(false);
     } else if (state.error) {
       const message = state.message || "An error occurred";
       if (state.description) {
@@ -83,8 +83,9 @@ const BasicForm = () => {
           richColors: true,
         });
       }
-      setIsSubmitting(false);
     }
+    setIsSubmitting(false);
+    toast.dismiss();
   }, [state]);
   const categories = _categories;
 
@@ -104,17 +105,19 @@ const BasicForm = () => {
   const onSubmit = async (data: BasicFormSchemaType) => {
     setIsSubmitting(true);
 
+    const toastId = toast("Saving...", {
+      description: "Please wait while we save your progress.",
+    });
+
     const payload = {
       ...basic,
       ...data,
+      id: project.id,
+      toastId,
     };
 
     updateAll(payload);
     updateProgress("basic", 100);
-
-    toast("Saving...", {
-      description: "Please wait while we save your progress.",
-    });
 
     const formData = toFormData(payload);
     formAction(formData);
@@ -127,14 +130,12 @@ const BasicForm = () => {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <FormInput
               control={form.control}
-              disabled
               name="title"
               label="Title"
               placeholder="Enter your title"
             />
             <FormInput
               control={form.control}
-              disabled
               name="subtitle"
               label="Subtitle"
             />
@@ -185,7 +186,18 @@ const BasicForm = () => {
             <FormControl>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <UploadDropzone
-                  endpoint="imageUploader"
+                  appearance={{
+                    container: {
+                      marginTop: 0,
+                    },
+                  }}
+                  endpoint="projectEditBasicImage"
+                  input={{ projectId: project.id }}
+                  onUploadBegin={() => {
+                    toast("Uploading...", {
+                      description: "Please wait while we upload your image.",
+                    });
+                  }}
                   onClientUploadComplete={(res) => {
                     // Do something with the response
                     console.log("Files: ", res);
@@ -202,18 +214,20 @@ const BasicForm = () => {
                       richColors: true,
                     });
                   }}
-                  onUploadBegin={() => {
-                    toast("Uploading...", {
-                      description: "Please wait while we upload your image.",
-                    });
-                  }}
                 />
-                <Image
-                  alt="Image Preview"
-                  src={basic.image ?? ""}
-                  width={100}
-                  height={100}
-                />
+                {basic.image ? (
+                  <div className="relative h-full w-full">
+                    <Image
+                      src={basic.image}
+                      alt="Image Preview"
+                      fill
+                      style={{ objectFit: "contain" }}
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    />
+                  </div>
+                ) : (
+                  <ImageSkeleton />
+                )}
               </div>
             </FormControl>
             <FormMessage />
