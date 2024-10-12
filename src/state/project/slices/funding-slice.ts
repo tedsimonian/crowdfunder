@@ -2,16 +2,18 @@ import { type StateCreator } from "zustand";
 
 import { type Budget } from "~/types";
 
+type FundingBudget = Omit<Budget, "projectId" | "createdAt" | "updatedAt">;
+
 export type FundingState = {
   goalAmount: number | null;
-  budgets: Array<Budget>;
+  budgets: Array<FundingBudget>;
 };
 
 export type FundingActions = {
   updateAll: (data: FundingState) => void;
   updateGoalAmount: (goalAmount: FundingState["goalAmount"]) => void;
   updateBudgets: (budgets: FundingState["budgets"]) => void;
-  updateBudget: (id: string, budget: Budget) => void;
+  updateBudget: (id: string, budget: FundingBudget) => void;
 };
 
 export type FundingSlice = {

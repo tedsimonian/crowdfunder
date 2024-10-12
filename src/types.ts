@@ -12,6 +12,11 @@ import {
   type projects,
   type ProjectStatus,
   type BudgetPhase,
+  type budgets,
+  type milestones,
+  type rewards,
+  type rewardItems,
+  type images,
 } from "./server/db/schema";
 
 // Custom type guard for Arrays of specific lengths
@@ -69,45 +74,34 @@ export type OptionObjectType<T> = {
 
 export type Project = typeof projects.$inferSelect; // return type when queried
 export type NewProject = Omit<typeof projects.$inferInsert, "slug" | "userId">; // insert type
+
+export type ProjectImage = Omit<
+  typeof images.$inferSelect,
+  "projectId" | "userId"
+>;
+export type NewProjectImage = Omit<
+  typeof images.$inferInsert,
+  "projectId" | "userId" | "createdAt" | "updatedAt"
+>;
+
+export type Budget = typeof budgets.$inferSelect;
+export type NewBudget = Omit<typeof budgets.$inferInsert, "projectId">;
+
+export type Milestone = typeof milestones.$inferSelect;
+export type NewMilestone = Omit<typeof milestones.$inferInsert, "projectId">;
+
+export type Reward = typeof rewards.$inferSelect;
+export type NewReward = Omit<typeof rewards.$inferInsert, "projectId">;
+
+export type RewardItem = typeof rewardItems.$inferSelect;
+export type NewRewardItem = Omit<typeof rewardItems.$inferInsert, "rewardId">;
+
 export type ProjectStatusType =
   (typeof ProjectStatus)[keyof typeof ProjectStatus];
 
 export type BudgetPhaseType = (typeof BudgetPhase)[keyof typeof BudgetPhase];
 
-export type Budget = {
-  id?: string;
-  category: string;
-  description?: string;
-  phase: BudgetPhaseType;
-  estimatedCost: number;
-  currency: string;
-};
-
-export type Milestone = {
-  id?: string;
-  title: string;
-  description: string | null;
-  deliveryDate: Date | null;
-};
-
 export type Shipping = "NO_SHIPPING" | "SPECIFIC_COUNTRIES" | "ANYWHERE";
-
-export type RewardItem = {
-  id?: string;
-  title: string;
-  quantity: number;
-};
-
-export type Reward = {
-  id?: string;
-  title: string;
-  amount: number;
-  description: string | null;
-  items?: Array<RewardItem>;
-  shipping: Shipping;
-  estimatedDelivery: Date | null;
-  quantity: number;
-};
 
 export type BasicTitleFormSchemaType = z.infer<typeof BasicTitleFormSchema>;
 export type BasicCategoryFormSchemaType = z.infer<

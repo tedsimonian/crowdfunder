@@ -50,7 +50,7 @@ const BasicForm = () => {
     resolver: zodResolver(BasicFormSchema),
     defaultValues: {
       title: basic.title,
-      description: basic.description,
+      description: basic.description ?? "",
       subtitle: basic.subtitle ?? "",
       category: basic.category,
       subcategory: basic.subcategory,
@@ -201,7 +201,9 @@ const BasicForm = () => {
                   onClientUploadComplete={(res) => {
                     // Do something with the response
                     console.log("Files: ", res);
-                    updateImage(res?.[0]?.url);
+                    updateImage({
+                      url: res?.[0]?.url ?? "",
+                    });
                     toast.success("Upload Completed", {
                       description: "Your image has been uploaded.",
                       richColors: true,
@@ -218,7 +220,7 @@ const BasicForm = () => {
                 {basic.image ? (
                   <div className="relative h-full w-full">
                     <Image
-                      src={basic.image}
+                      src={basic.image.url}
                       alt="Image Preview"
                       fill
                       style={{ objectFit: "contain" }}

@@ -33,8 +33,24 @@ export const getProjectsByCategory = async (category: string) => {
 
 export const getProjectByIdAndSlug = async (id: string, slug: string) => {
   return db.query.projects.findFirst({
+    columns: {
+      id: true,
+      title: true,
+      subtitle: true,
+      description: true,
+      category: true,
+      subcategory: true,
+      location: true,
+      campaignEndDate: true,
+      goalAmount: true,
+    },
     with: {
       image: true,
+      budgets: true,
+      milestones: true,
+      contract: true,
+      rewards: true,
+      rewardItems: true,
     },
     where: and(eq(projects.id, id), eq(projects.slug, slug)),
   });

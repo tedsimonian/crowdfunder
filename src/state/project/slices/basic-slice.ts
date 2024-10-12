@@ -1,14 +1,18 @@
 import { type StateCreator } from "zustand";
 
-export type BasicState = {
-  title: string;
-  description: string;
-  subtitle?: string | null;
-  category?: string;
-  subcategory?: string;
-  location?: string;
-  image?: string;
-  campaignEndDate?: Date | null;
+import { type ProjectImage, type Project } from "~/types";
+
+export type BasicState = Pick<
+  Project,
+  | "title"
+  | "description"
+  | "subtitle"
+  | "category"
+  | "subcategory"
+  | "location"
+  | "campaignEndDate"
+> & {
+  image?: Pick<ProjectImage, "url"> | null;
 };
 
 export type BasicActions = {
@@ -36,7 +40,7 @@ const initialBasic: BasicState = {
   category: "",
   subcategory: "",
   location: "",
-  image: "",
+  image: null,
   campaignEndDate: null,
 };
 

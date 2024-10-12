@@ -37,13 +37,7 @@ const DashboardProjectsEditLayout = async ({
   const defaultProjectStore = {
     ...project,
     ...projectProgress,
-    image: project?.image?.url ?? "",
-    budgets: [],
-    rewards: [],
-    milestones: [],
     goalAmount: Number(project?.goalAmount ?? 0),
-    title: project?.title ?? "",
-    description: project?.description ?? "",
   } as ProjectStateProps;
 
   return (

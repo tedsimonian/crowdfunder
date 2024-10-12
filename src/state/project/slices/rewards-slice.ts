@@ -2,13 +2,18 @@ import { type StateCreator } from "zustand";
 
 import { type Reward } from "~/types";
 
+type RewardWithoutProjectId = Omit<
+  Reward,
+  "projectId" | "createdAt" | "updatedAt"
+>;
+
 export type RewardsState = {
-  rewards: Array<Reward>;
+  rewards: Array<RewardWithoutProjectId>;
 };
 
 export type RewardsActions = {
   updateAll: (data: RewardsState) => void;
-  updateReward: (id: string, reward: Reward) => void;
+  updateReward: (id: string, reward: RewardWithoutProjectId) => void;
 };
 
 export type RewardsSlice = {

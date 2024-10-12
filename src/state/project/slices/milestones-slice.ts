@@ -2,13 +2,18 @@ import { type StateCreator } from "zustand";
 
 import { type Milestone } from "~/types";
 
+type MilestoneWithoutProjectId = Omit<
+  Milestone,
+  "projectId" | "createdAt" | "updatedAt"
+>;
+
 export type MilestoneState = {
-  milestones: Array<Milestone>;
+  milestones: Array<MilestoneWithoutProjectId>;
 };
 
 export type MilestoneActions = {
   updateAll: (data: MilestoneState) => void;
-  updateMilestone: (id: string, milestone: Milestone) => void;
+  updateMilestone: (id: string, milestone: MilestoneWithoutProjectId) => void;
 };
 
 export type MilestoneSlice = {
