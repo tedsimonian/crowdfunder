@@ -5,6 +5,7 @@ import { type z } from "zod";
 import { type FormActionState } from "~/types";
 import { StartFormSchema } from "../_schemas";
 import { createProject } from "~/server/queries";
+import { getInternalRoute } from "~/lib/routes";
 
 type StartFormState = FormActionState<z.infer<typeof StartFormSchema>>;
 
@@ -32,7 +33,10 @@ export const onStartFormSubmitAction = async (
       description: "Redirecting to your project...",
       success: true,
       error: false,
-      redirectUrl: `/project/${project[0]?.id}/${project[0]?.slug}`,
+      redirectUrl: getInternalRoute("edit_project", {
+        id: project[0]?.id ?? "",
+        slug: project[0]?.slug ?? "",
+      }),
     };
   } catch (error) {
     return {

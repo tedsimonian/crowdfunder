@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { cn } from "~/lib/utils";
 import { categories } from "~/data/categories";
+import { getInternalRoute } from "~/lib/routes";
 
 type CategoryCardProps = {
   title: string;
@@ -55,7 +56,7 @@ const CategoryGrid = () => {
             description={category.description}
             icon={category.icon}
             background={category.color}
-            href={`/category/${category.id}`}
+            href={getInternalRoute("category", { slug: category.id })}
           />
         </li>
       ))}

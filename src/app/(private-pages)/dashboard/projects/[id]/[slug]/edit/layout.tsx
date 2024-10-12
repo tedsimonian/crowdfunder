@@ -1,7 +1,7 @@
 import ProjectStoreProvider from "~/app/(private-pages)/dashboard/_context/project-context";
 
 import { type ProjectState as ProjectBaseState } from "~/state/project/slices/project-slice";
-import { getProjectByIdAndSlug } from "~/server/queries";
+import { getMyProjectByIdAndSlug } from "~/server/queries";
 import { type DynamicPageProps } from "~/types";
 import { type ProjectStateProps } from "~/state/project/project-store";
 
@@ -19,7 +19,7 @@ const DashboardProjectsEditLayout = async ({
   const { id, slug } = params;
 
   // fetch project
-  const project = await getProjectByIdAndSlug(id, slug);
+  const project = await getMyProjectByIdAndSlug(id, slug);
 
   const projectProgress: ProjectBaseState = {
     id: project?.id ?? "",

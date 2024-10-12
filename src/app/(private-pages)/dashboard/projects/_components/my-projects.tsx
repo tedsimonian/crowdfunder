@@ -4,7 +4,7 @@ import GridListView from "~/components/grid-list-view";
 import MyProjectsGridView from "./my-projects-grid";
 import MyProjectsTableView from "./my-projects-table";
 import Fallback from "~/components/fallback";
-import EmptyProjectList from "~/components/empty/empty-project-list";
+import EmptyDashboardProjects from "~/components/empty/empty-dashboard-projects";
 
 import { getMyProjects } from "~/server/queries";
 
@@ -13,7 +13,7 @@ const MyProjects = async () => {
   const isEmpty = projects.length === 0;
 
   return (
-    <Fallback shouldShow={!isEmpty} fallback={<EmptyProjectList />}>
+    <Fallback shouldShow={!isEmpty} fallback={<EmptyDashboardProjects />}>
       <GridListView
         title="My Projects"
         gridComponent={<MyProjectsGridView projects={projects} />}

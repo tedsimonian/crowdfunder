@@ -17,6 +17,7 @@ import {
 } from "~/components/ui/form";
 import {
   FormCombobox,
+  FormDatePicker,
   FormInput,
   FormIssues,
   FormSelect,
@@ -110,7 +111,6 @@ const BasicForm = () => {
     });
 
     const payload = {
-      ...basic,
       ...data,
       id: project.id,
       toastId,
@@ -133,6 +133,7 @@ const BasicForm = () => {
               name="title"
               label="Title"
               placeholder="Enter your title"
+              required
             />
             <FormInput
               control={form.control}
@@ -165,7 +166,7 @@ const BasicForm = () => {
               }))}
             />
           </div>
-          <div className="grid grid-cols-1 gap-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <FormCombobox
               control={form.control}
               name="location"
@@ -179,8 +180,23 @@ const BasicForm = () => {
                 value: c.id,
               }))}
             />
+            <FormDatePicker
+              control={form.control}
+              name="campaignEndDate"
+              label="Campaign End Date"
+              required
+              minDate={new Date()}
+            />
           </div>
-
+          <div className="grid grid-cols-1 gap-4">
+            <FormTextArea
+              control={form.control}
+              required
+              name="description"
+              label="Description"
+              placeholder="Enter your description"
+            />
+          </div>
           <FormItem>
             <FormLabel>Image</FormLabel>
             <FormControl>
@@ -234,15 +250,6 @@ const BasicForm = () => {
             </FormControl>
             <FormMessage />
           </FormItem>
-          <div className="grid grid-cols-1 gap-4">
-            <FormTextArea
-              control={form.control}
-              required
-              name="description"
-              label="Description"
-              placeholder="Enter your description"
-            />
-          </div>
         </div>
         <FormIssues issues={state.issues} />
         <div className="mt-8 flex items-center justify-end gap-4">

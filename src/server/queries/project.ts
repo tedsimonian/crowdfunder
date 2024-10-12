@@ -1,6 +1,6 @@
 import "server-only";
 
-import { eq, and } from "drizzle-orm";
+import { eq, and, desc } from "drizzle-orm";
 import { auth } from "@clerk/nextjs/server";
 
 import { db } from "~/server/db";
@@ -14,11 +14,8 @@ import {
 } from "~/types";
 
 export const getProjects = async () => {
-  return db.query.projects.findMany();
-};
-
-export const getProjectsWithImage = async () => {
   return db.query.projects.findMany({
+    orderBy: [desc(projects.createdAt)],
     with: {
       image: true,
     },
@@ -27,11 +24,19 @@ export const getProjectsWithImage = async () => {
 
 export const getProjectsByCategory = async (category: string) => {
   return db.query.projects.findMany({
+    orderBy: [desc(projects.createdAt)],
     where: eq(projects.category, category),
+    with: {
+      image: true,
+    },
   });
 };
 
-export const getProjectByIdAndSlug = async (id: string, slug: string) => {
+export const getMyProjectByIdAndSlug = async (id: string, slug: string) => {
+  const user = auth();
+
+  if (!user.userId) throwCustomError("SIGN_IN_REQUIRED");
+
   return db.query.projects.findFirst({
     columns: {
       id: true,
@@ -52,7 +57,11 @@ export const getProjectByIdAndSlug = async (id: string, slug: string) => {
       rewards: true,
       rewardItems: true,
     },
-    where: and(eq(projects.id, id), eq(projects.slug, slug)),
+    where: and(
+      eq(projects.id, id),
+      eq(projects.slug, slug),
+      eq(projects.userId, user.userId),
+    ),
   });
 };
 
@@ -66,6 +75,7 @@ export const getMyProjects = async () => {
       image: true,
     },
     where: eq(projects.userId, user.userId),
+    orderBy: [desc(projects.updatedAt)],
   });
 };
 
@@ -74,32 +84,16 @@ export const createProject = async (data: NewProject) => {
 
   if (!user.userId) throwCustomError("SIGN_IN_REQUIRED");
 
+  const slug = slugify(data.title);
+
   try {
-    return db.transaction(async (tx) => {
-      // Generate initial slug from the title
-      let slug = slugify(data.title);
-
-      // Check if a project with the given slug already exists
-      const existingProject = await tx
-        .select({ id: projects.id })
-        .from(projects)
-        .where(eq(projects.slug, slug))
-        .limit(1);
-
-      // If a project with the same slug exists, generate a new slug with a counter
-      if (existingProject.length > 0) {
-        slug = slugify(data.title, existingProject.length);
-      }
-
-      // Insert the project with the unique slug
-      return tx
-        .insert(projects)
-        .values({ ...data, slug, userId: user.userId })
-        .returning({
-          id: projects.id,
-          slug: projects.slug,
-        });
-    });
+    return db
+      .insert(projects)
+      .values({ ...data, slug, userId: user.userId })
+      .returning({
+        id: projects.id,
+        slug: projects.slug,
+      });
   } catch (error) {
     console.error("Error creating project:", error);
     throwCustomError("PROJECT_CREATION_FAILED");
@@ -127,19 +121,15 @@ export const updateProjectBasicInfo = async (
 
     if (foundProject.userId !== user.userId) throwCustomError("UNAUTHORIZED");
 
-    const dataToUpdate = data as typeof projects.$inferInsert;
-
-    // check if title has changed, if it has, regenerate slug
-    if (dataToUpdate.title !== foundProject.title) {
-      const slug = slugify(dataToUpdate.title);
-      dataToUpdate.slug = slug;
-    }
+    const slug = slugify(data.title);
 
     return tx
       .update(projects)
       .set({
-        ...dataToUpdate,
+        ...data,
+        slug,
       })
+      .where(and(eq(projects.id, id), eq(projects.userId, user.userId)))
       .returning({
         id: projects.id,
         slug: projects.slug,

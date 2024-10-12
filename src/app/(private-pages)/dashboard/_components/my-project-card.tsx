@@ -23,6 +23,7 @@ import {
   type ActionState,
 } from "~/types";
 import { onDeleteProjectAction } from "../projects/_actions/on-delete-project-action";
+import { getInternalRoute } from "~/lib/routes";
 
 type MyProjectCardProps = {
   project: Project;
@@ -98,11 +99,11 @@ const MyProjectCard = ({ project }: MyProjectCardProps) => {
   }, [actionState, router]);
 
   const handleViewProject = (projectId: string, slug: string) => {
-    router.push(`/projects/${projectId}/${slug}`);
+    router.push(getInternalRoute("view_project", { id: projectId, slug }));
   };
 
   const handleEditProject = (projectId: string, slug: string) => {
-    router.push(`/dashboard/projects/${projectId}/${slug}/edit`);
+    router.push(getInternalRoute("edit_project", { id: projectId, slug }));
   };
 
   const handleDeleteProject = async (projectId: string, slug: string) => {

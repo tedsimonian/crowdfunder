@@ -10,6 +10,7 @@ export const onBasicFormSaveAction = async (
   prevState: BasicFormState,
   data: FormData,
 ): Promise<BasicFormState> => {
+  console.log(data);
   const formData = Object.fromEntries(data);
   const parsed = BasicFormSchema.safeParse(formData);
 

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
 
+import { getInternalRoute } from "~/lib/routes";
+
 // TODO: Replace links with actual routes
 const NotFound = () => {
   return (
@@ -19,7 +21,7 @@ const NotFound = () => {
                 Sorry, we couldn’t find the page you’re looking for.
               </p>
               <div className="mt-6">
-                <Link href="/" passHref>
+                <Link href={getInternalRoute("home", null)} passHref>
                   <span className="cursor-pointer text-base font-medium text-indigo-600 hover:text-indigo-500">
                     Go back home<span aria-hidden="true"> &rarr;</span>
                   </span>

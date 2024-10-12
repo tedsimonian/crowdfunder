@@ -35,6 +35,7 @@ import CustomSignInButton from "~/components/authentication/custom-signin-button
 import { cn } from "~/lib/utils";
 import { companyName } from "~/constants";
 import { categories } from "~/data/categories";
+import { getInternalRoute } from "~/lib/routes";
 
 type Item = {
   id: string;
@@ -59,16 +60,16 @@ const Navbar = () => {
       description: category.description,
       icon: category.icon,
       background: category.color,
-      href: `/category/${category.id}`,
+      href: getInternalRoute("category", { slug: category.id }),
     })) as MenuItem[];
   }, []);
 
   const menuItems = useMemo<MenuItem[]>(() => {
     return [
-      { id: "home", title: "Home", href: "/" },
+      { id: "home", title: "Home", href: getInternalRoute("home", null) },
       {
-        id: "projects",
-        title: "Projects",
+        id: "categories",
+        title: "Categories",
         href: "#",
         submenu: generateCategoryItems(),
       },
@@ -78,7 +79,10 @@ const Navbar = () => {
   return (
     <div className="relative flex items-center justify-between border-b bg-background px-4">
       <div className="flex items-center">
-        <Link href="/" className="flex items-center space-x-2">
+        <Link
+          href={getInternalRoute("home", null)}
+          className="flex items-center space-x-2"
+        >
           <Building2 className="h-6 w-6" />
           <span className="text-lg font-bold">{companyName}</span>
         </Link>
@@ -134,7 +138,7 @@ const Navbar = () => {
                       navigationMenuTriggerStyle(),
                       "items-center text-indigo-600 hover:text-indigo-800",
                     )}
-                    href={"/start"}
+                    href={getInternalRoute("start", null)}
                   >
                     <PlusIcon className="-ml-1 mr-2 h-5 w-5" />
                     <span>Start a Project</span>
@@ -204,7 +208,7 @@ const Navbar = () => {
                 </Accordion>
               </nav>
               <div className="mt-auto flex flex-col items-center space-y-4">
-                <Link href="/start" className="w-full">
+                <Link href={getInternalRoute("start", null)} className="w-full">
                   <Button
                     variant="outline"
                     className="w-full justify-center py-6 text-base font-semibold text-indigo-600 hover:text-indigo-800"

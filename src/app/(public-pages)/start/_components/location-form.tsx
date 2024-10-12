@@ -20,6 +20,7 @@ import { onStartFormSubmitAction } from "../_actions/on-start-form-submit-action
 import { BasicLocationFormSchema } from "~/schemas";
 import { type BasicLocationFormSchemaType } from "~/types";
 import { toFormData } from "~/lib/utils";
+import { getInternalRoute } from "~/lib/routes";
 import { startStoreAtom } from "~/state/atoms";
 import _countries from "~/data/countries.json";
 
@@ -91,7 +92,9 @@ const LocationForm = () => {
     if (!isSignedIn) {
       setStartStore(payload);
       const encodedRedirectUrl = encodeURIComponent(window.location.href);
-      router.push(`/sign-in?redirect_url=${encodedRedirectUrl}`);
+      router.push(
+        getInternalRoute("sign_in", null, { redirect_url: encodedRedirectUrl }),
+      );
       return;
     }
 

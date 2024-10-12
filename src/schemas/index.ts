@@ -12,7 +12,7 @@ export const BasicTitleFormSchema = z.object({
     .max(100, {
       message: "Title must be less than 100 characters",
     }),
-  subtitle: z.string().optional(),
+  subtitle: z.string().nullable(),
 });
 
 export const BasicCategoryFormSchema = z.object({
@@ -35,7 +35,12 @@ export const BasicLocationFormSchema = z.object({
 
 export const BasicOtherFormSchema = z.object({
   description: z.string().min(1, "Description is required"),
-  campaignEndDate: z.date().nullable().optional(),
+  campaignEndDate: z.coerce
+    .date({
+      required_error: "Campaign end date is required",
+      invalid_type_error: "Campaign end date is required",
+    })
+    .nullable(),
 });
 
 export const BasicFormSchema = BasicCategoryFormSchema.merge(

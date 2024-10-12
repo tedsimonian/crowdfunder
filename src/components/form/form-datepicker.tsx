@@ -26,12 +26,24 @@ import { cn } from "~/lib/utils";
 type FormDatePickerProps<T extends FieldValues> = Omit<
   ReactHookFormControlProps<T>,
   "placeholder"
->;
+> & {
+  minDate?: Date;
+  maxDate?: Date;
+};
 
 const FormDatePicker = <T extends FieldValues>(
   props: FormDatePickerProps<T>,
 ) => {
-  const { control, name, label, description, required, disabled } = props;
+  const {
+    control,
+    name,
+    label,
+    description,
+    required,
+    disabled,
+    minDate,
+    maxDate,
+  } = props;
 
   return (
     <FormField
@@ -67,9 +79,11 @@ const FormDatePicker = <T extends FieldValues>(
                 onSelect={(date) => {
                   field.onChange(date);
                 }}
-                disabled={(date) =>
-                  date > new Date() || date < new Date("1900-01-01")
-                }
+                disabled={(date) => {
+                  if (minDate && date < minDate) return true;
+                  if (maxDate && date > maxDate) return true;
+                  return false;
+                }}
                 initialFocus
               />
             </PopoverContent>

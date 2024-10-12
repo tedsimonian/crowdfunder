@@ -42,21 +42,22 @@ import { Textarea } from "~/components/ui/textarea";
 
 import { useProjectStoreContext } from "~/app/(private-pages)/dashboard/_hooks/use-project-store-context";
 import { BudgetPhase } from "~/server/db/schema";
+import { type BudgetPhaseType } from "~/types";
 
-const budgetItemSchema = z.object({
+const BudgetItemSchema = z.object({
   category: z.string().min(1, "Category is required"),
-  description: z.string().optional(),
+  description: z.string().nullable(),
   phase: z.nativeEnum(BudgetPhase),
   estimatedCost: z.number().min(0, "Cost must be a positive number"),
   currency: z.string().min(1, "Currency is required"),
 });
 
-const fundingSchema = z.object({
+const FundingSchema = z.object({
   goalAmount: z.number().min(1, "Goal amount is required"),
-  budgetItems: z.array(budgetItemSchema),
+  budgetItems: z.array(BudgetItemSchema),
 });
 
-type FundingFormData = z.infer<typeof fundingSchema>;
+type FundingFormData = z.infer<typeof FundingSchema>;
 
 const taxOptions = [
   { value: 0, label: "0%" },
@@ -85,10 +86,15 @@ const FundingForm = () => {
   const [marginOfError, setMarginOfError] = useState(0.1);
 
   const form = useForm<FundingFormData>({
-    resolver: zodResolver(fundingSchema),
+    resolver: zodResolver(FundingSchema),
     defaultValues: {
       goalAmount: funding.goalAmount ?? 0,
-      budgetItems: funding.budgets ?? [],
+      budgetItems:
+        funding.budgets.map((budget) => ({
+          ...budget,
+          phase: budget.phase as BudgetPhaseType,
+          estimatedCost: Number(budget.estimatedCost),
+        })) ?? [],
     },
   });
 
@@ -97,46 +103,50 @@ const FundingForm = () => {
     name: "budgetItems",
   });
 
+  const getBudgetField = (
+    field: keyof typeof BudgetItemSchema.shape,
+    isEditing: boolean,
+  ) => {
+    const index = isEditing ? editingIndex : fields.length;
+    if (index === null) return "";
+    return form.getValues(`budgetItems.${index}.${field}`);
+  };
+
+  const makeAndValidateBudgetItem = (isEditing: boolean) => {
+    const budgetItem = {
+      category: getBudgetField("category", isEditing),
+      description: getBudgetField("description", isEditing),
+      phase: getBudgetField("phase", isEditing),
+      estimatedCost: getBudgetField("estimatedCost", isEditing),
+      currency: getBudgetField("currency", isEditing),
+    };
+
+    const parsedBudgetItem = BudgetItemSchema.safeParse(budgetItem);
+
+    return parsedBudgetItem;
+  };
+
   const handleAddOrUpdateBudgetItem = () => {
-    if (editingIndex !== null) {
-      const updatedBudget = {
-        category: form.getValues(`budgetItems.${editingIndex}.category`),
-        description: form.getValues(`budgetItems.${editingIndex}.description`),
-        phase: form.getValues(`budgetItems.${editingIndex}.phase`),
-        estimatedCost: form.getValues(
-          `budgetItems.${editingIndex}.estimatedCost`,
-        ),
-        currency: form.getValues(`budgetItems.${editingIndex}.currency`),
-      };
+    const isEditing = editingIndex !== null;
 
-      const parsedBudget = budgetItemSchema.safeParse(updatedBudget);
+    const parsedBudgetItem = makeAndValidateBudgetItem(isEditing);
 
-      if (parsedBudget.success) {
-        update(editingIndex, parsedBudget.data);
-        updateBudget(`${editingIndex}`, parsedBudget.data);
+    if (parsedBudgetItem.success) {
+      if (isEditing) {
+        update(editingIndex, parsedBudgetItem.data);
+        updateBudget(`${editingIndex}`, {
+          ...parsedBudgetItem.data,
+          id: `${editingIndex}`,
+          phase: parsedBudgetItem.data.phase as BudgetPhaseType,
+          estimatedCost: parsedBudgetItem.data.estimatedCost.toString(),
+        });
         setEditingIndex(null);
       } else {
-        console.error("Invalid budget item:", parsedBudget.error);
+        append(parsedBudgetItem.data);
+        // updateBudgets([...funding.budgets, parsedBudgetItem.data]);
       }
     } else {
-      const newBudget = {
-        category: form.getValues(`budgetItems.${fields.length}.category`),
-        description: form.getValues(`budgetItems.${fields.length}.description`),
-        phase: form.getValues(`budgetItems.${fields.length}.phase`),
-        estimatedCost: form.getValues(
-          `budgetItems.${fields.length}.estimatedCost`,
-        ),
-        currency: form.getValues(`budgetItems.${fields.length}.currency`),
-      };
-
-      const parsedBudget = budgetItemSchema.safeParse(newBudget);
-
-      if (parsedBudget.success) {
-        append(parsedBudget.data);
-        updateBudgets([...funding.budgets, parsedBudget.data]);
-      } else {
-        console.error("Invalid budget item:", parsedBudget.error);
-      }
+      console.error("Invalid budget item:", parsedBudgetItem.error);
     }
     setIsDialogOpen(false);
   };
@@ -149,7 +159,12 @@ const FundingForm = () => {
   const onSubmit = async (data: FundingFormData) => {
     updateAll({
       goalAmount: data.goalAmount,
-      budgets: data.budgetItems,
+      budgets: data.budgetItems.map((item) => ({
+        ...item,
+        id: `${funding.budgets.length}`,
+        phase: item.phase as BudgetPhaseType,
+        estimatedCost: item.estimatedCost.toString(),
+      })),
     });
     updateProgress("funding", 100);
     // Here you would typically call a server action to save the data
@@ -234,7 +249,7 @@ const FundingForm = () => {
                       <FormItem>
                         <FormLabel>Description (Optional)</FormLabel>
                         <FormControl>
-                          <Textarea {...field} />
+                          <Textarea {...field} value={field.value ?? ""} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>

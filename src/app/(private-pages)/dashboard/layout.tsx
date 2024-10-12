@@ -14,15 +14,37 @@ import { Sheet, SheetContent, SheetTrigger } from "~/components/ui/sheet";
 import RoutedBreadCrumb from "~/components/routed-bread-crumb";
 import { LinksList, type NavItem } from "./_components/navigation-links";
 
+import { getInternalRoute } from "~/lib/routes";
+
 const navigation: NavItem[] = [
-  { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
-  { name: "My Projects", href: "/dashboard/projects", icon: Monitor },
-  { name: "Backed Projects", href: "/dashboard/backed", icon: Users },
-  { name: "Votes", href: "/dashboard/votes", icon: Table },
+  {
+    name: "Dashboard",
+    href: getInternalRoute("dashboard", null),
+    icon: LayoutDashboard,
+  },
+  {
+    name: "My Projects",
+    href: getInternalRoute("dashboard_projects", null),
+    icon: Monitor,
+  },
+  {
+    name: "Backed Projects",
+    href: getInternalRoute("dashboard_backed", null),
+    icon: Users,
+  },
+  {
+    name: "Votes",
+    href: getInternalRoute("dashboard_votes", null),
+    icon: Table,
+  },
 ];
 
 const secondaryNavigation: NavItem[] = [
-  { name: "Settings", href: "/dashboard/settings", icon: Settings },
+  {
+    name: "Settings",
+    href: getInternalRoute("dashboard_settings", null),
+    icon: Settings,
+  },
 ];
 
 const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
