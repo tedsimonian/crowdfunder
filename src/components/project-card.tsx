@@ -22,7 +22,7 @@ type ProjectCardProps = {
   currentFunding: number;
   category: string;
   subcategory: string;
-  endDate: Date;
+  endDate?: Date | null;
   ownerName: string;
   ownerAvatarUrl: string;
 };
@@ -40,6 +40,7 @@ const ProjectCard = ({
   ownerAvatarUrl,
 }: ProjectCardProps) => {
   const fundingPercentage = (currentFunding / fundingGoal) * 100;
+  const fund = isNaN(fundingPercentage) ? 0 : fundingPercentage;
 
   return (
     <Card className="w-full overflow-hidden">
@@ -64,14 +65,16 @@ const ProjectCard = ({
         </div>
         <p className="mb-4 text-sm text-muted-foreground">{description}</p>
         <div className="space-y-2">
-          <Progress value={fundingPercentage} className="w-full" />
+          <Progress value={fund} className="w-full" />
           <div className="flex justify-between text-sm">
-            <span>{fundingPercentage.toFixed(0)}% funded</span>
+            <span>{fund.toFixed(0)}% funded</span>
           </div>
         </div>
-        <div className="mt-4 text-sm font-medium">
-          <Countdown endDate={endDate} endText="Campaign has ended" />
-        </div>
+        {endDate && (
+          <div className="mt-4 text-sm font-medium">
+            <Countdown endDate={endDate} endText="Campaign has ended" />
+          </div>
+        )}
       </CardContent>
       <CardFooter className="flex items-center justify-between bg-muted/50 p-4">
         <div className="flex items-center space-x-2">

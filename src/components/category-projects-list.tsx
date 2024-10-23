@@ -16,8 +16,6 @@ const CategoryProjectsList = async ({
 }: CategoryProjectsListProps) => {
   const projects = await getProjectsByCategory(category);
   const isEmpty = projects.length === 0;
-  // Create an end date 1 day from now
-  const endDate = new Date(Date.now() + 72 * 60 * 60 * 1000);
 
   return (
     <Fallback shouldShow={!isEmpty} fallback={<EmptyProjectList />}>
@@ -28,11 +26,11 @@ const CategoryProjectsList = async ({
             title={project.title}
             description={project.description ?? ""}
             imageUrl={project.image?.url ?? ""}
-            fundingGoal={100}
-            currentFunding={12}
-            category={project.category || ""}
+            fundingGoal={project.goalAmount ? Number(project.goalAmount) : 0}
+            currentFunding={0}
+            category={project.category ?? ""}
             subcategory={project.subcategory ?? ""}
-            endDate={endDate}
+            endDate={project.campaignEndDate}
             ownerName={"John Doe"}
             ownerAvatarUrl={""}
           />
